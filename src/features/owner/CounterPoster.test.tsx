@@ -1,7 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SAMPLE_BRANCHES } from '@/data/branches';
+import { OWNER_EDITS_STORAGE_KEY } from '@/hooks/useBranch';
 import '@/i18n';
 import PosterPage from '@/pages/owner/PosterPage';
 import { CounterPoster } from './CounterPoster';
@@ -93,5 +94,34 @@ describe('CounterPoster', () => {
     expect(poster).toHaveClass('poster-print-root');
     const printBtn = screen.getByRole('button', { name: /print poster/i });
     expect(printBtn.closest('.poster-print-root')).toBeNull();
+  });
+
+  it('renders saved owner details from localStorage on PosterPage', () => {
+    window.localStorage.setItem(
+      OWNER_EDITS_STORAGE_KEY,
+      JSON.stringify({
+        [hospital.slug]: {
+          name: 'Saved Poster Pharmacy',
+          phone: '0522-9998888',
+          pharmacist: { name: 'Dr. Saved Pharmacist' },
+        },
+      }),
+    );
+
+    render(
+      <MemoryRouter initialEntries={[`/b/${hospital.slug}/poster`]}>
+        <Routes>
+          <Route path="/b/:slug/poster" element={<PosterPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText('Saved Poster Pharmacy')).toBeInTheDocument();
+    expect(screen.getByText(/0522-9998888/)).toBeInTheDocument();
+    expect(screen.getByText(/Dr\. Saved Pharmacist/)).toBeInTheDocument();
+  });
+
+  afterEach(() => {
+    window.localStorage.clear();
   });
 });

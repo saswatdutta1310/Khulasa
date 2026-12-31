@@ -2,13 +2,13 @@ import { ArrowLeft, ExternalLink, Printer } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { getBranchBySlug } from '@/data/branches';
+import { useBranch } from '@/hooks/useBranch';
 import { InspectionRecord } from '@/features/owner/InspectionRecord';
 
 export default function InspectionPage() {
   const { t } = useTranslation('owner');
-  const { slug } = useParams<{ slug: string }>();
-  const branch = slug ? getBranchBySlug(slug) : undefined;
+  const { slug = '' } = useParams<{ slug: string }>();
+  const branch = useBranch(slug);
 
   if (!branch) {
     return (

@@ -3,14 +3,14 @@ import { ArrowLeft, ExternalLink, Printer } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { getBranchBySlug } from '@/data/branches';
+import { useBranch } from '@/hooks/useBranch';
 import { CounterPoster, type PaperSize } from '@/features/owner/CounterPoster';
 
 export default function PosterPage() {
   const { t } = useTranslation('owner');
-  const { slug } = useParams<{ slug: string }>();
+  const { slug = '' } = useParams<{ slug: string }>();
   const [paperSize, setPaperSize] = useState<PaperSize>('a4');
-  const branch = slug ? getBranchBySlug(slug) : undefined;
+  const branch = useBranch(slug);
 
   if (!branch) {
     return (

@@ -1,7 +1,8 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SAMPLE_BRANCHES } from '@/data/branches';
+import { OWNER_EDITS_STORAGE_KEY } from '@/hooks/useBranch';
 import '@/i18n';
 import InspectionPage from '@/pages/owner/InspectionPage';
 import { chainUpdateHistory } from './historyChain';
@@ -120,5 +121,38 @@ describe('InspectionRecord', () => {
       ),
     ).toBeInTheDocument();
     expect(screen.queryByText(/tamper[- ]?proof|certified/i)).toBeNull();
+  });
+
+  it('renders saved owner details from localStorage on InspectionPage', () => {
+    window.localStorage.setItem(
+      OWNER_EDITS_STORAGE_KEY,
+      JSON.stringify({
+        [hospital.slug]: {
+          name: 'Saved Inspection Pharmacy',
+          phone: '0522-7776666',
+          pharmacist: {
+            name: 'Meera Saved Verma',
+            registrationNumber: 'UPPC-SAVED-42',
+          },
+        },
+      }),
+    );
+
+    render(
+      <MemoryRouter initialEntries={[`/b/${hospital.slug}/inspection`]}>
+        <Routes>
+          <Route path="/b/:slug/inspection" element={<InspectionPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText('Saved Inspection Pharmacy')).toBeInTheDocument();
+    expect(screen.getByText(/0522-7776666/)).toBeInTheDocument();
+    expect(screen.getAllByText('Meera Saved Verma').length).toBeGreaterThan(0);
+    expect(screen.getByText('UPPC-SAVED-42')).toBeInTheDocument();
+  });
+
+  afterEach(() => {
+    window.localStorage.clear();
   });
 });
