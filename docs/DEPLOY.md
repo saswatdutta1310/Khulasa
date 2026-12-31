@@ -15,7 +15,7 @@ This produces the static bundle in `dist/`.
 
 [vercel.json](../vercel.json) configures:
 
-1. **SPA Route Fallback (`rewrites`)**: Rewrites all paths (`/(.*)`) to `/index.html` so QR-scanned deep links (such as `/b/:slug`, `/b/:slug/stock`, `/b/:slug/proof`, and `/b/:slug/report`) load directly without a `404`.
+1. **SPA Route Fallback (`rewrites`)**: Rewrites all paths (`/(.*)`) to `/index.html` so direct deep links (such as `/medicines`, `/medicines/gomti-1`, `/about`, `/contact`, `/policies`, `/owner`, and legacy `/b/*` redirects) load directly without a `404`.
 2. **Demo `noindex` Rule**: Sends `X-Robots-Tag: noindex, nofollow, noarchive` on all responses so search engines do not index the demonstration site.
 3. **Security Headers**:
    - `Content-Security-Policy`: Restricts scripts, styles, images, and fonts to `'self'` (with `'unsafe-inline'` for styles and `data:` for inline QR/assets), sets `connect-src 'none'` to block runtime network requests, `form-action 'none'`, and `frame-ancestors 'none'`.
@@ -41,5 +41,5 @@ npx vercel --prod
 
 ## Post-Deploy Verification
 
-1. Open a deep link directly (e.g., `/b/gomti-hospital-pharmacy/stock` or `/b/gomti-hospital-pharmacy/report`) and confirm it returns HTTP `200` and renders without console or CSP errors.
-2. Inspect response headers (`curl -I https://<your-domain>/b/gomti-hospital-pharmacy`) to confirm `X-Robots-Tag: noindex, nofollow, noarchive` and the security headers are present.
+1. Open a deep link directly (e.g., `/medicines`, `/about`, or `/owner`) and confirm it returns HTTP `200` and renders without console or CSP errors.
+2. Inspect response headers (`curl -I https://<your-domain>/medicines`) to confirm `X-Robots-Tag: noindex, nofollow, noarchive` and the security headers are present.
