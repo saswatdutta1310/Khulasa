@@ -54,7 +54,7 @@ export function AlertDescription({
   return (
     <div
       data-slot="alert-description"
-      className={cn('text-muted-foreground col-start-2 text-sm', className)}
+      className={cn('col-start-2 text-sm text-muted-foreground', className)}
       {...props}
     />
   );

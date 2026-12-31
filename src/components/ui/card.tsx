@@ -1,12 +1,15 @@
 import * as React from 'react';
 import { cn } from '@/lib/utils';
 
-export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+export function Card({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       data-slot="card"
       className={cn(
-        'bg-card text-card-foreground flex flex-col gap-4 rounded-lg border py-5 shadow-xs',
+        'flex flex-col gap-4 rounded-lg border bg-card py-5 text-card-foreground shadow-xs',
         className,
       )}
       {...props}
@@ -47,7 +50,7 @@ export function CardDescription({
   return (
     <p
       data-slot="card-description"
-      className={cn('text-muted-foreground text-sm', className)}
+      className={cn('text-sm text-muted-foreground', className)}
       {...props}
     />
   );
@@ -58,7 +61,11 @@ export function CardContent({
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div data-slot="card-content" className={cn('px-5', className)} {...props} />
+    <div
+      data-slot="card-content"
+      className={cn('px-5', className)}
+      {...props}
+    />
   );
 }
 

@@ -5,6 +5,7 @@ Rules for all contributors and coding agents working on **Khulasa**.
 ## Project Overview
 
 Khulasa is a frontend-only demo of a pharmacy disclosure site for Uttar Pradesh.
+
 - **No backend, no API calls, no database, no login.**
 - **Synthetic data only**, with a visible **"Sample data"** ribbon on every screen.
 
@@ -22,6 +23,7 @@ Khulasa is a frontend-only demo of a pharmacy disclosure site for Uttar Pradesh.
 ## Hard Prohibitions (NEVER)
 
 Never include or implement any of the following:
+
 - Cart, buy, or order buttons
 - WhatsApp order links
 - Discounts, coupons, or promotional pricing

@@ -6,7 +6,10 @@ export function Table({
   ...props
 }: React.HTMLAttributes<HTMLTableElement>) {
   return (
-    <div data-slot="table-container" className="relative w-full overflow-x-auto">
+    <div
+      data-slot="table-container"
+      className="relative w-full overflow-x-auto"
+    >
       <table
         data-slot="table"
         className={cn('w-full caption-bottom text-sm', className)}
@@ -50,7 +53,7 @@ export function TableRow({
     <tr
       data-slot="table-row"
       className={cn(
-        'hover:bg-muted/50 data-[state=selected]:bg-muted border-b transition-colors',
+        'border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted',
         className,
       )}
       {...props}
@@ -66,7 +69,7 @@ export function TableHead({
     <th
       data-slot="table-head"
       className={cn(
-        'text-foreground h-10 px-3 text-left align-middle font-medium whitespace-nowrap',
+        'h-10 px-3 text-left align-middle font-medium whitespace-nowrap text-foreground',
         className,
       )}
       {...props}
