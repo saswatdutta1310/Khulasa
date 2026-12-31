@@ -100,6 +100,30 @@ export const publicTranslations = {
       reportGrievance: 'Report side effect or grievance',
       grievancePolicy: 'Disclosure policy',
     },
+    stock: {
+      heading: 'Stock availability',
+      prescriptionNoticeTitle: 'Prescription & counter disclosure notice',
+      prescriptionNoticeBody:
+        'Listed medicines are shown for counter availability only. Schedule H, H1, and X medicines require a valid prescription from a registered medical practitioner. No online orders or medical advice.',
+      columns: {
+        generic: 'Generic name',
+        brand: 'Brand',
+        category: 'Category',
+        schedule: 'Schedule',
+        availability: 'Availability',
+        updated: 'Updated',
+        ptr: 'PTR',
+        ptc: 'PTC',
+        mrp: 'MRP',
+      },
+      status: {
+        in_stock: 'In stock',
+        low_stock: 'Low stock',
+        out_of_stock: 'Out of stock',
+      },
+      emptyState: 'No medicines match the current filters.',
+      rowCount: 'Showing {{shown}} of {{total}} items',
+    },
   },
   hi: {
     sampleDataRibbon: 'नमूना डेटा — केवल प्रदर्शन के लिए',
@@ -201,6 +225,30 @@ export const publicTranslations = {
       grievanceHeading: 'शिकायत और एडीआर रिपोर्टिंग',
       reportGrievance: 'दुष्प्रभाव या शिकायत दर्ज करें',
       grievancePolicy: 'प्रकटीकरण नीति',
+    },
+    stock: {
+      heading: 'स्टॉक उपलब्धता',
+      prescriptionNoticeTitle: 'पर्ची और काउंटर प्रकटीकरण सूचना',
+      prescriptionNoticeBody:
+        'सूचीबद्ध दवाइयाँ केवल काउंटर उपलब्धता की जानकारी के लिए हैं। अनुसूची H, H1 और X की दवाइयों के लिए पंजीकृत चिकित्सक की वैध पर्ची आवश्यक है। ऑनलाइन ऑर्डर या चिकित्सकीय सलाह नहीं।',
+      columns: {
+        generic: 'जेनेरिक नाम',
+        brand: 'ब्रांड',
+        category: 'श्रेणी',
+        schedule: 'अनुसूची',
+        availability: 'उपलब्धता',
+        updated: 'अद्यतन',
+        ptr: 'पीटीआर (PTR)',
+        ptc: 'पीटीसी (PTC)',
+        mrp: 'एमआरपी (MRP)',
+      },
+      status: {
+        in_stock: 'उपलब्ध',
+        low_stock: 'कम स्टॉक',
+        out_of_stock: 'स्टॉक समाप्त',
+      },
+      emptyState: 'वर्तमान फ़िल्टर से कोई दवाई मेल नहीं खाती।',
+      rowCount: '{{total}} में से {{shown}} प्रविष्टियाँ दिखाई जा रही हैं',
     },
   },
 } as const;
