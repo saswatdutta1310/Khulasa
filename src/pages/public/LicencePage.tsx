@@ -1,4 +1,4 @@
-import { FileBadge2, Info } from 'lucide-react';
+import { Building2, FileBadge2, Info } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
 import { DateStamp } from '@/components/DateStamp';
@@ -44,6 +44,7 @@ export default function LicencePage() {
   const isHindi = (i18n.resolvedLanguage ?? i18n.language).startsWith('hi');
   const branchName = isHindi ? branch.nameHi : branch.name;
   const lastConfirmedDate = getIstDateFromDaysAgo(branch.lastUpdatedDaysAgo);
+  const defaultPremises = `${branch.address}, ${branch.city} ${branch.pincode}`;
 
   return (
     <PublicLayout branchSlug={branch.slug} branchName={branchName}>
@@ -79,74 +80,114 @@ export default function LicencePage() {
                 <TableRow>
                   <TableHead>{t('proof.columns.form')}</TableHead>
                   <TableHead>{t('proof.columns.number')}</TableHead>
-                  <TableHead>{t('proof.columns.holder')}</TableHead>
-                  <TableHead>Issue date</TableHead>
+                  <TableHead>{t('proof.columns.holderName')}</TableHead>
+                  <TableHead>{t('proof.columns.premises')}</TableHead>
+                  <TableHead>{t('proof.columns.issueDate')}</TableHead>
                   <TableHead>{t('proof.columns.validUntil')}</TableHead>
                   <TableHead>{t('proof.columns.status')}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {branch.licenses.map((license) => (
-                  <TableRow key={license.licenseNumber}>
-                    <TableCell className="font-medium text-foreground">
-                      {license.formType}
-                    </TableCell>
-                    <TableCell className="font-mono text-xs tabular-nums">
-                      {license.licenseNumber}
-                    </TableCell>
-                    <TableCell className="whitespace-normal">
-                      <div className="text-sm text-foreground">
-                        {license.holderName ?? branchName}
-                      </div>
-                      <div className="text-xs text-muted-foreground">
-                        {license.premisesAddress ??
-                          `${branch.address}, ${branch.city} ${branch.pincode}`}
-                      </div>
-                    </TableCell>
-                    <TableCell className="font-mono text-xs tabular-nums">
-                      {license.issueDate ?? '—'}
-                    </TableCell>
-                    <TableCell className="font-mono text-xs tabular-nums">
-                      {license.validUntil}
-                    </TableCell>
-                    <TableCell>
-                      <Badge
-                        variant={
-                          license.status === 'renewal_pending'
-                            ? 'due'
-                            : 'outline'
-                        }
-                      >
-                        {t(`proof.licenceStatus.${license.status}`)}
-                      </Badge>
+                {branch.licenses.length === 0 ? (
+                  <TableRow>
+                    <TableCell
+                      colSpan={7}
+                      className="py-6 text-center text-sm text-muted-foreground"
+                    >
+                      {t('branchLanding.noLicencesDisclosed')}
                     </TableCell>
                   </TableRow>
-                ))}
+                ) : (
+                  branch.licenses.map((license) => (
+                    <TableRow key={license.licenseNumber}>
+                      <TableCell className="font-medium whitespace-nowrap text-foreground">
+                        {license.formType}
+                      </TableCell>
+                      <TableCell className="font-mono text-xs whitespace-nowrap tabular-nums">
+                        {license.licenseNumber}
+                      </TableCell>
+                      <TableCell className="min-w-44 text-sm whitespace-normal text-foreground">
+                        {license.holderName ?? branchName}
+                      </TableCell>
+                      <TableCell className="min-w-52 text-xs whitespace-normal text-muted-foreground">
+                        {license.premisesAddress ?? defaultPremises}
+                      </TableCell>
+                      <TableCell className="font-mono text-xs whitespace-nowrap tabular-nums">
+                        {license.issueDate ?? '—'}
+                      </TableCell>
+                      <TableCell className="font-mono text-xs whitespace-nowrap tabular-nums">
+                        {license.validUntil}
+                      </TableCell>
+                      <TableCell className="whitespace-nowrap">
+                        <Badge
+                          variant={
+                            license.status === 'renewal_pending'
+                              ? 'due'
+                              : 'outline'
+                          }
+                        >
+                          {t(`proof.licenceStatus.${license.status}`)}
+                        </Badge>
+                      </TableCell>
+                    </TableRow>
+                  ))
+                )}
               </TableBody>
             </Table>
           </CardContent>
         </Card>
 
         <Card>
-          <CardContent className="grid gap-4 pt-5 text-sm sm:grid-cols-2">
-            <div>
-              <p className="text-xs text-muted-foreground">Owner</p>
-              <p className="font-medium text-foreground">
-                {branch.ownerName ?? branchName}
-              </p>
-            </div>
-            <div>
-              <p className="text-xs text-muted-foreground">GSTIN</p>
-              <p className="font-mono text-foreground tabular-nums">
-                {branch.gstin ?? '—'}
-              </p>
-            </div>
+          <CardHeader className="border-b border-border pb-4">
+            <CardTitle className="flex items-center gap-2 text-base">
+              <Building2 className="size-4 text-primary" aria-hidden="true" />
+              <span>{t('proof.ownerHeading')}</span>
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="pt-5">
+            <dl className="grid gap-4 text-sm sm:grid-cols-2">
+              <div>
+                <dt className="text-xs text-muted-foreground">
+                  {t('proof.pharmacyLabel')}
+                </dt>
+                <dd className="mt-1 font-medium text-foreground">
+                  {branchName}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs text-muted-foreground">
+                  {t('proof.addressLabel')}
+                </dt>
+                <dd className="mt-1 text-foreground">{defaultPremises}</dd>
+              </div>
+              <div>
+                <dt className="text-xs text-muted-foreground">
+                  {t('proof.ownerLabel')}
+                </dt>
+                <dd className="mt-1 font-medium text-foreground">
+                  {branch.ownerName ?? branchName}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs text-muted-foreground">
+                  {t('proof.gstinLabel')}
+                </dt>
+                <dd className="mt-1 font-mono text-foreground tabular-nums">
+                  {branch.gstin ?? '—'}
+                </dd>
+              </div>
+            </dl>
           </CardContent>
         </Card>
 
-        <div>
+        <div className="flex flex-wrap items-center gap-3">
           <Button asChild variant="outline" size="sm">
             <Link to={`/b/${branch.slug}`}>{t('proof.backToOverview')}</Link>
+          </Button>
+          <Button asChild variant="ghost" size="sm">
+            <Link to={`/b/${branch.slug}/pharmacist`}>
+              {t('nav.pharmacist')}
+            </Link>
           </Button>
         </div>
       </div>
