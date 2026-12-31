@@ -23,7 +23,8 @@ describe('ScheduleBadge', () => {
     render(<ScheduleBadge schedule="OTC" />);
     const badge = screen.getByText('OTC');
     expect(badge).not.toHaveClass('bg-schedule');
-    expect(badge).toHaveClass('border-border');
+    expect(badge).toHaveClass('border');
+    expect(badge).toHaveClass('text-foreground');
   });
 
   it('renders description when showDescription is true', () => {

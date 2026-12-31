@@ -27,7 +27,7 @@ export function ScheduleBadge({
         variant={isRestricted ? 'schedule' : 'outline'}
         aria-label={label}
         title={label}
-        className="font-mono text-[11px] font-semibold tracking-wider uppercase tabular-nums"
+        className="tabular"
       >
         {code}
       </Badge>

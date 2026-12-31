@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 
@@ -33,7 +34,7 @@ export function LanguageToggle({ className }: LanguageToggleProps) {
       role="group"
       aria-label={t('language.label')}
       className={cn(
-        'inline-flex items-center rounded-md border border-border bg-background p-0.5',
+        'inline-flex items-center gap-0.5 rounded-full border border-rule-strong bg-card p-0.5',
         className,
       )}
     >
@@ -47,13 +48,21 @@ export function LanguageToggle({ className }: LanguageToggleProps) {
             aria-label={t(titleKey)}
             onClick={() => handleSelect(code)}
             className={cn(
-              'rounded-sm px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+              'relative rounded-full px-3 py-1.5 text-xs font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
               isActive
-                ? 'bg-primary text-primary-foreground'
-                : 'text-muted-foreground hover:text-foreground',
+                ? 'text-primary-foreground'
+                : 'text-muted-foreground hover:text-ink',
             )}
           >
-            {t(labelKey)}
+            {isActive ? (
+              <motion.span
+                layoutId="language-active"
+                aria-hidden="true"
+                className="absolute inset-0 rounded-full bg-ink"
+                transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+              />
+            ) : null}
+            <span className="relative">{t(labelKey)}</span>
           </button>
         );
       })}

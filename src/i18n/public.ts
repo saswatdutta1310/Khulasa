@@ -27,6 +27,12 @@ export const publicTranslations = {
       proof: 'Proof & Licenses',
       check: 'Prescription Check',
       activeRegister: 'Register',
+      menu: 'Open register menu',
+      closeMenu: 'Close register menu',
+      mobilePanelLabel: 'Register menu',
+      quickSearch: 'Search the register',
+      quickSearchPlaceholder: 'Search medicines',
+      backToTop: 'Back to top',
     },
     footer: {
       adrHeading: 'ADR Helpline (Pharmacovigilance)',
@@ -109,6 +115,42 @@ export const publicTranslations = {
       searchButton: 'Search stock',
       browseAllStock: 'Browse full stock',
       verifyLicence: 'Verify licence',
+      verifyLicenceAndPharmacist: 'Verify licence & pharmacist',
+      heroMetrics: {
+        disclosedItems: 'Disclosed items',
+        activeLicences: 'Active licences',
+        counterHours: 'Counter hours',
+        open24h: '24h IST',
+        scheduledHours: 'IST schedule',
+      },
+      snapshot: {
+        eyebrow: 'Live register snapshot',
+        stockHeading: 'Sample disclosed stock',
+        viewAll: 'View all {{count}} items',
+        disclosureOnlyTag: 'No online sales · Counter disclosure only',
+      },
+      howItWorks: {
+        eyebrow: 'How this register works',
+        heading: 'Three steps before you visit the counter',
+        steps: {
+          searchTitle: 'Check stock & MRP',
+          searchBody:
+            'Search generic or brand names and compare disclosed MRP before visiting.',
+          verifyTitle: 'Verify schedule & pharmacist',
+          verifyBody:
+            'Confirm whether a valid prescription (H, H1, or X) is required and who is on duty.',
+          visitTitle: 'Visit licensed premises',
+          visitBody:
+            'Check Form 20/21 licences, opening hours, and counter address for in-person dispensing.',
+        },
+      },
+      featuredStock: {
+        eyebrow: 'Disclosed inventory',
+        heading: 'Available at this counter',
+        viewAll: 'Browse full stock',
+        viewDetails: 'View disclosure',
+      },
+      scheduleLegendLabel: 'Schedule guide:',
       licencesHeading: 'Disclosed licences (sample)',
       validUntil: 'Valid until {{date}}',
       licenceStatus: {
@@ -207,6 +249,8 @@ export const publicTranslations = {
       form: 'Form',
       pack: 'Pack',
       priceUnit: 'Price unit',
+      priceRegisterHeading: 'Price register',
+      specHeading: 'Specification sheet',
       scheduleNoticeHeading: 'Prescription & schedule notice',
       scheduleOtcBody:
         'Over-the-counter (OTC) item. Listed for counter availability disclosure only. Ask a pharmacist or doctor if you are unsure.',
@@ -370,6 +414,12 @@ export const publicTranslations = {
       proof: 'प्रमाण और लाइसेंस',
       check: 'पर्ची जाँच',
       activeRegister: 'रजिस्टर',
+      menu: 'रजिस्टर मेनू खोलें',
+      closeMenu: 'रजिस्टर मेनू बंद करें',
+      mobilePanelLabel: 'रजिस्टर मेनू',
+      quickSearch: 'रजिस्टर में खोजें',
+      quickSearchPlaceholder: 'दवाइयाँ खोजें',
+      backToTop: 'ऊपर जाएँ',
     },
     footer: {
       adrHeading: 'एडीआर हेल्पलाइन (फार्माकोविजिलेंस)',
@@ -452,6 +502,41 @@ export const publicTranslations = {
       searchButton: 'स्टॉक खोजें',
       browseAllStock: 'पूरा स्टॉक देखें',
       verifyLicence: 'लाइसेंस सत्यापित करें',
+      verifyLicenceAndPharmacist: 'लाइसेंस और फ़ार्मासिस्ट देखें',
+      heroMetrics: {
+        disclosedItems: 'प्रकट प्रविष्टियाँ',
+        activeLicences: 'सक्रिय लाइसेंस',
+        counterHours: 'काउंटर समय',
+        open24h: '24 घंटे IST',
+        scheduledHours: 'IST समय-सारणी',
+      },
+      snapshot: {
+        eyebrow: 'लाइव रजिस्टर झलक',
+        stockHeading: 'नमूना प्रकट स्टॉक',
+        viewAll: 'सभी {{count}} प्रविष्टियाँ देखें',
+        disclosureOnlyTag: 'ऑनलाइन बिक्री नहीं · केवल काउंटर प्रकटीकरण',
+      },
+      howItWorks: {
+        eyebrow: 'यह रजिस्टर कैसे काम करता है',
+        heading: 'काउंटर पर जाने से पहले तीन चरण',
+        steps: {
+          searchTitle: 'स्टॉक और एमआरपी जाँचें',
+          searchBody: 'जाने से पहले जेनेरिक या ब्रांड नाम खोजें और प्रकट एमआरपी देखें।',
+          verifyTitle: 'अनुसूची और फ़ार्मासिस्ट सत्यापित करें',
+          verifyBody:
+            'जानें कि वैध पर्ची (H, H1 या X) आवश्यक है या नहीं और ड्यूटी पर कौन है।',
+          visitTitle: 'लाइसेंस प्राप्त परिसर पर जाएँ',
+          visitBody:
+            'प्रत्यक्ष वितरण के लिए फॉर्म 20/21 लाइसेंस, खुलने का समय और पता देखें।',
+        },
+      },
+      featuredStock: {
+        eyebrow: 'प्रकट स्टॉक सूची',
+        heading: 'इस काउंटर पर उपलब्ध',
+        viewAll: 'पूरा स्टॉक देखें',
+        viewDetails: 'विवरण देखें',
+      },
+      scheduleLegendLabel: 'अनुसूची मार्गदर्शिका:',
       licencesHeading: 'प्रकट लाइसेंस (नमूना)',
       validUntil: '{{date}} तक वैध',
       licenceStatus: {
@@ -548,6 +633,8 @@ export const publicTranslations = {
       form: 'प्रकार (फ़ॉर्म)',
       pack: 'पैक',
       priceUnit: 'मूल्य इकाई',
+      priceRegisterHeading: 'मूल्य रजिस्टर',
+      specHeading: 'विवरण पत्रक',
       scheduleNoticeHeading: 'पर्ची और अनुसूची सूचना',
       scheduleOtcBody:
         'ओवर-द-काउंटर (OTC) सामग्री। केवल काउंटर उपलब्धता की जानकारी के लिए सूचीबद्ध। किसी भी संदेह पर फ़ार्मासिस्ट या डॉक्टर से पूछें।',

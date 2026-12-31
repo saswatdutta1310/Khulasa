@@ -65,12 +65,16 @@ export function DateStamp({
           : { type: 'spring', stiffness: 420, damping: 24, mass: 0.8 }
       }
       className={cn(
-        'inline-flex shrink-0 -rotate-3 items-center justify-center rounded-full border-2 bg-card p-1 select-none',
+        'relative inline-flex shrink-0 -rotate-3 items-center justify-center rounded-full border-2 bg-card p-1 select-none',
         sizeTokens.outer,
         STATUS_STYLES[status],
         className,
       )}
     >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-1 animate-seal rounded-full border border-dashed border-current/30 motion-reduce:animate-none"
+      />
       <div
         className={cn(
           'flex size-full flex-col items-center justify-center rounded-full border border-current/50 text-center',
@@ -87,7 +91,7 @@ export function DateStamp({
         </span>
         <span
           className={cn(
-            'my-1 border-y border-current/35 px-1 py-0.5 font-mono leading-none font-semibold tracking-tight tabular-nums',
+            'my-1 border-y border-current/35 px-1 py-0.5 font-mono leading-none font-semibold tracking-tight tabular',
             sizeTokens.date,
           )}
         >

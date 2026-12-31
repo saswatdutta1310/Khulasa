@@ -12,7 +12,7 @@ export function SampleDataRibbon({ className }: SampleDataRibbonProps) {
     <div
       role="status"
       className={cn(
-        'border-b border-border bg-secondary px-4 py-1.5 text-center text-xs font-medium tracking-wide text-secondary-foreground',
+        'border-b border-rule bg-secondary px-4 py-1.5 text-center font-mono text-[10px] font-medium tracking-[0.16em] text-secondary-foreground uppercase',
         className,
       )}
     >

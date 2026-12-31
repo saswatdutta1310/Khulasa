@@ -5,10 +5,8 @@ import { cn } from '@/lib/utils';
 
 const bottomLinkClass = ({ isActive }: { isActive: boolean }) =>
   cn(
-    'flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-sm px-0.5 py-1.5 text-[11px] leading-tight font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
-    isActive
-      ? 'font-semibold text-primary'
-      : 'text-foreground/75 hover:text-foreground',
+    'relative flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-0.5 py-2 text-[11px] leading-tight font-medium tracking-tight transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+    isActive ? 'text-signal' : 'text-band-fg/70 hover:text-band-fg',
   );
 
 export function PublicBottomBar() {
@@ -18,9 +16,9 @@ export function PublicBottomBar() {
     <nav
       role="navigation"
       aria-label={t('nav.mobileBottomLabel')}
-      className="fixed right-0 bottom-0 left-0 z-40 border-t border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/85 md:hidden"
+      className="fixed right-0 bottom-0 left-0 z-40 border-t border-band-line bg-band text-band-fg md:hidden"
     >
-      <div className="mx-auto grid max-w-5xl grid-cols-4 gap-x-0.5 px-1 py-1">
+      <div className="mx-auto grid max-w-5xl grid-cols-4 gap-x-0.5 px-1.5 pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))]">
         <NavLink to="/" end className={bottomLinkClass}>
           <Home className="size-4 shrink-0" aria-hidden="true" />
           <span className="max-w-full truncate">{t('nav.home')}</span>
