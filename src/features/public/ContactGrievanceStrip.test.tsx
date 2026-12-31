@@ -25,7 +25,7 @@ describe('ContactGrievanceStrip', () => {
       `tel:${branch.phone}`,
     );
     expect(
-      screen.getByRole('link', { name: /report side effect or grievance/i }),
-    ).toHaveAttribute('href', `/b/${branch.slug}/report`);
+      screen.getByRole('link', { name: /disclosure policy/i }),
+    ).toHaveAttribute('href', '/policies');
   });
 });

@@ -1,6 +1,5 @@
 import { UserCheck, UserRound } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import type { PharmacistInfo } from '@/lib/types';
@@ -10,10 +9,7 @@ export interface PharmacistCardProps {
   branchSlug?: string;
 }
 
-export function PharmacistCard({
-  pharmacist,
-  branchSlug,
-}: PharmacistCardProps) {
+export function PharmacistCard({ pharmacist }: PharmacistCardProps) {
   const { t } = useTranslation('public');
 
   return (
@@ -67,17 +63,6 @@ export function PharmacistCard({
             ) : null}
           </div>
         </div>
-
-        {branchSlug ? (
-          <div className="border-t border-border px-6 py-3">
-            <Link
-              to={`/b/${branchSlug}/pharmacist`}
-              className="rounded-sm text-xs font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-            >
-              {t('branchLanding.viewPharmacistDetails')}
-            </Link>
-          </div>
-        ) : null}
       </CardContent>
     </Card>
   );

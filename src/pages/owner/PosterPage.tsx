@@ -23,7 +23,7 @@ export default function PosterPage() {
             {t('poster.branchNotFoundHint')}
           </p>
           <Button asChild className="mt-4" variant="outline">
-            <Link to="/console">
+            <Link to="/owner">
               <ArrowLeft className="size-4" />
               {t('poster.backToConsole')}
             </Link>
@@ -73,7 +73,7 @@ export default function PosterPage() {
             </Button>
           </div>
           <Button asChild variant="outline" size="sm">
-            <Link to="/console">
+            <Link to="/owner">
               <ArrowLeft className="size-4" />
               {t('poster.backToConsole')}
             </Link>

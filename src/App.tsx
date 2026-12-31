@@ -1,12 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  BrowserRouter,
-  Navigate,
-  Route,
-  Routes,
-  useParams,
-} from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 
 const HomePage = lazy(() => import('./pages/public/HomePage'));
 const BranchPage = lazy(() => import('./pages/public/BranchPage'));
@@ -14,21 +8,13 @@ const StockPage = lazy(() => import('./pages/public/StockPage'));
 const MedicineDetailPage = lazy(
   () => import('./pages/public/MedicineDetailPage'),
 );
-const LicencePage = lazy(() => import('./pages/public/LicencePage'));
-const PharmacistPage = lazy(() => import('./pages/public/PharmacistPage'));
 const AboutPage = lazy(() => import('./pages/public/AboutPage'));
 const ContactPage = lazy(() => import('./pages/public/ContactPage'));
 const PoliciesPage = lazy(() => import('./pages/public/PoliciesPage'));
-const CheckPage = lazy(() => import('./pages/public/CheckPage'));
 const NotFoundPage = lazy(() => import('./pages/public/NotFoundPage'));
 
-const UpdatesPage = lazy(() => import('./pages/owner/UpdatesPage'));
 const PosterPage = lazy(() => import('./pages/owner/PosterPage'));
-const InspectionPage = lazy(() => import('./pages/owner/InspectionPage'));
-const ConsolePage = lazy(() => import('./pages/owner/ConsolePage'));
 const OwnerPage = lazy(() => import('./pages/owner/OwnerPage'));
-
-const ReportPage = lazy(() => import('./pages/adr/ReportPage'));
 
 function SampleDataRibbon() {
   const { t } = useTranslation('public');
@@ -42,9 +28,8 @@ function SampleDataRibbon() {
   );
 }
 
-function ProofRedirect() {
-  const { slug = '' } = useParams();
-  return <Navigate to={`/b/${slug}/licence`} replace />;
+function HomeRedirect() {
+  return <Navigate to="/" replace />;
 }
 
 export function AppRoutes() {
@@ -61,20 +46,20 @@ export function AppRoutes() {
               path="/b/:slug/medicine/:id"
               element={<MedicineDetailPage />}
             />
-            <Route path="/b/:slug/licence" element={<LicencePage />} />
-            <Route path="/b/:slug/proof" element={<ProofRedirect />} />
-            <Route path="/b/:slug/pharmacist" element={<PharmacistPage />} />
-            <Route path="/b/:slug/updates" element={<UpdatesPage />} />
+            <Route path="/b/:slug/licence" element={<HomeRedirect />} />
+            <Route path="/b/:slug/proof" element={<HomeRedirect />} />
+            <Route path="/b/:slug/pharmacist" element={<HomeRedirect />} />
+            <Route path="/b/:slug/updates" element={<HomeRedirect />} />
             <Route path="/b/:slug/about" element={<AboutPage />} />
             <Route path="/b/:slug/contact" element={<ContactPage />} />
-            <Route path="/b/:slug/check" element={<CheckPage />} />
+            <Route path="/b/:slug/check" element={<HomeRedirect />} />
             <Route path="/b/:slug/poster" element={<PosterPage />} />
-            <Route path="/b/:slug/inspection" element={<InspectionPage />} />
-            <Route path="/b/:slug/report" element={<ReportPage />} />
+            <Route path="/b/:slug/inspection" element={<HomeRedirect />} />
+            <Route path="/b/:slug/report" element={<HomeRedirect />} />
 
             <Route path="/policies" element={<PoliciesPage />} />
             <Route path="/owner" element={<OwnerPage />} />
-            <Route path="/console" element={<ConsolePage />} />
+            <Route path="/console" element={<HomeRedirect />} />
 
             <Route path="*" element={<NotFoundPage />} />
           </Routes>

@@ -12,7 +12,7 @@ describe('LicenceCard', () => {
     await i18n.changeLanguage('en');
   });
 
-  it('renders disclosed licence numbers, validity dates, and proof link', () => {
+  it('renders disclosed licence numbers and validity dates', () => {
     render(
       <MemoryRouter>
         <LicenceCard branchSlug={branch.slug} licenses={branch.licenses} />
@@ -29,8 +29,5 @@ describe('LicenceCard', () => {
     expect(
       screen.getAllByText(branch.licenses[0]!.holderName!).length,
     ).toBeGreaterThan(0);
-    expect(
-      screen.getByRole('link', { name: /view licence & register details/i }),
-    ).toHaveAttribute('href', `/b/${branch.slug}/licence`);
   });
 });

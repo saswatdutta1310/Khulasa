@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Clock, Search, ShieldCheck } from 'lucide-react';
+import { Clock, Search } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -94,17 +94,11 @@ export function BranchOpenActions({ branch, now }: BranchOpenActionsProps) {
         </Button>
       </form>
 
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div>
         <Button asChild size="lg" variant="secondary" className="w-full">
           <Link to={`/b/${branch.slug}/stock`}>
             <Search className="size-4" aria-hidden="true" />
             {t('branchLanding.searchMedicines')}
-          </Link>
-        </Button>
-        <Button asChild variant="outline" size="lg" className="w-full">
-          <Link to={`/b/${branch.slug}/licence`}>
-            <ShieldCheck className="size-4" aria-hidden="true" />
-            {t('branchLanding.verifyLicence')}
           </Link>
         </Button>
       </div>

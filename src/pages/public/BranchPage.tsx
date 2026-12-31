@@ -3,7 +3,6 @@ import { Link, useParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { useBranch } from '@/hooks/useBranch';
 import { BranchDetailsSections } from '@/features/public/BranchDetailsSections';
-import { BranchListenButton } from '@/features/public/BranchListenButton';
 import { BranchOpenActions } from '@/features/public/BranchOpenActions';
 import { BranchSummary } from '@/features/public/BranchSummary';
 import { ContactGrievanceStrip } from '@/features/public/ContactGrievanceStrip';
@@ -41,9 +40,6 @@ export default function BranchPage() {
     <PublicLayout branchSlug={branch.slug} branchName={branchName}>
       <div className="space-y-6">
         <BranchSummary branch={branch} />
-        <div className="flex justify-end">
-          <BranchListenButton branch={branch} />
-        </div>
         <BranchOpenActions branch={branch} />
         <div className="grid gap-6 md:grid-cols-2">
           <LicenceCard branchSlug={branch.slug} licenses={branch.licenses} />

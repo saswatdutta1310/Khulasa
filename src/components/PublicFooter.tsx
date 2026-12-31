@@ -164,16 +164,6 @@ export function PublicFooter({ branchSlug }: PublicFooterProps) {
             <p className="mt-1 text-xs leading-relaxed">
               {t('footer.adrDescription')}
             </p>
-            {branchSlug ? (
-              <p className="mt-3 border-t border-border pt-2.5 text-xs">
-                <Link
-                  to={`/b/${branchSlug}/report`}
-                  className="rounded-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                >
-                  {t('footer.reportAdrLink')}
-                </Link>
-              </p>
-            ) : null}
           </div>
 
           {branch?.grievanceOfficer ? (

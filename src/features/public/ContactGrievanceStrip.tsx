@@ -4,14 +4,11 @@ import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 
 export interface ContactGrievanceStripProps {
-  branchSlug: string;
+  branchSlug?: string;
   phone: string;
 }
 
-export function ContactGrievanceStrip({
-  branchSlug,
-  phone,
-}: ContactGrievanceStripProps) {
+export function ContactGrievanceStrip({ phone }: ContactGrievanceStripProps) {
   const { t } = useTranslation('public');
 
   return (
@@ -43,18 +40,6 @@ export function ContactGrievanceStrip({
           {t('branchLanding.grievanceHeading')}
         </span>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
-          <Link
-            to={`/b/${branchSlug}/check`}
-            className="rounded-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-          >
-            {t('branchLanding.counterCheck')}
-          </Link>
-          <Link
-            to={`/b/${branchSlug}/report`}
-            className="rounded-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-          >
-            {t('branchLanding.reportGrievance')}
-          </Link>
           <Link
             to="/policies"
             className="rounded-sm text-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"

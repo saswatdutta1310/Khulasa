@@ -20,16 +20,4 @@ describe('PublicFooter', () => {
     );
     expect(screen.getByText(/not government-approved/i)).toBeInTheDocument();
   });
-
-  it('links to the branch ADR report page when branchSlug is set', () => {
-    render(
-      <MemoryRouter>
-        <PublicFooter branchSlug="gomti-nagar-main" />
-      </MemoryRouter>,
-    );
-
-    expect(
-      screen.getByRole('link', { name: /submit branch adr report/i }),
-    ).toHaveAttribute('href', '/b/gomti-nagar-main/report');
-  });
 });

@@ -18,7 +18,7 @@ describe('App', () => {
     ).toBeInTheDocument();
   });
 
-  it('redirects /b/:slug/proof to the licence page', async () => {
+  it('redirects old compliance routes to home', async () => {
     render(
       <MemoryRouter initialEntries={['/b/gomti-hospital-pharmacy/proof']}>
         <AppRoutes />
@@ -26,22 +26,18 @@ describe('App', () => {
     );
 
     expect(
-      await screen.findAllByText(
-        /UP-LKO-20F-SAMPLE-103/i,
+      await screen.findByText(
+        /khulasa pharmacy disclosure directory/i,
         {},
         { timeout: 5000 },
       ),
-    ).not.toHaveLength(0);
+    ).toBeInTheDocument();
   });
 
   it.each([
     {
       path: '/b/gomti-hospital-pharmacy/medicine/gomti-1',
       match: /Arogya Sample Labs/i,
-    },
-    {
-      path: '/b/gomti-hospital-pharmacy/pharmacist',
-      match: /UPPC-SAMPLE-00412/i,
     },
     {
       path: '/b/gomti-hospital-pharmacy/about',

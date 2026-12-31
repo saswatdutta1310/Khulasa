@@ -1,16 +1,15 @@
 import { FileBadge2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import type { LicenseRecord } from '@/lib/types';
 
 export interface LicenceCardProps {
-  branchSlug: string;
+  branchSlug?: string;
   licenses: LicenseRecord[];
 }
 
-export function LicenceCard({ branchSlug, licenses }: LicenceCardProps) {
+export function LicenceCard({ licenses }: LicenceCardProps) {
   const { t } = useTranslation('public');
 
   return (
@@ -62,14 +61,6 @@ export function LicenceCard({ branchSlug, licenses }: LicenceCardProps) {
             ))}
           </ul>
         )}
-        <div className="border-t border-border px-6 py-3">
-          <Link
-            to={`/b/${branchSlug}/licence`}
-            className="rounded-sm text-xs font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-          >
-            {t('branchLanding.viewProofDetails')}
-          </Link>
-        </div>
       </CardContent>
     </Card>
   );

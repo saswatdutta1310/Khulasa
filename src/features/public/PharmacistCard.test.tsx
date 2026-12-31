@@ -28,9 +28,6 @@ describe('PharmacistCard', () => {
       'src',
       pharmacist.photoUrl,
     );
-    expect(
-      screen.getByRole('link', { name: /view pharmacist & duty hours/i }),
-    ).toHaveAttribute('href', `/b/${branch.slug}/pharmacist`);
   });
 
   it('renders placeholder portrait when photoUrl is absent', () => {

@@ -4,7 +4,6 @@ import {
   Layers,
   MapPin,
   QrCode,
-  History,
   Info,
   Phone,
 } from 'lucide-react';
@@ -165,13 +164,6 @@ export function BranchDetailsSections({ branch }: BranchDetailsSectionsProps) {
               >
                 <Phone className="size-3.5" aria-hidden="true" />
                 {t('branchLanding.contactHoursLink')}
-              </Link>
-              <Link
-                to={`/b/${branch.slug}/updates`}
-                className="inline-flex items-center gap-1 rounded-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-              >
-                <History className="size-3.5" aria-hidden="true" />
-                {t('branchLanding.updatesHistoryLink')}
               </Link>
               <Link
                 to={`/b/${branch.slug}/poster`}

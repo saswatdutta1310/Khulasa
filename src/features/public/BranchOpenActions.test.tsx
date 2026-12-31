@@ -20,7 +20,7 @@ describe('BranchOpenActions', () => {
     await i18n.changeLanguage('en');
   });
 
-  it('shows open status and links to stock search and licence verification', () => {
+  it('shows open status and links to stock search', () => {
     render(
       <MemoryRouter>
         <BranchOpenActions branch={open24Branch} />
@@ -35,9 +35,6 @@ describe('BranchOpenActions', () => {
     expect(
       screen.getByRole('link', { name: /search medicines/i }),
     ).toHaveAttribute('href', `/b/${open24Branch.slug}/stock`);
-    expect(
-      screen.getByRole('link', { name: /verify licence/i }),
-    ).toHaveAttribute('href', `/b/${open24Branch.slug}/licence`);
   });
 
   it('navigates to stock search with query when search form is submitted', () => {

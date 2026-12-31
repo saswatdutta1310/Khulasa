@@ -97,15 +97,6 @@ export function PublicHeader({
               <NavLink to={`/b/${branchSlug}/stock`} className={navLinkClass}>
                 {t('nav.medicines')}
               </NavLink>
-              <NavLink to={`/b/${branchSlug}/licence`} className={navLinkClass}>
-                {t('nav.licence')}
-              </NavLink>
-              <NavLink
-                to={`/b/${branchSlug}/pharmacist`}
-                className={navLinkClass}
-              >
-                {t('nav.pharmacist')}
-              </NavLink>
               <NavLink to={`/b/${branchSlug}/about`} className={navLinkClass}>
                 {t('nav.about')}
               </NavLink>

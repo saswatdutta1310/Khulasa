@@ -51,26 +51,17 @@ describe('HomePage', () => {
     expect(
       screen.getByRole('link', { name: /Open branch page/i }),
     ).toHaveAttribute('href', '/b/civil-lines-chemist');
-
-    const preview = screen.getByRole('complementary', {
-      name: /Live phone preview/i,
-    });
-    expect(preview).toHaveTextContent('Civil Lines Retail Chemist (Sample)');
-    expect(preview).toHaveTextContent('UP-PRJ-20-SAMPLE-201');
   });
 
-  it('links to console, counter poster, and inspection file for the selected branch', () => {
+  it('links to owner console and counter poster for the selected branch', () => {
     renderHomePage();
 
     expect(
       screen.getByRole('link', { name: /Owner console/i }),
-    ).toHaveAttribute('href', '/console');
+    ).toHaveAttribute('href', '/owner');
     expect(
       screen.getByRole('link', { name: /Counter QR poster/i }),
     ).toHaveAttribute('href', '/b/gomti-hospital-pharmacy/poster');
-    expect(
-      screen.getByRole('link', { name: /Inspection file/i }),
-    ).toHaveAttribute('href', '/b/gomti-hospital-pharmacy/inspection');
 
     fireEvent.click(
       screen.getByRole('button', { name: /Kashi Gate Medical Store/i }),
@@ -79,8 +70,5 @@ describe('HomePage', () => {
     expect(
       screen.getByRole('link', { name: /Counter QR poster/i }),
     ).toHaveAttribute('href', '/b/kashi-medical-store/poster');
-    expect(
-      screen.getByRole('link', { name: /Inspection file/i }),
-    ).toHaveAttribute('href', '/b/kashi-medical-store/inspection');
   });
 });
