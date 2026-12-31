@@ -121,7 +121,7 @@ export default function ContactPage() {
             <div className="space-y-6 px-6 py-6">
               {branch.grievanceOfficer ? (
                 <div className="space-y-2">
-                  <p className="text-title font-semibold">
+                  <p className="title font-semibold">
                     {branch.grievanceOfficer.name}
                   </p>
                   <p className="text-xs text-muted-foreground">

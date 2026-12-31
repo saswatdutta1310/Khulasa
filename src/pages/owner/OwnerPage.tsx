@@ -34,7 +34,7 @@ export default function OwnerPage() {
               ख
             </span>
             <div className="space-y-0.5">
-              <p className="text-title font-semibold">
+              <p className="title font-semibold">
                 {t('console.workspaceTitle')}
               </p>
               <p className="font-mono text-[10px] tracking-[0.16em] text-band-muted uppercase">
@@ -81,7 +81,7 @@ export default function OwnerPage() {
           <section className="mx-auto max-w-5xl px-4 py-6 sm:px-6">
             <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-rule bg-card p-5 shadow-card">
               <div>
-                <h2 className="text-title font-semibold">
+                <h2 className="title font-semibold">
                   {t('poster.toolbarTitle')}
                 </h2>
                 <p className="text-xs text-muted-foreground">

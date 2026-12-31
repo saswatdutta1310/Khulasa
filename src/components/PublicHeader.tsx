@@ -213,7 +213,7 @@ export function PublicHeader({
               ))}
               <a
                 href={`tel:${branch.phone.replace(/\s+/g, '')}`}
-                className="mt-2 flex items-center gap-2 rounded-xl border border-moss/30 px-3 py-3 text-sm"
+                className="mt-2 flex items-center gap-2 rounded-xl border border-band-line-strong px-3 py-3 text-sm"
               >
                 <Phone className="size-4 text-signal" aria-hidden="true" />
                 <span className="font-mono tabular">{branch.phone}</span>

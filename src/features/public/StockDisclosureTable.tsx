@@ -478,7 +478,7 @@ export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
                   <CardHeader className="px-4">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0 flex-1">
-                        <CardTitle className="text-title break-words">
+                        <CardTitle className="title break-words">
                           {item.genericName}
                         </CardTitle>
                         <p className="mt-0.5 text-xs break-words text-muted-foreground tabular-nums">
