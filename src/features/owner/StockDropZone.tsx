@@ -2,16 +2,8 @@ import { useRef, useState, type ChangeEvent, type DragEvent } from 'react';
 import { FileSpreadsheet, ShieldCheck, Upload, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
+import { SAMPLE_DEMO_CSV } from '@/features/owner/csvMapping';
 import { cn } from '@/lib/utils';
-
-export const SAMPLE_DEMO_CSV = [
-  'Generic Name,Brand,Strength,Dosage Form,Schedule,Availability,MRP (INR),Pack Size,Patient Name,Phone,Cost Price',
-  'Paracetamol,SampleDol 500,500 mg,Tablet,OTC,in_stock,18,strip of 15,Sample Patient R. Kumar,9800000001,11',
-  'Metformin,SampleFormin 500,500 mg,Tablet,H,low_stock,42,strip of 20,Sample Patient S. Devi,9800000002,28',
-  ',SampleMissing 250,250 mg,Capsule,H1,in_stock,95,strip of 10,,,',
-  'Amoxicillin,SampleMox 500,500 mg,Capsule,H2,available,-15,strip of 10,,,',
-  '<script>alert(1)</script>Cetirizine,SampleCet 10,10 mg,Tablet,OTC,out_of_stock,20,strip of 10,,,',
-].join('\n');
 
 export interface StockDropZoneProps {
   fileName: string | null;
