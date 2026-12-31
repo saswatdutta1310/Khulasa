@@ -262,6 +262,12 @@ export const publicTranslations = {
       introHeading: 'About this pharmacy',
       contactLink: 'Contact & grievance details',
     },
+    contactPage: {
+      noFormNote:
+        'There is no online message or order form. Use the counter enquiry phone during opening hours, or contact the grievance officer directly.',
+      grievancePoliciesLink: 'View grievance & ADR policies',
+      reportIssueLink: 'Prepare an ADR or counter grievance note',
+    },
     policies: {
       heading: 'Disclosure Policies & Legal Notices',
       subtitle:
@@ -646,6 +652,12 @@ export const publicTranslations = {
     aboutPage: {
       introHeading: 'इस फ़ार्मेसी के बारे में',
       contactLink: 'संपर्क और शिकायत विवरण',
+    },
+    contactPage: {
+      noFormNote:
+        'यहाँ कोई ऑनलाइन संदेश या ऑर्डर फ़ॉर्म नहीं है। खुलने के समय काउंटर पूछताछ फ़ोन का उपयोग करें, या सीधे शिकायत अधिकारी से संपर्क करें।',
+      grievancePoliciesLink: 'शिकायत और एडीआर नीतियाँ देखें',
+      reportIssueLink: 'एडीआर या काउंटर शिकायत नोट तैयार करें',
     },
     policies: {
       heading: 'प्रकटीकरण नीतियाँ एवं विधिक सूचनाएँ',
