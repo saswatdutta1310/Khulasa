@@ -197,6 +197,26 @@ export const publicTranslations = {
       clearFilters: 'Clear filters',
       downloadCsv: 'Download CSV',
     },
+    medicineDetail: {
+      notFoundHeading: 'Medicine record not found',
+      notFoundBody:
+        'This medicine entry is not listed in the current sample register for this branch.',
+      backToStock: 'Back to all medicines',
+      composition: 'Composition',
+      manufacturer: 'Manufacturer',
+      strength: 'Strength',
+      form: 'Form',
+      pack: 'Pack',
+      priceUnit: 'Price unit',
+      scheduleNoticeHeading: 'Prescription & schedule notice',
+      scheduleOtcBody:
+        'Over-the-counter (OTC) item. Listed for counter availability disclosure only. Ask a pharmacist or doctor if you are unsure.',
+      sameSaltHeading: 'Other items with the same salt',
+      askBeforeChanging: 'Ask your doctor or pharmacist before changing',
+      noSameSaltItems: 'No other brands with the same salt are listed here.',
+      disclosureNote:
+        'Listed for counter disclosure only. No uses, dosage, online orders, or counter enquiries are provided here.',
+    },
     proof: {
       heading: 'Licence & Pharmacist Disclosure',
       lastConfirmed: 'Last confirmed by owner on {{date}}',
@@ -545,6 +565,26 @@ export const publicTranslations = {
       allAvailability: 'सभी उपलब्धता',
       clearFilters: 'फ़िल्टर साफ़ करें',
       downloadCsv: 'CSV डाउनलोड करें',
+    },
+    medicineDetail: {
+      notFoundHeading: 'दवाई का विवरण नहीं मिला',
+      notFoundBody:
+        'यह दवाई प्रविष्टि इस शाखा के वर्तमान नमूना रजिस्टर में सूचीबद्ध नहीं है।',
+      backToStock: 'सभी दवाइयों पर लौटें',
+      composition: 'संरचना (कंपोज़िशन)',
+      manufacturer: 'निर्माता',
+      strength: 'शक्ति (स्ट्रेंथ)',
+      form: 'प्रकार (फ़ॉर्म)',
+      pack: 'पैक',
+      priceUnit: 'मूल्य इकाई',
+      scheduleNoticeHeading: 'पर्ची और अनुसूची सूचना',
+      scheduleOtcBody:
+        'ओवर-द-काउंटर (OTC) सामग्री। केवल काउंटर उपलब्धता की जानकारी के लिए सूचीबद्ध। किसी भी संदेह पर फ़ार्मासिस्ट या डॉक्टर से पूछें।',
+      sameSaltHeading: 'समान सॉल्ट वाली अन्य दवाइयाँ',
+      askBeforeChanging: 'बदलने से पहले अपने डॉक्टर या फ़ार्मासिस्ट से पूछें',
+      noSameSaltItems: 'समान सॉल्ट वाले अन्य ब्रांड यहाँ सूचीबद्ध नहीं हैं।',
+      disclosureNote:
+        'केवल काउंटर प्रकटीकरण के लिए सूचीबद्ध। यहाँ उपयोग, खुराक, ऑनलाइन ऑर्डर या पूछताछ की सुविधा नहीं है।',
     },
     proof: {
       heading: 'लाइसेंस और फ़ार्मासिस्ट प्रकटीकरण',

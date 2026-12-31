@@ -5,7 +5,11 @@ import { ScheduleBadge } from '@/components/ScheduleBadge';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { getHospitalPrices, formatInr } from '@/features/public/stockPricing';
+import {
+  formatInr,
+  getHospitalPrices,
+  isHospitalPriceDisclosed,
+} from '@/features/public/stockPricing';
 import { useBranch } from '@/hooks/useBranch';
 import { PublicLayout } from '@/layouts/PublicLayout';
 
@@ -21,6 +25,9 @@ export default function MedicineDetailPage() {
           <h1 className="text-xl font-semibold text-foreground">
             {t('branchLanding.notFoundHeading')}
           </h1>
+          <p className="text-sm text-muted-foreground">
+            {t('branchLanding.notFoundBody')}
+          </p>
           <Button asChild variant="outline">
             <Link to="/">{t('branchLanding.backToDirectory')}</Link>
           </Button>
@@ -38,18 +45,24 @@ export default function MedicineDetailPage() {
       <PublicLayout branchSlug={branch.slug} branchName={branchName}>
         <section className="space-y-4 rounded-lg border border-border bg-card p-6">
           <h1 className="text-xl font-semibold text-foreground">
-            {t('stock.empty')}
+            {t('medicineDetail.notFoundHeading')}
           </h1>
+          <p className="text-sm text-muted-foreground">
+            {t('medicineDetail.notFoundBody')}
+          </p>
           <Button asChild variant="outline">
-            <Link to={`/b/${branch.slug}/stock`}>{t('nav.stock')}</Link>
+            <Link to={`/b/${branch.slug}/stock`}>
+              {t('medicineDetail.backToStock')}
+            </Link>
           </Button>
         </section>
       </PublicLayout>
     );
   }
 
-  const isHospital = branch.type === 'hospital';
-  const prices = isHospital ? getHospitalPrices(item) : null;
+  const prices = isHospitalPriceDisclosed(branch)
+    ? getHospitalPrices(item)
+    : null;
 
   return (
     <PublicLayout branchSlug={branch.slug} branchName={branchName}>
@@ -72,7 +85,9 @@ export default function MedicineDetailPage() {
                 {t(`stock.status.${item.status}`)}
               </Badge>
               {item.category ? (
-                <Badge variant="secondary">{item.category}</Badge>
+                <Badge variant="secondary">
+                  {t(`branchLanding.categoryLabels.${item.category}`)}
+                </Badge>
               ) : null}
             </CardTitle>
           </CardHeader>
@@ -96,30 +111,36 @@ export default function MedicineDetailPage() {
               </div>
               {item.composition ? (
                 <div>
-                  <dt className="text-xs text-muted-foreground">Composition</dt>
+                  <dt className="text-xs text-muted-foreground">
+                    {t('medicineDetail.composition')}
+                  </dt>
                   <dd className="text-foreground">{item.composition}</dd>
                 </div>
               ) : null}
               {item.manufacturer ? (
                 <div>
                   <dt className="text-xs text-muted-foreground">
-                    Manufacturer
+                    {t('medicineDetail.manufacturer')}
                   </dt>
                   <dd className="text-foreground">{item.manufacturer}</dd>
                 </div>
               ) : null}
               <div>
-                <dt className="text-xs text-muted-foreground">Strength</dt>
+                <dt className="text-xs text-muted-foreground">
+                  {t('medicineDetail.strength')}
+                </dt>
                 <dd className="text-foreground">{item.strength}</dd>
               </div>
               <div>
                 <dt className="text-xs text-muted-foreground">
-                  {t('stock.columns.form')}
+                  {t('medicineDetail.form')}
                 </dt>
                 <dd className="text-foreground">{item.form}</dd>
               </div>
               <div>
-                <dt className="text-xs text-muted-foreground">Pack</dt>
+                <dt className="text-xs text-muted-foreground">
+                  {t('medicineDetail.pack')}
+                </dt>
                 <dd className="text-foreground">{item.pack ?? item.unit}</dd>
               </div>
               <div>
@@ -151,7 +172,7 @@ export default function MedicineDetailPage() {
                   {item.priceUnit ? (
                     <div>
                       <dt className="text-xs text-muted-foreground">
-                        Price unit
+                        {t('medicineDetail.priceUnit')}
                       </dt>
                       <dd className="text-foreground">{item.priceUnit}</dd>
                     </div>
@@ -159,12 +180,17 @@ export default function MedicineDetailPage() {
                 </>
               ) : null}
             </dl>
+            <p className="mt-5 border-t border-border pt-4 text-xs text-muted-foreground">
+              {t('medicineDetail.disclosureNote')}
+            </p>
           </CardContent>
         </Card>
 
         <div>
           <Button asChild variant="outline" size="sm">
-            <Link to={`/b/${branch.slug}/stock`}>{t('nav.stock')}</Link>
+            <Link to={`/b/${branch.slug}/stock`}>
+              {t('medicineDetail.backToStock')}
+            </Link>
           </Button>
         </div>
       </div>
