@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useBranches } from '@/hooks/useBranch';
+import { OwnerSetupPhoto } from './OwnerSetupPhoto';
 import type { LicenseRecord, OpeningHours } from '@/lib/types';
 import {
   branchToDraft,
@@ -459,6 +460,12 @@ export function OwnerSetupForm() {
                 error={errors.pharmacistRegistrationNumber}
                 required
               />
+              <div className="sm:col-span-2">
+                <OwnerSetupPhoto
+                  value={draft.pharmacistPhotoUrl}
+                  onChange={(value) => updateField('pharmacistPhotoUrl', value)}
+                />
+              </div>
             </div>
           </CardContent>
         </Card>

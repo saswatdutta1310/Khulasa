@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import i18n from '@/i18n';
@@ -47,6 +47,45 @@ describe('OwnerSetupForm', () => {
     expect(screen.getByText(/pin code must be 6 digits/i)).toBeInTheDocument();
     expect(
       screen.getByText(/pharmacy name \(english\) is required/i),
+    ).toBeInTheDocument();
+  });
+
+  it('uploads a pharmacist photo and shows its preview', async () => {
+    const { container } = renderForm();
+    const input = container.querySelector('input[type="file"]');
+    expect(input).not.toBeNull();
+
+    const pngBase64 =
+      'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+    const file = new File(
+      [Uint8Array.from(atob(pngBase64), (c) => c.charCodeAt(0))],
+      'pharmacist.png',
+      {
+        type: 'image/png',
+      },
+    );
+
+    fireEvent.change(input as HTMLInputElement, { target: { files: [file] } });
+
+    await waitFor(() => {
+      expect(screen.getByAltText('Pharmacist photo preview')).toHaveAttribute(
+        'src',
+        expect.stringContaining('data:image/png'),
+      );
+    });
+  });
+
+  it('rejects a non-image photo', () => {
+    const { container } = renderForm();
+    const input = container.querySelector('input[type="file"]');
+    const file = new File(['not an image'], 'notes.txt', {
+      type: 'text/plain',
+    });
+
+    fireEvent.change(input as HTMLInputElement, { target: { files: [file] } });
+
+    expect(
+      screen.getByText(/choose a jpg, png or webp image/i),
     ).toBeInTheDocument();
   });
 
