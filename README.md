@@ -7,9 +7,9 @@
 Khulasa is a bilingual (English and Hindi) pharmacy disclosure register prototype for Uttar Pradesh. It demonstrates how a pharmacy branch can publish clear, verifiable counter disclosures on a mobile-friendly web page:
 
 - **Branch landing page (`/b/:slug`)**: Pharmacy name, address, open/closed hours (IST), disclosed licence numbers, registered pharmacist details, counter enquiry contact, and an optional browser `speechSynthesis` **Listen** control (local voices only).
-- **Stock availability (`/b/:slug/stock`)**: Searchable and filterable medicine availability table (with mobile cards at narrow viewports), prescription schedule badges (`OTC`, `H`, `H1`, `X`), hospital PTR/PTC/MRP columns where applicable, and CSV export.
-- **Proof & licences (`/b/:slug/proof`)**: Full licence register, pharmacist registration, and last-confirmed date stamp.
-- **Counter check (`/b/:slug/check`)**: Guided three-step verification check with prefilled grievance message copy.
+- **Stock availability (`/b/:slug/stock` & `/b/:slug/stock/:medicineId`)**: Searchable and filterable medicine availability table (with mobile cards at narrow viewports), individual medicine detail view, prescription schedule badges (`OTC`, `H`, `H1`, `X`), hospital PTR/PTC/MRP columns where applicable, and CSV export.
+- **Licence, pharmacist, about & contact (`/b/:slug/licence`, `/b/:slug/pharmacist`, `/b/:slug/about`, `/b/:slug/contact`)**: Dedicated counter disclosure views for regulatory licences, on-duty pharmacist registration, branch overview, and enquiry/grievance contact details.
+- **Proof & counter check (`/b/:slug/proof`, `/b/:slug/check`)**: Full licence register with last-confirmed date stamp and a guided three-step verification check with prefilled grievance message copy.
 - **Policies (`/policies`)**: Plain-language disclosure, pricing, schedule, privacy, grievance, and PvPI ADR helpline (`1800-180-3024`) notes.
 - **Owner & ADR demo tools**: Sample stock CSV diff console (`/console`), printable QR counter poster (`/b/:slug/poster`), inspection record (`/b/:slug/inspection`), update timeline (`/b/:slug/updates`), and ADR report builder (`/b/:slug/report`).
 
