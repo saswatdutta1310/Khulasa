@@ -147,6 +147,11 @@ export const ownerTranslations = {
           'Leading formula character detected; rendered as plain text only.',
         highMrp: 'Unusually high MRP ({{mrp}}) — please double-check.',
       },
+      targetBranchLabel: 'Compare against sample branch',
+      diffHeading: 'Changes Against Sample Branch',
+      diffSubheading: 'Compared with current stock for {{branch}}',
+      diffUnchangedCount: '{{count}} unchanged',
+      diffNoChanges: 'No changes compared to current sample branch stock.',
     },
   },
   hi: {
@@ -293,6 +298,11 @@ export const ownerTranslations = {
           'फ़ॉर्मूला जैसा अक्षर मिला; केवल सादे टेक्स्ट के रूप में दिखाया गया है।',
         highMrp: 'असामान्य रूप से अधिक एमआरपी ({{mrp}}) — कृपया पुनः जांचें।',
       },
+      targetBranchLabel: 'नमूना शाखा से तुलना करें',
+      diffHeading: 'नमूना शाखा के मुकाबले बदलाव',
+      diffSubheading: '{{branch}} के वर्तमान स्टॉक से तुलना',
+      diffUnchangedCount: '{{count}} अपरिवर्तित',
+      diffNoChanges: 'वर्तमान नमूना शाखा स्टॉक के मुकाबले कोई बदलाव नहीं।',
     },
   },
 } as const;

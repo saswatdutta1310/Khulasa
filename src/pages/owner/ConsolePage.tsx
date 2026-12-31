@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 import Papa from 'papaparse';
 import { useTranslation } from 'react-i18next';
@@ -6,16 +6,19 @@ import { Link } from 'react-router-dom';
 import { LanguageToggle } from '@/components/LanguageToggle';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { SAMPLE_BRANCHES } from '@/data/branches';
 import {
   buildPublicCsv,
   mapCsvRowsToPublic,
   PUBLIC_STOCK_COLUMNS,
   type HeaderMappingResult,
 } from '@/features/owner/csvMapping';
+import { validateCsvRows } from '@/features/owner/csvValidation';
+import { StockDiffPanel } from '@/features/owner/StockDiffPanel';
+import { compareStockWithBranch } from '@/features/owner/stockDiff';
 import { StockDropZone } from '@/features/owner/StockDropZone';
 import { StockPreviewTable } from '@/features/owner/StockPreviewTable';
-import { validateCsvRows } from '@/features/owner/csvValidation';
-import type { StockRowInput } from '@/lib/validation';
+import { validateStockBatch, type StockRowInput } from '@/lib/validation';
 
 export default function ConsolePage() {
   const { t } = useTranslation('owner');
@@ -26,6 +29,34 @@ export default function ConsolePage() {
   );
   const [parseError, setParseError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [selectedSlug, setSelectedSlug] = useState<string>(
+    SAMPLE_BRANCHES[0].slug,
+  );
+
+  const selectedBranch = useMemo(
+    () =>
+      SAMPLE_BRANCHES.find((b) => b.slug === selectedSlug) ??
+      SAMPLE_BRANCHES[0],
+    [selectedSlug],
+  );
+
+  const validationSummary = useMemo(
+    () => validateCsvRows(publicRows),
+    [publicRows],
+  );
+
+  const filePassed =
+    Boolean(headerResult) &&
+    !parseError &&
+    validationSummary.totalCount > 0 &&
+    validationSummary.errorRowCount === 0;
+
+  const stockDiff = useMemo(() => {
+    if (!filePassed) return null;
+    const batch = validateStockBatch(publicRows);
+    if (!batch.valid) return null;
+    return compareStockWithBranch(batch.items, selectedBranch.stock);
+  }, [filePassed, publicRows, selectedBranch.stock]);
 
   const handleCsvLoaded = (csvText: string, name: string) => {
     const parsed = Papa.parse<Record<string, unknown>>(csvText, {
@@ -90,6 +121,27 @@ export default function ConsolePage() {
         onCsvLoaded={handleCsvLoaded}
         onClear={handleClear}
       />
+
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3">
+        <label
+          htmlFor="console-branch-select"
+          className="text-xs font-medium text-foreground"
+        >
+          {t('console.targetBranchLabel')}
+        </label>
+        <select
+          id="console-branch-select"
+          value={selectedBranch.slug}
+          onChange={(e) => setSelectedSlug(e.target.value)}
+          className="rounded-md border border-input bg-background px-3 py-1.5 text-xs text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+        >
+          {SAMPLE_BRANCHES.map((branch) => (
+            <option key={branch.slug} value={branch.slug}>
+              {branch.name}
+            </option>
+          ))}
+        </select>
+      </div>
 
       {parseError && (
         <div
@@ -162,7 +214,11 @@ export default function ConsolePage() {
       )}
 
       {headerResult && !parseError && (
-        <StockPreviewTable summary={validateCsvRows(publicRows)} />
+        <StockPreviewTable summary={validationSummary} />
+      )}
+
+      {stockDiff && (
+        <StockDiffPanel branchName={selectedBranch.name} diff={stockDiff} />
       )}
     </section>
   );
