@@ -1,10 +1,14 @@
+import { useEffect, useState } from 'react';
 import {
+  AlertTriangle,
   ArrowLeft,
   ArrowRight,
   CalendarDays,
+  CheckCircle2,
   Minus,
   Plus,
   RefreshCw,
+  ShieldCheck,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
@@ -12,6 +16,12 @@ import { DateStamp } from '@/components/DateStamp';
 import { ScheduleBadge } from '@/components/ScheduleBadge';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import {
+  chainUpdateHistory,
+  verifyHistoryChain,
+  type HistoryChainResult,
+  type HistoryVerificationResult,
+} from '@/features/owner/historyChain';
 import {
   getBranchWeeklyUpdates,
   type StockItemDiff,
@@ -152,6 +162,28 @@ export function UpdateTimeline({ branch, weeks }: UpdateTimelineProps) {
   const isHindi = (i18n.resolvedLanguage ?? i18n.language).startsWith('hi');
   const branchName = isHindi ? branch.nameHi : branch.name;
   const timelineWeeks = weeks ?? getBranchWeeklyUpdates(branch);
+  const [chain, setChain] = useState<HistoryChainResult | null>(null);
+  const [verification, setVerification] =
+    useState<HistoryVerificationResult | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    void chainUpdateHistory(branch.history).then((result) => {
+      if (!cancelled) {
+        setChain(result);
+        setVerification(null);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [branch.history]);
+
+  const handleCheckHistory = async () => {
+    if (!chain) return;
+    const result = await verifyHistoryChain(chain.links);
+    setVerification(result);
+  };
 
   return (
     <section aria-label={t('updates.pageTitle')} className="space-y-6">
@@ -185,6 +217,65 @@ export function UpdateTimeline({ branch, weeks }: UpdateTimelineProps) {
           className="self-start sm:self-center"
         />
       </header>
+
+      <div className="space-y-2 rounded-xl border border-border bg-card p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-0.5">
+            <p className="text-xs font-semibold text-muted-foreground">
+              {t('updates.historyCodeLabel')}
+            </p>
+            <p
+              data-testid="updates-history-code"
+              className="font-mono text-base font-bold tracking-wider text-foreground tabular-nums"
+            >
+              {chain?.latestShortCode ?? t('updates.historyCodeEmpty')}
+            </p>
+          </div>
+
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            disabled={!chain}
+            onClick={() => void handleCheckHistory()}
+          >
+            <ShieldCheck className="size-4" aria-hidden="true" />
+            {t('updates.checkHistoryButton')}
+          </Button>
+        </div>
+
+        <p className="text-xs text-muted-foreground">
+          {t('updates.historyCodeExplanation')}
+        </p>
+
+        {verification && (
+          <p
+            role="status"
+            className="flex items-center gap-1.5 text-xs font-medium text-foreground"
+          >
+            {verification.valid ? (
+              <CheckCircle2
+                className="size-3.5 shrink-0 text-primary"
+                aria-hidden="true"
+              />
+            ) : (
+              <AlertTriangle
+                className="size-3.5 shrink-0 text-destructive"
+                aria-hidden="true"
+              />
+            )}
+            <span>
+              {verification.valid
+                ? t('updates.historyCheckPassed', {
+                    count: verification.checkedCount,
+                  })
+                : t('updates.historyCheckFailed', {
+                    entry: (verification.brokenAtIndex ?? 0) + 1,
+                  })}
+            </span>
+          </p>
+        )}
+      </div>
 
       {timelineWeeks.length === 0 ? (
         <div className="rounded-xl border border-border bg-card p-6 text-center text-sm text-muted-foreground">

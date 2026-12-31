@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { AlertTriangle, FileCheck2, History, ShieldCheck } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/badge';
@@ -9,6 +10,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { chainUpdateHistory } from '@/features/owner/historyChain';
 import { getFreshnessStatus, getIstDateFromDaysAgo } from '@/lib/freshness';
 import type { Branch } from '@/lib/types';
 import { validateStockBatch } from '@/lib/validation';
@@ -33,6 +35,20 @@ export function InspectionRecord({ branch }: InspectionRecordProps) {
   const recentUpdates = [...branch.history]
     .sort((a, b) => a.daysAgo - b.daysAgo)
     .slice(0, 12);
+
+  const [historyShortCode, setHistoryShortCode] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    void chainUpdateHistory(branch.history).then((result) => {
+      if (!cancelled) {
+        setHistoryShortCode(result.latestShortCode);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [branch.history]);
 
   const stockValidation = validateStockBatch(branch.stock);
   const openIssues: Array<{ id: string; source: string; message: string }> = [
@@ -265,11 +281,25 @@ export function InspectionRecord({ branch }: InspectionRecordProps) {
         )}
       </section>
 
-      <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 text-xs text-muted-foreground">
-        <span>{t('inspection.sampleNotice')}</span>
-        <span>
-          {t('inspection.lastUpdatedLabel')}: {lastUpdatedDate}
-        </span>
+      <footer className="space-y-2 border-t border-border pt-3 text-xs text-muted-foreground">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span>
+            {t('inspection.historyCodeLabel')}:{' '}
+            <strong
+              data-testid="inspection-history-code"
+              className="font-mono text-foreground tabular-nums"
+            >
+              {historyShortCode ?? t('inspection.historyCodeEmpty')}
+            </strong>
+          </span>
+          <span>{t('inspection.historyCodeExplanation')}</span>
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span>{t('inspection.sampleNotice')}</span>
+          <span>
+            {t('inspection.lastUpdatedLabel')}: {lastUpdatedDate}
+          </span>
+        </div>
       </footer>
     </article>
   );

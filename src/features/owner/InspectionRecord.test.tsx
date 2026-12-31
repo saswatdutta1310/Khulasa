@@ -1,9 +1,10 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import { SAMPLE_BRANCHES } from '@/data/branches';
 import '@/i18n';
 import InspectionPage from '@/pages/owner/InspectionPage';
+import { chainUpdateHistory } from './historyChain';
 import { InspectionRecord } from './InspectionRecord';
 
 describe('InspectionRecord', () => {
@@ -101,5 +102,23 @@ describe('InspectionRecord', () => {
     expect(record).toHaveClass('inspection-print-root');
     const printBtn = screen.getByRole('button', { name: /print record/i });
     expect(printBtn.closest('.inspection-print-root')).toBeNull();
+  });
+
+  it('prints the same short history code as the updates chain with plain-language explanation', async () => {
+    const expected = await chainUpdateHistory(hospital.history);
+
+    render(<InspectionRecord branch={hospital} />);
+
+    await waitFor(() => {
+      expect(screen.getByTestId('inspection-history-code')).toHaveTextContent(
+        expected.latestShortCode ?? '',
+      );
+    });
+    expect(
+      screen.getByText(
+        /reveals changes only when compared with an earlier printed or saved code/i,
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/tamper[- ]?proof|certified/i)).toBeNull();
   });
 });

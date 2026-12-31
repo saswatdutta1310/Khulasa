@@ -78,6 +78,10 @@ export const ownerTranslations = {
         'Licence renewal pending for {{formType}} ({{licenceNumber}}).',
       pharmacistOffDutyIssue:
         'Registered pharmacist is currently marked off duty.',
+      historyCodeLabel: 'Latest history code',
+      historyCodeEmpty: 'No updates',
+      historyCodeExplanation:
+        'This short code reveals changes only when compared with an earlier printed or saved code.',
     },
     updates: {
       pageTitle: 'Weekly Stock Updates',
@@ -106,6 +110,15 @@ export const ownerTranslations = {
         low_stock: 'Low Stock',
         out_of_stock: 'Out of Stock',
       },
+      historyCodeHeading: 'History code',
+      historyCodeLabel: 'Latest short code',
+      historyCodeEmpty: 'No updates',
+      checkHistoryButton: 'Check this history',
+      historyCheckPassed:
+        'History check passed ({{count}} entries linked in sequence).',
+      historyCheckFailed: 'Change detected at entry #{{entry}}.',
+      historyCodeExplanation:
+        'This short code reveals changes only when compared with an earlier printed or saved code.',
     },
     console: {
       pageTitle: 'Owner Stock Import (Step 1)',
@@ -281,6 +294,10 @@ export const ownerTranslations = {
       overdueIssue: 'शाखा प्रकटीकरण अतिदेय है (अंतिम अपडेट से 10 से अधिक दिन)।',
       renewalIssue: '{{formType}} ({{licenceNumber}}) का नवीनीकरण लंबित है।',
       pharmacistOffDutyIssue: 'पंजीकृत फ़ार्मासिस्ट वर्तमान में ड्यूटी पर नहीं हैं।',
+      historyCodeLabel: 'नवीनतम इतिहास कोड',
+      historyCodeEmpty: 'कोई अपडेट नहीं',
+      historyCodeExplanation:
+        'यह संक्षिप्त कोड बदलाव तभी दिखाता है जब इसकी तुलना पहले प्रिंट या सहेजे गए कोड से की जाए।',
     },
     updates: {
       pageTitle: 'साप्ताहिक स्टॉक अपडेट',
@@ -308,6 +325,15 @@ export const ownerTranslations = {
         low_stock: 'कम स्टॉक',
         out_of_stock: 'स्टॉक समाप्त',
       },
+      historyCodeHeading: 'इतिहास कोड',
+      historyCodeLabel: 'नवीनतम संक्षिप्त कोड',
+      historyCodeEmpty: 'कोई अपडेट नहीं',
+      checkHistoryButton: 'इस इतिहास की जाँच करें',
+      historyCheckPassed:
+        'इतिहास जाँच पूरी हुई ({{count}} प्रविष्टियाँ क्रम में जुड़ी हैं)।',
+      historyCheckFailed: 'प्रविष्टि #{{entry}} पर बदलाव मिला।',
+      historyCodeExplanation:
+        'यह संक्षिप्त कोड बदलाव तभी दिखाता है जब इसकी तुलना पहले प्रिंट या सहेजे गए कोड से की जाए।',
     },
     console: {
       pageTitle: 'स्वामी स्टॉक आयात (चरण 1)',

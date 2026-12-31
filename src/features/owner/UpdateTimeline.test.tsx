@@ -1,4 +1,10 @@
-import { act, render, screen } from '@testing-library/react';
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, describe, expect, it } from 'vitest';
 import { SAMPLE_BRANCHES } from '@/data/branches';
@@ -64,5 +70,34 @@ describe('UpdateTimeline', () => {
     );
 
     expect(screen.getByText('Branch not found')).toBeInTheDocument();
+  });
+
+  it('shows the latest short history code, verifies on click, and explains comparison in plain words', async () => {
+    render(
+      <MemoryRouter>
+        <UpdateTimeline branch={hospital} />
+      </MemoryRouter>,
+    );
+
+    await waitFor(() => {
+      expect(screen.getByTestId('updates-history-code').textContent).toMatch(
+        /^[A-F0-9]{8}$/,
+      );
+    });
+
+    expect(
+      screen.getByText(
+        /reveals changes only when compared with an earlier printed or saved code/i,
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/tamper[- ]?proof|certified/i)).toBeNull();
+
+    fireEvent.click(
+      screen.getByRole('button', { name: /check this history/i }),
+    );
+
+    expect(
+      await screen.findByText(/history check passed/i),
+    ).toBeInTheDocument();
   });
 });
