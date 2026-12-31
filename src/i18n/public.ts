@@ -21,6 +21,16 @@ export const publicTranslations = {
       check: 'Prescription Check',
       activeRegister: 'Register',
     },
+    footer: {
+      adrHeading: 'ADR Helpline (Pharmacovigilance)',
+      adrHelplineNumber: '1800-180-3024',
+      adrDescription:
+        'Toll-free helpline for reporting suspected adverse drug reactions.',
+      reportAdrLink: 'Submit branch ADR report',
+      disclaimer:
+        'Demonstration register using synthetic sample data. Not medical advice, not government-approved, and does not guarantee regulatory compliance.',
+      linksLabel: 'Footer navigation',
+    },
   },
   hi: {
     sampleDataRibbon: 'नमूना डेटा — केवल प्रदर्शन के लिए',
@@ -43,6 +53,16 @@ export const publicTranslations = {
       proof: 'प्रमाण और लाइसेंस',
       check: 'पर्ची जाँच',
       activeRegister: 'रजिस्टर',
+    },
+    footer: {
+      adrHeading: 'एडीआर हेल्पलाइन (फार्माकोविजिलेंस)',
+      adrHelplineNumber: '1800-180-3024',
+      adrDescription:
+        'दवा के संदिग्ध प्रतिकूल प्रभाव की रिपोर्ट करने हेतु टोल-फ्री हेल्पलाइन।',
+      reportAdrLink: 'शाखा एडीआर रिपोर्ट दर्ज करें',
+      disclaimer:
+        'यह काल्पनिक नमूना डेटा वाला प्रदर्शन रजिस्टर है। यह चिकित्सकीय सलाह नहीं है, सरकार द्वारा अनुमोदित नहीं है, और नियामक अनुपालन की गारंटी नहीं देता।',
+      linksLabel: 'फ़ुटर नेविगेशन',
     },
   },
 } as const;

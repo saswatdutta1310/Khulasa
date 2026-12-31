@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import '@/i18n';
@@ -15,17 +15,17 @@ describe('PublicLayout', () => {
     );
 
     expect(screen.getByRole('banner')).toBeInTheDocument();
+    expect(screen.getByRole('contentinfo')).toBeInTheDocument();
+    const primaryNav = screen.getByRole('navigation', {
+      name: /primary navigation/i,
+    });
+    expect(primaryNav).toBeInTheDocument();
     expect(
-      screen.getByRole('navigation', { name: /primary navigation/i }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /directory/i })).toHaveAttribute(
-      'href',
-      '/',
-    );
-    expect(screen.getByRole('link', { name: /policies/i })).toHaveAttribute(
-      'href',
-      '/policies',
-    );
+      within(primaryNav).getByRole('link', { name: /directory/i }),
+    ).toHaveAttribute('href', '/');
+    expect(
+      within(primaryNav).getByRole('link', { name: /policies/i }),
+    ).toHaveAttribute('href', '/policies');
     expect(screen.getByText('Register content')).toBeInTheDocument();
   });
 
