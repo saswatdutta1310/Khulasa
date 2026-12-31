@@ -6,7 +6,11 @@ import {
   useSpring,
   useTransform,
 } from 'motion/react';
-import { useInViewOnce } from '@/components/motion-hooks';
+import {
+  MOTION_PROFILES,
+  useInViewOnce,
+  type MotionProfile,
+} from '@/components/motion-hooks';
 import { cn } from '@/lib/utils';
 
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
@@ -15,6 +19,7 @@ export interface RevealProps {
   children: ReactNode;
   delay?: number;
   y?: number;
+  profile?: MotionProfile;
   className?: string;
   style?: CSSProperties;
 }
@@ -22,21 +27,49 @@ export interface RevealProps {
 export function Reveal({
   children,
   delay = 0,
-  y = 20,
+  y,
+  profile = 'calm',
   className,
   style,
 }: RevealProps) {
   const reduceMotion = useReducedMotion();
   const { ref, inView } = useInViewOnce<HTMLDivElement>();
+  const motionProfile = MOTION_PROFILES[profile];
+  const travel = y ?? motionProfile.travel;
 
   return (
     <motion.div
       ref={ref}
       className={className}
       style={style}
-      initial={reduceMotion ? false : { opacity: 0, y }}
-      animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y }}
-      transition={{ duration: 0.55, delay, ease: EASE_OUT }}
+      initial={reduceMotion ? false : { opacity: 0, y: travel }}
+      animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: travel }}
+      transition={{
+        duration: motionProfile.duration,
+        delay,
+        ease: motionProfile.ease,
+      }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export interface PageTransitionProps {
+  children: ReactNode;
+  /** Remount key — pass the route path so the enter animation replays. */
+  routeKey: string;
+}
+
+export function PageTransition({ children, routeKey }: PageTransitionProps) {
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <motion.div
+      key={routeKey}
+      initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, ease: EASE_OUT }}
     >
       {children}
     </motion.div>
@@ -64,15 +97,24 @@ export function CountUp({
     if (!inView || reduceMotion) {
       return;
     }
-    const startedAt = performance.now();
-    let frame = requestAnimationFrame(function step(now: number) {
-      const progress = Math.min(1, (now - startedAt) / (duration * 1000));
+    // One clock only: the frame timestamp is the baseline, because rAF's
+    // timestamp and performance.now() need not share a time origin.
+    let startedAt: number | null = null;
+    let frame = 0;
+    const step = (now: number) => {
+      startedAt ??= now;
+      const elapsed = Math.max(0, now - startedAt);
+      const progress = Math.min(1, elapsed / (duration * 1000));
       const eased = 1 - Math.pow(1 - progress, 3);
-      setAnimated(Math.round(value * eased));
+      setAnimated((current) => {
+        const next = Math.round(value * eased);
+        return next === current ? current : next;
+      });
       if (progress < 1) {
         frame = requestAnimationFrame(step);
       }
-    });
+    };
+    frame = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frame);
   }, [inView, reduceMotion, value, duration]);
 

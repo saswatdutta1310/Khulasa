@@ -43,3 +43,19 @@ export function useScrolled(threshold = 24) {
 
   return scrolled;
 }
+
+/** Named motion profiles. A component picks a profile; it never invents
+ *  its own duration, easing, travel or stagger. */
+export const MOTION_PROFILES = {
+  /** Product and reading surfaces: long ease, small travel. */
+  calm: { duration: 0.5, travel: 14, stagger: 0.05, ease: [0.16, 1, 0.3, 1] },
+  /** Hero moments: more travel and a visible stagger. */
+  energetic: {
+    duration: 0.72,
+    travel: 30,
+    stagger: 0.09,
+    ease: [0.16, 1, 0.3, 1],
+  },
+} as const;
+
+export type MotionProfile = keyof typeof MOTION_PROFILES;
