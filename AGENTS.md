@@ -8,6 +8,7 @@ Khulasa is a frontend-only demo of a pharmacy disclosure site for Uttar Pradesh.
 
 - **No backend, no API calls, no database, no login.**
 - **Synthetic data only**, with a visible **"Sample data"** ribbon on every screen.
+- **`localStorage` is allowed only for demo owner edits.**
 
 ## Tech Stack
 
@@ -34,12 +35,17 @@ Never include or implement any of the following:
 - Real personal data (names, phone numbers, addresses, license numbers of real people/businesses)
 - Text stating or implying the site is government-approved or guarantees regulatory compliance
 
+## Code Style & Comments
+
+- Code comments only explain a non-obvious reason.
+- No commented-out code, banner comments, TODO notes, or `console` logs.
+
 ## File Ownership
 
 A second agent works in parallel on `main` from another clone. **Never edit a file you do not own.** If you need a change in a file you do not own or a frozen file, stop and report it.
 
 - **agy 1** owns:
-  - `src/pages/owner/`
+  - `src/pages/owner/` (including `UpdatesPage.tsx`, `PosterPage.tsx`, `InspectionPage.tsx`, and owner panel pages)
   - `src/features/owner/`
   - `src/pages/adr/`
   - `src/features/adr/`
@@ -49,19 +55,21 @@ A second agent works in parallel on `main` from another clone. **Never edit a fi
 - **agy 2** owns:
   - `src/pages/public/`
   - `src/features/public/`
-  - `src/components/` (except `src/components/ui/`)
   - `src/layouts/`
+  - `src/components/` (except `src/components/ui/`)
   - `src/i18n/public.ts`
   - `README.md`
 
-- **Frozen after P0** (do not modify after foundation is complete):
-  - `package.json`
-  - `package-lock.json`
-  - `src/App.tsx`
+- **Frozen after U0** (do not modify after foundation is complete):
+  - `src/App.tsx` (routes)
+  - `src/lib/types.ts` (types)
   - `src/lib/`
-  - `src/data/`
+  - `src/data/` (sample data)
+  - `src/hooks/` (data hook)
   - `src/components/ui/`
   - `src/styles/theme.css`
+  - `package.json`
+  - `package-lock.json`
   - Config files (`tsconfig*.json`, `vite.config.ts`, `eslint.config.js`, `.prettierrc`, `components.json`, `index.html`, etc.)
 
 ## Git Workflow
