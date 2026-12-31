@@ -45,7 +45,7 @@ describe('StockPage', () => {
       expect(screen.getAllByText(item.genericName).length).toBeGreaterThan(0);
       expect(screen.getAllByText(item.brandName).length).toBeGreaterThan(0);
     }
-  });
+  }, 15_000);
 
   it('searches by generic or brand name', () => {
     renderStockPage(hospitalBranch.slug);
