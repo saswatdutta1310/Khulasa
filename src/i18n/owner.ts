@@ -496,6 +496,13 @@ export const ownerTranslations = {
       unknownBranch:
         'The pharmacy in this file does not match any demo branch.',
       emptyData: 'No pharmacy details were found in this file.',
+      resetButton: 'Reset to sample data',
+      resetDialogTitle: 'Reset to sample data?',
+      resetDialogBody:
+        'This removes all saved edits on this device across all demo pharmacies and restores the original sample data.',
+      resetCancel: 'Cancel',
+      resetConfirm: 'Reset sample data',
+      resetMessage: 'Restored original sample data on this device.',
     },
   },
   hi: {
@@ -984,6 +991,13 @@ export const ownerTranslations = {
       invalidFormat: 'यह फ़ाइल मान्य खुलासा फ़ार्मेसी डेटा निर्यात नहीं है।',
       unknownBranch: 'इस फ़ाइल की फ़ार्मेसी किसी भी डेमो शाखा से मेल नहीं खाती।',
       emptyData: 'इस फ़ाइल में कोई फ़ार्मेसी विवरण नहीं मिला।',
+      resetButton: 'नमूना डेटा पर रीसेट करें',
+      resetDialogTitle: 'नमूना डेटा पर रीसेट करें?',
+      resetDialogBody:
+        'यह इस डिवाइस पर सभी डेमो फ़ार्मेसियों के सहेजे गए बदलाव हटा देगा और मूल नमूना डेटा वापस लाएगा।',
+      resetCancel: 'रद्द करें',
+      resetConfirm: 'नमूना डेटा रीसेट करें',
+      resetMessage: 'इस डिवाइस पर मूल नमूना डेटा वापस लाया गया।',
     },
   },
 } as const;

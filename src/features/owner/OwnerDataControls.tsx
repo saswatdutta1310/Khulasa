@@ -1,9 +1,20 @@
 import { useRef, useState } from 'react';
-import { Download, Upload } from 'lucide-react';
+import { Download, RotateCcw, Upload } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
-import { saveOwnerEdits, useBranches } from '@/hooks/useBranch';
+import {
+  resetOwnerEdits,
+  saveOwnerEdits,
+  useBranches,
+} from '@/hooks/useBranch';
 import {
   parseAndValidatePharmacyImport,
   serializePharmacyExport,
@@ -21,6 +32,7 @@ export function OwnerDataControls({ onDataChanged }: OwnerDataControlsProps) {
   );
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [resetDialogOpen, setResetDialogOpen] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const selectedBranch =
@@ -73,6 +85,14 @@ export function OwnerDataControls({ onDataChanged }: OwnerDataControlsProps) {
     }
   };
 
+  const handleConfirmReset = () => {
+    resetOwnerEdits();
+    setResetDialogOpen(false);
+    setErrorMessage(null);
+    onDataChanged?.();
+    setStatusMessage(t('dataControls.resetMessage'));
+  };
+
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pt-4 sm:px-6 lg:px-8">
       <div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-3.5 sm:flex-row sm:items-center sm:justify-between">
@@ -120,6 +140,15 @@ export function OwnerDataControls({ onDataChanged }: OwnerDataControlsProps) {
             <Upload className="size-4" aria-hidden="true" />
             {t('dataControls.importButton')}
           </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={() => setResetDialogOpen(true)}
+          >
+            <RotateCcw className="size-4" aria-hidden="true" />
+            {t('dataControls.resetButton')}
+          </Button>
           <input
             ref={fileInputRef}
             type="file"
@@ -150,6 +179,33 @@ export function OwnerDataControls({ onDataChanged }: OwnerDataControlsProps) {
           {errorMessage}
         </p>
       ) : null}
+
+      <Dialog open={resetDialogOpen} onOpenChange={setResetDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t('dataControls.resetDialogTitle')}</DialogTitle>
+            <DialogDescription>
+              {t('dataControls.resetDialogBody')}
+            </DialogDescription>
+          </DialogHeader>
+          <div className="mt-4 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setResetDialogOpen(false)}
+            >
+              {t('dataControls.resetCancel')}
+            </Button>
+            <Button
+              type="button"
+              variant="destructive"
+              onClick={handleConfirmReset}
+            >
+              {t('dataControls.resetConfirm')}
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

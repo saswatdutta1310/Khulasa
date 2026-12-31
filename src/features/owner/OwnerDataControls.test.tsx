@@ -125,4 +125,39 @@ describe('ownerDataTransfer & OwnerDataControls', () => {
       expect(screen.getByRole('alert')).toHaveTextContent(/not valid json/i);
     });
   });
+
+  it('requires confirmation before resetting to sample data', () => {
+    window.localStorage.setItem(
+      OWNER_EDITS_STORAGE_KEY,
+      JSON.stringify({
+        [hospital.slug]: { name: 'Edited Name' },
+      }),
+    );
+
+    const onDataChanged = vi.fn();
+    render(<OwnerDataControls onDataChanged={onDataChanged} />);
+
+    fireEvent.click(
+      screen.getByRole('button', { name: /reset to sample data/i }),
+    );
+    expect(
+      screen.getByRole('heading', { name: /reset to sample data\?/i }),
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /cancel/i }));
+    expect(loadOwnerEdits(hospital.slug)?.name).toBe('Edited Name');
+    expect(onDataChanged).not.toHaveBeenCalled();
+
+    fireEvent.click(
+      screen.getByRole('button', { name: /reset to sample data/i }),
+    );
+    fireEvent.click(screen.getByRole('button', { name: /reset sample data/i }));
+
+    expect(loadOwnerEdits(hospital.slug)).toBeNull();
+    expect(window.localStorage.getItem(OWNER_EDITS_STORAGE_KEY)).toBeNull();
+    expect(onDataChanged).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('status')).toHaveTextContent(
+      /restored original sample data/i,
+    );
+  });
 });
