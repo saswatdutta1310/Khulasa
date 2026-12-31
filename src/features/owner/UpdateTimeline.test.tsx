@@ -1,0 +1,68 @@
+import { act, render, screen } from '@testing-library/react';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { afterEach, describe, expect, it } from 'vitest';
+import { SAMPLE_BRANCHES } from '@/data/branches';
+import i18n from '@/i18n';
+import UpdatesPage from '@/pages/owner/UpdatesPage';
+import { UpdateTimeline } from './UpdateTimeline';
+
+describe('UpdateTimeline', () => {
+  const hospital = SAMPLE_BRANCHES[0];
+
+  afterEach(async () => {
+    await act(async () => {
+      await i18n.changeLanguage('en');
+    });
+  });
+
+  it('renders weekly groups with added, removed, and changed items and old/new values', () => {
+    render(
+      <MemoryRouter>
+        <UpdateTimeline branch={hospital} />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText('Weekly Stock Updates')).toBeInTheDocument();
+    expect(screen.getByText('ORS Powder')).toBeInTheDocument();
+    expect(screen.getByText('Metformin')).toBeInTheDocument();
+    expect(screen.getByText('Ranitidine')).toBeInTheDocument();
+
+    // Price old -> new and delta
+    expect(screen.getAllByText('₹40').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('₹42').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('+₹2').length).toBeGreaterThan(0);
+
+    // Availability old -> new
+    expect(screen.getAllByText('In Stock').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Low Stock').length).toBeGreaterThan(0);
+  });
+
+  it('renders clearly in Hindi when language is switched to hi', async () => {
+    await act(async () => {
+      await i18n.changeLanguage('hi');
+    });
+
+    render(
+      <MemoryRouter>
+        <UpdateTimeline branch={hospital} />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText('साप्ताहिक स्टॉक अपडेट')).toBeInTheDocument();
+    expect(screen.getByText(hospital.nameHi)).toBeInTheDocument();
+    expect(screen.getAllByText(/उपलब्ध/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText('कम स्टॉक').length).toBeGreaterThan(0);
+  });
+
+  it('renders branch-not-found state for unknown slug on UpdatesPage', () => {
+    render(
+      <MemoryRouter initialEntries={['/b/unknown-branch/updates']}>
+        <Routes>
+          <Route path="/b/:slug/updates" element={<UpdatesPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText('Branch not found')).toBeInTheDocument();
+  });
+});
