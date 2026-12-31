@@ -107,6 +107,47 @@ export const ownerTranslations = {
         out_of_stock: 'Out of Stock',
       },
     },
+    console: {
+      pageTitle: 'Owner Stock Import (Step 1)',
+      pageSubtitle:
+        'Drop a stock CSV to map public columns and check rows before publishing.',
+      backToDirectory: 'Directory',
+      browserOnlyNotice:
+        'Your CSV is read only inside your browser. Nothing is uploaded, sent over the network, or stored.',
+      dropZoneTitle: 'Drag and drop a stock CSV file here',
+      dropZoneHint:
+        'Supports common column names like Generic Name, Brand, MRP, and Availability. Private columns are dropped automatically.',
+      chooseFile: 'Choose CSV file',
+      loadSampleCsv: 'Load sample CSV (with mistakes)',
+      clearFile: 'Clear',
+      fileLoaded: 'Loaded: {{name}}',
+      parseError: 'Could not parse CSV file. Check that it has a header row.',
+      emptyCsv: 'The CSV file has no data rows.',
+      mappedColumnsHeading: 'Mapped Public Columns',
+      notMapped: 'Not found',
+      droppedColumnsNotice:
+        'Dropped unmapped / private columns (not copied): {{columns}}',
+      privateColumnsWarning: 'Private fields detected and removed: {{columns}}',
+      copyPublicCsv: 'Copy public columns (CSV)',
+      copiedPublicCsv: 'Copied public CSV',
+      summaryTotal: 'Total rows: {{count}}',
+      summaryValid: 'Valid: {{count}}',
+      summaryErrors: 'Errors: {{count}}',
+      summaryWarnings: 'Warnings: {{count}}',
+      rowLabel: 'Row {{row}}',
+      validBadge: 'Valid',
+      errorBadge: '{{count}} error(s)',
+      warningBadge: '{{count}} warning(s)',
+      warnings: {
+        restrictedSchedule:
+          'Schedule {{schedule}} medicine requires valid prescription / register.',
+        outOfStock: 'Marked out of stock — verify before publishing.',
+        lowStock: 'Marked low stock — restock check recommended.',
+        formulaLikeText:
+          'Leading formula character detected; rendered as plain text only.',
+        highMrp: 'Unusually high MRP ({{mrp}}) — please double-check.',
+      },
+    },
   },
   hi: {
     updatesTitle: 'स्टॉक और समय अपडेट',
@@ -210,6 +251,47 @@ export const ownerTranslations = {
         in_stock: 'उपलब्ध',
         low_stock: 'कम स्टॉक',
         out_of_stock: 'स्टॉक समाप्त',
+      },
+    },
+    console: {
+      pageTitle: 'स्वामी स्टॉक आयात (चरण 1)',
+      pageSubtitle:
+        'सार्वजनिक कॉलम मैप करने और पंक्तियों की जाँच करने के लिए स्टॉक CSV यहाँ डालें।',
+      backToDirectory: 'निर्देशिका',
+      browserOnlyNotice:
+        'आपकी CSV फ़ाइल केवल आपके ब्राउज़र में पढ़ी जाती है। कुछ भी अपलोड, नेटवर्क पर भेजा या संग्रहीत नहीं किया जाता।',
+      dropZoneTitle: 'स्टॉक CSV फ़ाइल यहाँ खींचकर छोड़ें',
+      dropZoneHint:
+        'Generic Name, Brand, MRP और Availability जैसे सामान्य कॉलम नाम समर्थित हैं। निजी कॉलम स्वतः हटा दिए जाते हैं।',
+      chooseFile: 'CSV फ़ाइल चुनें',
+      loadSampleCsv: 'नमूना CSV लोड करें (त्रुटियों सहित)',
+      clearFile: 'साफ़ करें',
+      fileLoaded: 'लोड की गई फ़ाइल: {{name}}',
+      parseError: 'CSV फ़ाइल पार्स नहीं हो सकी। कृपया हेडर पंक्ति की जाँच करें।',
+      emptyCsv: 'CSV फ़ाइल में कोई डेटा पंक्ति नहीं है।',
+      mappedColumnsHeading: 'मैप किए गए सार्वजनिक कॉलम',
+      notMapped: 'नहीं मिला',
+      droppedColumnsNotice:
+        'अमैप / निजी कॉलम हटाए गए (कॉपी नहीं किए गए): {{columns}}',
+      privateColumnsWarning: 'निजी फ़ील्ड पाए गए और हटाए गए: {{columns}}',
+      copyPublicCsv: 'सार्वजनिक कॉलम कॉपी करें (CSV)',
+      copiedPublicCsv: 'सार्वजनिक CSV कॉपी हो गया',
+      summaryTotal: 'कुल पंक्तियाँ: {{count}}',
+      summaryValid: 'मान्य: {{count}}',
+      summaryErrors: 'त्रुटियाँ: {{count}}',
+      summaryWarnings: 'चेतावनियाँ: {{count}}',
+      rowLabel: 'पंक्ति {{row}}',
+      validBadge: 'मान्य',
+      errorBadge: '{{count}} त्रुटि',
+      warningBadge: '{{count}} चेतावनी',
+      warnings: {
+        restrictedSchedule:
+          'शेड्यूल {{schedule}} दवा के लिए वैध प्रिस्क्रिप्शन / रजिस्टर आवश्यक है।',
+        outOfStock: 'स्टॉक समाप्त चिह्नित — प्रकाशित करने से पहले जांचें।',
+        lowStock: 'कम स्टॉक चिह्नित — पुनः पूर्ति जाँच अनुशंसित।',
+        formulaLikeText:
+          'फ़ॉर्मूला जैसा अक्षर मिला; केवल सादे टेक्स्ट के रूप में दिखाया गया है।',
+        highMrp: 'असामान्य रूप से अधिक एमआरपी ({{mrp}}) — कृपया पुनः जांचें।',
       },
     },
   },
