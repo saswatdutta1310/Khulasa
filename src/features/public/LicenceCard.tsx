@@ -40,6 +40,11 @@ export function LicenceCard({ branchSlug, licenses }: LicenceCardProps) {
                   <p className="font-mono text-sm font-medium text-foreground tabular-nums">
                     {license.licenseNumber}
                   </p>
+                  {license.holderName ? (
+                    <p className="text-xs text-foreground">
+                      {license.holderName}
+                    </p>
+                  ) : null}
                   <p className="font-mono text-xs text-muted-foreground tabular-nums">
                     {t('branchLanding.validUntil', {
                       date: license.validUntil,
@@ -59,7 +64,7 @@ export function LicenceCard({ branchSlug, licenses }: LicenceCardProps) {
         )}
         <div className="border-t border-border px-6 py-3">
           <Link
-            to={`/b/${branchSlug}/proof`}
+            to={`/b/${branchSlug}/licence`}
             className="rounded-sm text-xs font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             {t('branchLanding.viewProofDetails')}

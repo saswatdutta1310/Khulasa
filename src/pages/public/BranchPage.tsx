@@ -46,7 +46,10 @@ export default function BranchPage() {
         <BranchOpenActions branch={branch} />
         <div className="grid gap-6 md:grid-cols-2">
           <LicenceCard branchSlug={branch.slug} licenses={branch.licenses} />
-          <PharmacistCard pharmacist={branch.pharmacist} />
+          <PharmacistCard
+            pharmacist={branch.pharmacist}
+            branchSlug={branch.slug}
+          />
         </div>
         <ContactGrievanceStrip branchSlug={branch.slug} phone={branch.phone} />
       </div>

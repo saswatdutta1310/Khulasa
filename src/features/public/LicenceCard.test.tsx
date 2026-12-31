@@ -27,7 +27,10 @@ describe('LicenceCard', () => {
       expect(screen.getByText(lic.licenseNumber)).toBeInTheDocument();
     }
     expect(
+      screen.getAllByText(branch.licenses[0]!.holderName!).length,
+    ).toBeGreaterThan(0);
+    expect(
       screen.getByRole('link', { name: /view licence & register details/i }),
-    ).toHaveAttribute('href', `/b/${branch.slug}/proof`);
+    ).toHaveAttribute('href', `/b/${branch.slug}/licence`);
   });
 });
