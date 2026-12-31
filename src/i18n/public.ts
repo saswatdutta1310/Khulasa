@@ -42,6 +42,7 @@ export const publicTranslations = {
       lastUpdatedLabel: 'Stock last updated',
       grievanceHeading: 'Grievance officer',
       policiesLink: 'Disclosure policies',
+      ownerLoginLink: 'Pharmacist login (demo)',
       noOnlineSales: 'Medicines are not sold or booked through this website.',
     },
     language: {
@@ -384,6 +385,7 @@ export const publicTranslations = {
       lastUpdatedLabel: 'स्टॉक अंतिम अद्यतन',
       grievanceHeading: 'शिकायत अधिकारी',
       policiesLink: 'प्रकटीकरण नीतियाँ',
+      ownerLoginLink: 'फार्मासिस्ट लॉगिन (डेमो)',
       noOnlineSales: 'इस वेबसाइट से दवाएँ न तो बेची जाती हैं और न बुक की जाती हैं।',
     },
     language: {

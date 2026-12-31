@@ -20,5 +20,8 @@ describe('PublicFooter', () => {
     );
     expect(screen.getByText(/not government-approved/i)).toBeInTheDocument();
     expect(screen.getByText(/UP-LKO-20F-SAMPLE-103/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /pharmacist login \(demo\)/i }),
+    ).toHaveAttribute('href', '/owner');
   });
 });
