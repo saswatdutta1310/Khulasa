@@ -1,14 +1,14 @@
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { getBranchBySlug } from '@/data/branches';
+import { useBranch } from '@/hooks/useBranch';
 import { UpdateTimeline } from '@/features/owner/UpdateTimeline';
 import { PublicLayout } from '@/layouts/PublicLayout';
 
 export default function UpdatesPage() {
   const { i18n, t } = useTranslation('owner');
   const { slug = '' } = useParams<{ slug: string }>();
-  const branch = getBranchBySlug(slug);
+  const branch = useBranch(slug);
 
   if (!branch) {
     return (

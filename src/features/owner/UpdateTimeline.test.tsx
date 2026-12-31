@@ -9,6 +9,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, describe, expect, it } from 'vitest';
 import { SAMPLE_BRANCHES } from '@/data/branches';
 import i18n from '@/i18n';
+import { saveBranchStock } from '@/features/owner/ownerStockSave';
 import UpdatesPage from '@/pages/owner/UpdatesPage';
 import { UpdateTimeline } from './UpdateTimeline';
 
@@ -16,6 +17,7 @@ describe('UpdateTimeline', () => {
   const hospital = SAMPLE_BRANCHES[0];
 
   afterEach(async () => {
+    window.localStorage.clear();
     await act(async () => {
       await i18n.changeLanguage('en');
     });
@@ -98,6 +100,59 @@ describe('UpdateTimeline', () => {
 
     expect(
       await screen.findByText(/history check passed/i),
+    ).toBeInTheDocument();
+  });
+
+  it('shows owner-saved stock updates with added, removed, and changed old/new values on UpdatesPage', async () => {
+    const first = hospital.stock[0]!;
+    const removed = hospital.stock[1]!;
+    const nextStock = [
+      {
+        ...first,
+        mrpInr: first.mrpInr + 15,
+        status: 'low_stock' as const,
+      },
+      ...hospital.stock.slice(2),
+      {
+        id: 'owner-added-1',
+        genericName: 'Vitamin C',
+        brandName: 'SampleCee 500',
+        strength: '500 mg',
+        form: 'Tablet',
+        schedule: 'OTC' as const,
+        status: 'in_stock' as const,
+        mrpInr: 35,
+        unit: 'strip of 10',
+        updatedDaysAgo: 0,
+      },
+    ];
+
+    saveBranchStock(hospital, nextStock);
+
+    render(
+      <MemoryRouter initialEntries={[`/b/${hospital.slug}/updates`]}>
+        <Routes>
+          <Route path="/b/:slug/updates" element={<UpdatesPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    expect(
+      screen.getByText(/stock updated: 1 added, 1 edited, 1 removed/i),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Vitamin C')).toBeInTheDocument();
+    expect(screen.getAllByText(removed.genericName).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(`₹${first.mrpInr}`).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(`₹${first.mrpInr + 15}`).length).toBeGreaterThan(
+      0,
+    );
+
+    await act(async () => {
+      await i18n.changeLanguage('hi');
+    });
+
+    expect(
+      screen.getByText(/स्टॉक अपडेट: 1 जोड़े गए, 1 संपादित, 1 हटाए गए/),
     ).toBeInTheDocument();
   });
 });

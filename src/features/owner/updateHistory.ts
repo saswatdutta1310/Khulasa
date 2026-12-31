@@ -1,3 +1,5 @@
+import { getBranchBySlug } from '@/data/branches';
+import { loadStoredStockDiffs } from '@/features/owner/ownerStockSave';
 import { getIstDateFromDaysAgo } from '@/lib/freshness';
 import type { Branch, DrugSchedule, StockStatus } from '@/lib/types';
 
@@ -350,7 +352,22 @@ export function getBranchWeeklyUpdates(
 ): WeeklyUpdateGroup[] {
   const predefined = SAMPLE_WEEKLY_UPDATES[branch.slug];
   if (predefined) {
-    return groupUpdatesByWeek(predefined, now);
+    const baselineHistoryIds = new Set(
+      (getBranchBySlug(branch.slug)?.history ?? []).map((item) => item.id),
+    );
+    const savedSnapshots: WeeklyUpdateSnapshot[] = branch.history
+      .filter((entry) => !baselineHistoryIds.has(entry.id))
+      .map((entry) => ({
+        id: entry.id,
+        branchSlug: entry.branchSlug,
+        daysAgo: entry.daysAgo,
+        updatedBy: entry.updatedBy,
+        summary: entry.summary,
+        summaryHi: entry.summaryHi,
+        changes: loadStoredStockDiffs(entry.id),
+      }));
+
+    return groupUpdatesByWeek([...savedSnapshots, ...predefined], now);
   }
 
   const fallbackSnapshots: WeeklyUpdateSnapshot[] = branch.history.map(
@@ -361,7 +378,7 @@ export function getBranchWeeklyUpdates(
       updatedBy: entry.updatedBy,
       summary: entry.summary,
       summaryHi: entry.summaryHi,
-      changes: [],
+      changes: loadStoredStockDiffs(entry.id),
     }),
   );
 
