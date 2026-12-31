@@ -1,17 +1,28 @@
 import { ArrowRight, Minus, Plus, RefreshCw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/badge';
+import { Checkbox } from '@/components/ui/checkbox';
 import type { StockDiffResult } from '@/features/owner/stockDiff';
 
 export interface StockDiffPanelProps {
   branchName: string;
   diff: StockDiffResult;
+  approvedPriceKeys: ReadonlySet<string>;
+  onTogglePriceApproval: (key: string) => void;
 }
 
-export function StockDiffPanel({ branchName, diff }: StockDiffPanelProps) {
+export function StockDiffPanel({
+  branchName,
+  diff,
+  approvedPriceKeys,
+  onTogglePriceApproval,
+}: StockDiffPanelProps) {
   const { t } = useTranslation('owner');
   const hasAnyDiff =
     diff.added.length > 0 || diff.removed.length > 0 || diff.changed.length > 0;
+  const approvedPriceCount = diff.changed.filter(
+    (item) => item.priceChanged && approvedPriceKeys.has(item.key),
+  ).length;
 
   return (
     <section
@@ -43,6 +54,25 @@ export function StockDiffPanel({ branchName, diff }: StockDiffPanelProps) {
           </Badge>
         </div>
       </div>
+
+      {diff.priceChangeCount > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-due/40 bg-secondary/50 px-3 py-2 text-xs">
+          <span className="text-foreground">
+            {t('console.priceApprovalHint')}
+          </span>
+          <Badge
+            variant={
+              approvedPriceCount === diff.priceChangeCount ? 'default' : 'due'
+            }
+            className="tabular-nums"
+          >
+            {t('console.priceApprovalProgress', {
+              approved: approvedPriceCount,
+              total: diff.priceChangeCount,
+            })}
+          </Badge>
+        </div>
+      )}
 
       {!hasAnyDiff ? (
         <p className="rounded-lg border border-border/70 bg-secondary/40 px-4 py-3 text-xs text-muted-foreground">
@@ -135,6 +165,20 @@ export function StockDiffPanel({ branchName, diff }: StockDiffPanelProps) {
                           {change.form} · {change.unit})
                         </span>
                       </div>
+
+                      {change.priceChanged && (
+                        <Badge
+                          variant={
+                            approvedPriceKeys.has(change.key)
+                              ? 'default'
+                              : 'due'
+                          }
+                        >
+                          {approvedPriceKeys.has(change.key)
+                            ? t('console.priceApprovedBadge')
+                            : t('console.pricePendingBadge')}
+                        </Badge>
+                      )}
                     </div>
 
                     <div className="flex flex-wrap items-center gap-3 text-muted-foreground">
@@ -161,6 +205,23 @@ export function StockDiffPanel({ branchName, diff }: StockDiffPanelProps) {
                         </span>
                       )}
                     </div>
+
+                    {change.priceChanged && (
+                      <div className="pt-1">
+                        <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-foreground">
+                          <Checkbox
+                            checked={approvedPriceKeys.has(change.key)}
+                            onCheckedChange={() =>
+                              onTogglePriceApproval(change.key)
+                            }
+                            aria-label={t('console.approvePriceAria', {
+                              name: `${change.genericName} (${change.brandName})`,
+                            })}
+                          />
+                          <span>{t('console.approvePriceButton')}</span>
+                        </label>
+                      </div>
+                    )}
                   </li>
                 ))}
               </ul>

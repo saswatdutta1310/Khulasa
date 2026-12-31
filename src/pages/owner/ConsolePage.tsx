@@ -32,6 +32,9 @@ export default function ConsolePage() {
   const [selectedSlug, setSelectedSlug] = useState<string>(
     SAMPLE_BRANCHES[0].slug,
   );
+  const [approvedPriceKeys, setApprovedPriceKeys] = useState<Set<string>>(
+    () => new Set(),
+  );
 
   const selectedBranch = useMemo(
     () =>
@@ -69,6 +72,7 @@ export default function ConsolePage() {
       setFileName(name);
       setPublicRows([]);
       setHeaderResult(null);
+      setApprovedPriceKeys(new Set());
       return;
     }
 
@@ -80,6 +84,7 @@ export default function ConsolePage() {
     setPublicRows(mapped.rows);
     setHeaderResult(mapped.headerResult);
     setCopied(false);
+    setApprovedPriceKeys(new Set());
   };
 
   const handleClear = () => {
@@ -88,6 +93,24 @@ export default function ConsolePage() {
     setHeaderResult(null);
     setParseError(null);
     setCopied(false);
+    setApprovedPriceKeys(new Set());
+  };
+
+  const handleBranchChange = (slug: string) => {
+    setSelectedSlug(slug);
+    setApprovedPriceKeys(new Set());
+  };
+
+  const handleTogglePriceApproval = (key: string) => {
+    setApprovedPriceKeys((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) {
+        next.delete(key);
+      } else {
+        next.add(key);
+      }
+      return next;
+    });
   };
 
   const handleCopyPublicCsv = async () => {
@@ -132,7 +155,7 @@ export default function ConsolePage() {
         <select
           id="console-branch-select"
           value={selectedBranch.slug}
-          onChange={(e) => setSelectedSlug(e.target.value)}
+          onChange={(e) => handleBranchChange(e.target.value)}
           className="rounded-md border border-input bg-background px-3 py-1.5 text-xs text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >
           {SAMPLE_BRANCHES.map((branch) => (
@@ -218,7 +241,12 @@ export default function ConsolePage() {
       )}
 
       {stockDiff && (
-        <StockDiffPanel branchName={selectedBranch.name} diff={stockDiff} />
+        <StockDiffPanel
+          branchName={selectedBranch.name}
+          diff={stockDiff}
+          approvedPriceKeys={approvedPriceKeys}
+          onTogglePriceApproval={handleTogglePriceApproval}
+        />
       )}
     </section>
   );

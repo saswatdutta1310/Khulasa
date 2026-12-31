@@ -140,4 +140,54 @@ describe('ConsolePage', () => {
     expect(screen.getByText('~1 changed')).toBeInTheDocument();
     expect(screen.getByText(/1 unchanged/i)).toBeInTheDocument();
   });
+
+  it('requires approving price changes one by one', async () => {
+    render(
+      <MemoryRouter>
+        <ConsolePage />
+      </MemoryRouter>,
+    );
+
+    const validCsv = [
+      'Generic Name,Brand,Strength,Form,Schedule,Status,MRP,Unit',
+      'Paracetamol,SampleDol 500,500 mg,Tablet,OTC,in_stock,22,strip of 15',
+      'Metformin,SampleFormin 500,500 mg,Tablet,H,low_stock,48,strip of 20',
+    ].join('\n');
+
+    const file = new File([validCsv], 'price-changes.csv', {
+      type: 'text/csv',
+    });
+    const dropZone = screen
+      .getByText(/drag and drop a stock csv file here/i)
+      .closest('div') as HTMLElement;
+
+    fireEvent.drop(dropZone, {
+      dataTransfer: {
+        files: [file],
+      },
+    });
+
+    await waitFor(() => {
+      expect(
+        screen.getByText(/price changes approved: 0 of 2/i),
+      ).toBeInTheDocument();
+    });
+
+    const paracetamolCheckbox = screen.getByRole('checkbox', {
+      name: /approve price change for paracetamol/i,
+    });
+    const metforminCheckbox = screen.getByRole('checkbox', {
+      name: /approve price change for metformin/i,
+    });
+
+    fireEvent.click(paracetamolCheckbox);
+    expect(
+      screen.getByText(/price changes approved: 1 of 2/i),
+    ).toBeInTheDocument();
+
+    fireEvent.click(metforminCheckbox);
+    expect(
+      screen.getByText(/price changes approved: 2 of 2/i),
+    ).toBeInTheDocument();
+  });
 });

@@ -152,6 +152,13 @@ export const ownerTranslations = {
       diffSubheading: 'Compared with current stock for {{branch}}',
       diffUnchangedCount: '{{count}} unchanged',
       diffNoChanges: 'No changes compared to current sample branch stock.',
+      priceApprovalProgress:
+        'Price changes approved: {{approved}} of {{total}}',
+      priceApprovalHint: 'Approve each price change one by one before export.',
+      approvePriceButton: 'Approve price change',
+      priceApprovedBadge: 'Price approved',
+      pricePendingBadge: 'Approval needed',
+      approvePriceAria: 'Approve price change for {{name}}',
     },
   },
   hi: {
@@ -303,6 +310,13 @@ export const ownerTranslations = {
       diffSubheading: '{{branch}} के वर्तमान स्टॉक से तुलना',
       diffUnchangedCount: '{{count}} अपरिवर्तित',
       diffNoChanges: 'वर्तमान नमूना शाखा स्टॉक के मुकाबले कोई बदलाव नहीं।',
+      priceApprovalProgress: 'स्वीकृत मूल्य परिवर्तन: {{approved}} / {{total}}',
+      priceApprovalHint:
+        'निर्यात करने से पहले प्रत्येक मूल्य परिवर्तन को एक-एक करके स्वीकृत करें।',
+      approvePriceButton: 'मूल्य परिवर्तन स्वीकृत करें',
+      priceApprovedBadge: 'मूल्य स्वीकृत',
+      pricePendingBadge: 'स्वीकृति आवश्यक',
+      approvePriceAria: '{{name}} के लिए मूल्य परिवर्तन स्वीकृत करें',
     },
   },
 } as const;
