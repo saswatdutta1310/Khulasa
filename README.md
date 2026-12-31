@@ -4,14 +4,14 @@
 
 ## What it is
 
-Khulasa is a bilingual (English and Hindi) pharmacy disclosure register prototype for Uttar Pradesh. It demonstrates how a pharmacy branch can publish clear, verifiable counter disclosures on a mobile-friendly web page:
+Khulasa is a bilingual (English and Hindi) pharmacy website prototype for Uttar Pradesh with a public visitor view and a pharmacist demo workspace:
 
-- **Branch landing page (`/b/:slug`)**: Pharmacy name, address, open/closed hours (IST), disclosed licence numbers, registered pharmacist details, counter enquiry contact, and an optional browser `speechSynthesis` **Listen** control (local voices only).
-- **Stock availability (`/b/:slug/stock` & `/b/:slug/stock/:medicineId`)**: Searchable and filterable medicine availability table (with mobile cards at narrow viewports), individual medicine detail view, prescription schedule badges (`OTC`, `H`, `H1`, `X`), hospital PTR/PTC/MRP columns where applicable, and CSV export.
-- **Licence, pharmacist, about & contact (`/b/:slug/licence`, `/b/:slug/pharmacist`, `/b/:slug/about`, `/b/:slug/contact`)**: Dedicated counter disclosure views for regulatory licences, on-duty pharmacist registration, branch overview, and enquiry/grievance contact details.
-- **Proof & counter check (`/b/:slug/proof`, `/b/:slug/check`)**: Full licence register with last-confirmed date stamp and a guided three-step verification check with prefilled grievance message copy.
-- **Policies (`/policies`)**: Plain-language disclosure, pricing, schedule, privacy, grievance, and PvPI ADR helpline (`1800-180-3024`) notes.
-- **Owner & ADR demo tools**: Sample stock CSV diff console (`/console`), printable QR counter poster (`/b/:slug/poster`), inspection record (`/b/:slug/inspection`), update timeline (`/b/:slug/updates`), and ADR report builder (`/b/:slug/report`).
+- **Home (`/`)**: Pharmacy overview with a switch between the retail and hospital samples, opening hours (IST), disclosed drug licence numbers and holder, registered pharmacist details with photo, services, and counter enquiry contact.
+- **Medicines (`/medicines` & `/medicines/:id`)**: Searchable and filterable medicine availability table (with mobile cards at narrow viewports), individual medicine detail view, prescription schedule badges (`OTC`, `H`, `H1`, `X`), hospital manufacturer, brand, generic, PTR, PTC, and MRP columns where applicable, last updated date, and CSV export.
+- **About (`/about`)**: Pharmacy introduction, services, weekly opening hours (IST), drug licence details, and registered pharmacist details.
+- **Contact (`/contact`)**: Counter enquiry contact, grievance officer details, and branch address.
+- **Policies (`/policies`)**: Disclaimer, pricing and schedule notes, privacy, grievance, and PvPI ADR helpline (`1800-180-3024`) on one page linked from the footer.
+- **Pharmacist workspace (`/owner`)**: Linked from the footer via **Pharmacist login (demo)** without a password to edit pharmacy details, manage medicines, upload stock CSVs, and generate a printable QR counter poster. Legacy `/b/*` and `/console` paths redirect to `/`.
 
 ## Screenshots
 
@@ -41,13 +41,12 @@ src/
 ├── components/        # Shared UI components (DateStamp, LanguageToggle, PublicHeader/Footer, UI primitives)
 ├── data/              # Synthetic sample branch and stock data
 ├── features/
-│   ├── adr/           # Adverse drug reaction report builder
-│   ├── owner/         # Owner console, CSV diff, poster, inspection, and update timeline
-│   └── public/        # Branch summary, listen button, licence/pharmacist cards, stock table
+│   ├── owner/         # Owner workspace, pharmacy setup, stock CSV upload, and QR poster
+│   └── public/        # Branch summary, licence/pharmacist cards, and medicine stock table
 ├── i18n/              # English and Hindi translation resources (public, owner)
 ├── layouts/           # Public page layout shell with skip link and loading state
 ├── lib/               # Freshness, IST hours, validation helpers, and shared types
-├── pages/             # Route-level pages for public, owner, and ADR views
+├── pages/             # Route-level pages for public and owner views
 └── styles/            # Tailwind v4 theme tokens (light and dark ink-paper surfaces)
 ```
 
@@ -56,4 +55,3 @@ src/
 - **Frontend demo only**: All branch, licence, pharmacist, and stock records are static synthetic data in `src/data/`. Changes made in browser tools are not persisted to a server.
 - **No commerce or medical claims**: No cart, ordering, promotional pricing, product photos, or therapeutic claims.
 - **No network calls or tracking**: No runtime API requests, cookies, or analytics.
-- **Browser speech synthesis**: The Listen button relies on `window.speechSynthesis` with `localService === true` voices matching the selected language; the button is hidden when no suitable local voice is available.

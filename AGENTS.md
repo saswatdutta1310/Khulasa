@@ -13,7 +13,7 @@ Khulasa is a frontend-only demo of a pharmacy disclosure site for Uttar Pradesh.
 ## Tech Stack
 
 - **Framework**: React + TypeScript (`strict: true`) + Vite
-- **Styling & UI**: Tailwind CSS, shadcn/ui, `lucide-react`, Motion (`motion`)
+- **Styling & UI**: Tailwind CSS, shadcn/ui, `lucide-react`
 - **Routing**: React Router (`react-router-dom`)
 - **Data & Tables**: TanStack Table (`@tanstack/react-table`), PapaParse (`papaparse`)
 - **i18n**: `react-i18next` (`i18next`)
@@ -45,10 +45,8 @@ Never include or implement any of the following:
 A second agent works in parallel on `main` from another clone. **Never edit a file you do not own.** If you need a change in a file you do not own or a frozen file, stop and report it.
 
 - **agy 1** owns:
-  - `src/pages/owner/` (including `UpdatesPage.tsx`, `PosterPage.tsx`, `InspectionPage.tsx`, and owner panel pages)
+  - `src/pages/owner/` (`OwnerPage.tsx`)
   - `src/features/owner/`
-  - `src/pages/adr/`
-  - `src/features/adr/`
   - `src/i18n/owner.ts`
   - Deploy files (e.g., `vercel.json`, `netlify.toml`, `.github/workflows/`, `Dockerfile`)
 
