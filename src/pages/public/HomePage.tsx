@@ -1,11 +1,115 @@
+import { ArrowUpRight, Check } from 'lucide-react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
+import { DateStamp } from '@/components/DateStamp';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { SAMPLE_BRANCHES, getBranchBySlug } from '@/data/branches';
 import { PublicLayout } from '@/layouts/PublicLayout';
+import { cn } from '@/lib/utils';
 
 export default function HomePage() {
-  const { t } = useTranslation('public');
+  const { i18n, t } = useTranslation('public');
+  const [selectedSlug, setSelectedSlug] = useState(
+    SAMPLE_BRANCHES[0]?.slug ?? '',
+  );
+  const selectedBranch = getBranchBySlug(selectedSlug) ?? SAMPLE_BRANCHES[0];
+  const isHindi = (i18n.resolvedLanguage ?? i18n.language).startsWith('hi');
+
   return (
     <PublicLayout>
-      <section className="py-2">{t('homeTitle')}</section>
+      <div className="space-y-8">
+        <header className="space-y-3 border-b border-border pb-6">
+          <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+            {t('homeTitle')}
+          </p>
+          <h1 className="max-w-2xl text-2xl leading-tight font-semibold tracking-tight text-foreground sm:text-3xl">
+            {t('home.headline')}
+          </h1>
+          <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+            {t('home.subtitle')}
+          </p>
+        </header>
+
+        <section aria-labelledby="branch-picker-heading" className="space-y-4">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="space-y-1">
+              <h2
+                id="branch-picker-heading"
+                className="text-base font-semibold text-foreground"
+              >
+                {t('home.pickerHeading')}
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                {t('home.pickerHint')}
+              </p>
+            </div>
+            {selectedBranch ? (
+              <Button asChild size="sm">
+                <Link to={`/b/${selectedBranch.slug}`}>
+                  <span>{t('home.openBranchPage')}</span>
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </Link>
+              </Button>
+            ) : null}
+          </div>
+
+          <div className="grid gap-3">
+            {SAMPLE_BRANCHES.map((branch) => {
+              const isSelected = branch.slug === selectedBranch?.slug;
+              const name = isHindi ? branch.nameHi : branch.name;
+
+              return (
+                <button
+                  key={branch.slug}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => setSelectedSlug(branch.slug)}
+                  className={cn(
+                    'flex w-full items-start justify-between gap-4 rounded-lg border p-4 text-left transition-colors',
+                    isSelected
+                      ? 'border-primary bg-accent/60'
+                      : 'border-border bg-card hover:bg-accent/30',
+                  )}
+                >
+                  <div className="min-w-0 space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Badge variant="secondary">
+                        {t(`branchLanding.type.${branch.type}`)}
+                      </Badge>
+                      <span className="text-xs text-muted-foreground">
+                        {branch.city} ·{' '}
+                        <span className="font-mono tabular-nums">
+                          {branch.pincode}
+                        </span>
+                      </span>
+                    </div>
+                    <p className="text-sm font-semibold text-foreground sm:text-base">
+                      {name}
+                    </p>
+                  </div>
+
+                  <div className="flex shrink-0 items-center gap-3">
+                    <DateStamp daysAgo={branch.lastUpdatedDaysAgo} size="sm" />
+                    <span
+                      className={cn(
+                        'flex size-6 items-center justify-center rounded-full border',
+                        isSelected
+                          ? 'border-primary bg-primary text-primary-foreground'
+                          : 'border-border bg-background text-transparent',
+                      )}
+                      aria-hidden="true"
+                    >
+                      <Check className="size-3.5" />
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      </div>
     </PublicLayout>
   );
 }

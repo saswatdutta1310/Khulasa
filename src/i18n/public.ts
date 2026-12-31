@@ -208,6 +208,16 @@ export const publicTranslations = {
       viewPolicies: 'View disclosure policies',
       sampleBranchesHeading: 'Sample branch registers',
     },
+    home: {
+      eyebrow: 'Pharmacy owner preview · Sample data',
+      headline: 'Public pharmacy disclosures in one clear page',
+      subtitle:
+        'Share your counter licences, registered pharmacist, and daily stock availability in English and Hindi.',
+      pickerHeading: 'Sample branches',
+      pickerHint:
+        'Select a sample branch to preview its public page and owner tools.',
+      openBranchPage: 'Open branch page',
+    },
   },
   hi: {
     sampleDataRibbon: 'नमूना डेटा — केवल प्रदर्शन के लिए',
@@ -416,6 +426,15 @@ export const publicTranslations = {
       backToDirectory: 'निर्देशिका पर लौटें',
       viewPolicies: 'प्रकटीकरण नीतियाँ देखें',
       sampleBranchesHeading: 'नमूना शाखा रजिस्टर',
+    },
+    home: {
+      eyebrow: 'फ़ार्मेसी स्वामी पूर्वावलोकन · नमूना डेटा',
+      headline: 'एक स्पष्ट पृष्ठ पर सार्वजनिक फ़ार्मेसी प्रकटीकरण',
+      subtitle:
+        'अंग्रेज़ी और हिन्दी में अपने काउंटर लाइसेंस, पंजीकृत फ़ार्मासिस्ट और दैनिक स्टॉक उपलब्धता साझा करें।',
+      pickerHeading: 'नमूना शाखाएँ',
+      pickerHint: 'सार्वजनिक पृष्ठ और स्वामी उपकरण देखने के लिए एक नमूना शाखा चुनें।',
+      openBranchPage: 'शाखा पृष्ठ खोलें',
     },
   },
 } as const;
