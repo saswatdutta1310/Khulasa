@@ -189,15 +189,15 @@ export function PublicFooter({ branchSlug }: PublicFooterProps) {
           <div className="flex items-center gap-8 pr-8 font-mono text-[11px] tracking-[0.14em] text-band-fg/75 uppercase">
             <span>{t('footer.noOnlineSales')}</span>
             <span aria-hidden="true" className="text-signal">
-              ✚
+              ·
             </span>
             <span>{t('branchLanding.snapshot.disclosureOnlyTag')}</span>
             <span aria-hidden="true" className="text-signal">
-              ✚
+              ·
             </span>
             <span className="tabular">{t('footer.adrHelplineNumber')}</span>
             <span aria-hidden="true" className="text-signal">
-              ✚
+              ·
             </span>
           </div>
         </Marquee>
