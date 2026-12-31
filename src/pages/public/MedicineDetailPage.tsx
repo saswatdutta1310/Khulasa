@@ -73,6 +73,14 @@ export default function MedicineDetailPage() {
   const prices = isHospitalPriceDisclosed(branch)
     ? getHospitalPrices(item)
     : null;
+  const normalizedSalt = item.genericName.trim().toLowerCase();
+  const sameSaltItems = branch.stock
+    .filter(
+      (entry) =>
+        entry.id !== item.id &&
+        entry.genericName.trim().toLowerCase() === normalizedSalt,
+    )
+    .sort((a, b) => a.brandName.localeCompare(b.brandName));
 
   return (
     <PublicLayout branchSlug={branch.slug} branchName={branchName}>
@@ -203,6 +211,61 @@ export default function MedicineDetailPage() {
             {t(SCHEDULE_NOTICE_KEY[item.schedule])}
           </AlertDescription>
         </Alert>
+
+        <Card>
+          <CardHeader className="border-b border-border pb-4">
+            <CardTitle className="text-base">
+              {t('medicineDetail.sameSaltHeading')}
+            </CardTitle>
+            <p className="text-xs font-medium text-muted-foreground">
+              {t('medicineDetail.askBeforeChanging')}
+            </p>
+          </CardHeader>
+          <CardContent className="p-0">
+            {sameSaltItems.length === 0 ? (
+              <p className="px-6 py-4 text-sm text-muted-foreground">
+                {t('medicineDetail.noSameSaltItems')}
+              </p>
+            ) : (
+              <ul className="divide-y divide-border">
+                {sameSaltItems.map((entry) => {
+                  const entryPrices = isHospitalPriceDisclosed(branch)
+                    ? getHospitalPrices(entry)
+                    : null;
+                  return (
+                    <li key={entry.id}>
+                      <Link
+                        to={`/b/${branch.slug}/medicine/${entry.id}`}
+                        className="flex flex-wrap items-center justify-between gap-3 px-6 py-3.5 text-sm transition-colors hover:bg-accent/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                      >
+                        <div className="space-y-0.5">
+                          <p className="font-medium text-foreground">
+                            {entry.brandName}
+                          </p>
+                          <p className="text-xs text-muted-foreground">
+                            {entry.strength} · {entry.form} ·{' '}
+                            {entry.pack ?? entry.unit}
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          {entryPrices ? (
+                            <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                              {t('stock.columns.ptc')}{' '}
+                              {formatInr(entryPrices.ptcInr)}
+                            </span>
+                          ) : null}
+                          <Badge variant="outline">
+                            {t(`stock.status.${entry.status}`)}
+                          </Badge>
+                        </div>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </CardContent>
+        </Card>
 
         <div>
           <Button asChild variant="outline" size="sm">
