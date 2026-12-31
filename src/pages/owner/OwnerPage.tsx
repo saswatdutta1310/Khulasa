@@ -26,15 +26,34 @@ export default function OwnerPage() {
   const branchUrl = `${origin}/`;
 
   return (
-    <div className="w-full pb-10">
-      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 pt-4 sm:px-6 lg:px-8">
-        <Button asChild variant="outline" size="sm">
-          <Link to="/">
-            <ArrowLeft className="size-4" aria-hidden="true" />
-            <span>{t('poster.viewBranchPage')}</span>
-          </Link>
-        </Button>
-      </div>
+    <div className="flex min-h-dvh w-full flex-col">
+      <header className="border-b border-band-line bg-band text-band-fg">
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-3">
+            <span className="flex size-9 items-center justify-center rounded-lg bg-signal font-display text-base font-bold text-ink">
+              ख
+            </span>
+            <div className="space-y-0.5">
+              <p className="text-title font-semibold">
+                {t('console.workspaceTitle')}
+              </p>
+              <p className="font-mono text-[10px] tracking-[0.16em] text-band-muted uppercase">
+                {t('poster.backToConsole')}
+              </p>
+            </div>
+          </div>
+          <Button
+            asChild
+            size="sm"
+            className="bg-signal text-ink hover:bg-signal-soft"
+          >
+            <Link to="/">
+              <ArrowLeft className="size-4" aria-hidden="true" />
+              <span>{t('poster.viewBranchPage')}</span>
+            </Link>
+          </Button>
+        </div>
+      </header>
       <OwnerDataControls
         onDataChanged={() => setDataRevision((prev) => prev + 1)}
       />
@@ -60,9 +79,9 @@ export default function OwnerPage() {
         </TabsContent>
         <TabsContent value="poster">
           <section className="mx-auto max-w-5xl px-4 py-6 sm:px-6">
-            <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-card p-4">
+            <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-rule bg-card p-5 shadow-card">
               <div>
-                <h2 className="text-lg font-semibold">
+                <h2 className="text-title font-semibold">
                   {t('poster.toolbarTitle')}
                 </h2>
                 <p className="text-xs text-muted-foreground">
@@ -74,7 +93,7 @@ export default function OwnerPage() {
                   aria-label={t('dataControls.branchLabel')}
                   value={posterBranch.slug}
                   onChange={(e) => setPosterSlug(e.target.value)}
-                  className="h-8 rounded-md border border-input bg-background px-2.5 text-xs text-foreground"
+                  className="h-9 rounded-full border border-input bg-card px-3.5 text-xs text-foreground transition-colors hover:border-rule-strong focus-visible:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
                   {branches.map((branch) => (
                     <option key={branch.slug} value={branch.slug}>
@@ -85,7 +104,7 @@ export default function OwnerPage() {
                 <div
                   role="group"
                   aria-label={t('poster.paperSizeLabel')}
-                  className="inline-flex rounded-lg border border-border bg-background p-0.5"
+                  className="inline-flex rounded-full border border-rule-strong bg-card p-0.5"
                 >
                   <Button
                     type="button"

@@ -32,6 +32,7 @@ export const ownerTranslations = {
         'Informational disclosure only. No online ordering, discounts, or therapeutic claims.',
     },
     console: {
+      workspaceTitle: 'Pharmacist workspace (demo)',
       pageTitle: 'Owner Stock Import (Step 1)',
       pageSubtitle:
         'Drop a stock CSV to map public columns and check rows before publishing.',
@@ -413,6 +414,7 @@ export const ownerTranslations = {
         'केवल सूचनात्मक प्रकटीकरण। कोई ऑनलाइन ऑर्डर, छूट या उपचार का दावा नहीं।',
     },
     console: {
+      workspaceTitle: 'फ़ार्मासिस्ट कार्यक्षेत्र (डेमो)',
       pageTitle: 'स्वामी स्टॉक आयात (चरण 1)',
       pageSubtitle:
         'सार्वजनिक कॉलम मैप करने और पंक्तियों की जाँच करने के लिए स्टॉक CSV यहाँ डालें।',
