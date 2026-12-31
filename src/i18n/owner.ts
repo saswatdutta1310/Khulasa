@@ -484,6 +484,19 @@ export const ownerTranslations = {
           'Imported {{added}} new and {{updated}} updated items into draft stock. Save stock changes to publish.',
       },
     },
+    dataControls: {
+      branchLabel: 'Backup & demo data',
+      exportButton: 'Export JSON',
+      importButton: 'Import JSON',
+      importInputLabel: 'Import pharmacy JSON file',
+      exportedMessage: 'Exported JSON data for {{name}}.',
+      importedMessage: 'Imported saved data for {{name}} on this device.',
+      invalidJson: 'The selected file is not valid JSON.',
+      invalidFormat: 'This file is not a valid Khulasa pharmacy data export.',
+      unknownBranch:
+        'The pharmacy in this file does not match any demo branch.',
+      emptyData: 'No pharmacy details were found in this file.',
+    },
   },
   hi: {
     updatesTitle: 'स्टॉक और समय अपडेट',
@@ -959,6 +972,18 @@ export const ownerTranslations = {
         importedSummary:
           'ड्राफ़्ट स्टॉक में {{added}} नए और {{updated}} अपडेट किए गए आइटम आयात किए गए। प्रकाशित करने के लिए स्टॉक बदलाव सहेजें।',
       },
+    },
+    dataControls: {
+      branchLabel: 'बैकअप और डेमो डेटा',
+      exportButton: 'JSON निर्यात करें',
+      importButton: 'JSON आयात करें',
+      importInputLabel: 'फ़ार्मेसी JSON फ़ाइल आयात करें',
+      exportedMessage: '{{name}} के लिए JSON डेटा निर्यात किया गया।',
+      importedMessage: 'इस डिवाइस पर {{name}} के लिए डेटा आयात किया गया।',
+      invalidJson: 'चुनी गई फ़ाइल मान्य JSON नहीं है।',
+      invalidFormat: 'यह फ़ाइल मान्य खुलासा फ़ार्मेसी डेटा निर्यात नहीं है।',
+      unknownBranch: 'इस फ़ाइल की फ़ार्मेसी किसी भी डेमो शाखा से मेल नहीं खाती।',
+      emptyData: 'इस फ़ाइल में कोई फ़ार्मेसी विवरण नहीं मिला।',
     },
   },
 } as const;
