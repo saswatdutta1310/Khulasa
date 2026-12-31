@@ -1,0 +1,44 @@
+import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { SAMPLE_BRANCHES } from '@/data/branches';
+import i18n from '@/i18n';
+import { BranchOpenActions } from './BranchOpenActions';
+
+describe('BranchOpenActions', () => {
+  const open24Branch = SAMPLE_BRANCHES[0]!;
+  const timedBranch = SAMPLE_BRANCHES[1]!;
+
+  beforeEach(async () => {
+    await i18n.changeLanguage('en');
+  });
+
+  it('shows open status and links to stock search and licence verification', () => {
+    render(
+      <MemoryRouter>
+        <BranchOpenActions branch={open24Branch} />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText(/open now/i)).toBeInTheDocument();
+    expect(screen.getByText(/open 24 hours/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /search medicines/i }),
+    ).toHaveAttribute('href', `/b/${open24Branch.slug}/stock`);
+    expect(
+      screen.getByRole('link', { name: /verify licence/i }),
+    ).toHaveAttribute('href', `/b/${open24Branch.slug}/proof`);
+  });
+
+  it('shows closed status outside IST operating hours', () => {
+    // 2026-12-30T23:30:00+05:30 is late night IST when retail branch is closed
+    const lateNightIst = new Date('2026-12-30T23:30:00+05:30');
+    render(
+      <MemoryRouter>
+        <BranchOpenActions branch={timedBranch} now={lateNightIst} />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText(/closed now/i)).toBeInTheDocument();
+  });
+});

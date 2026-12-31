@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { getBranchBySlug } from '@/data/branches';
+import { BranchOpenActions } from '@/features/public/BranchOpenActions';
 import { BranchSummary } from '@/features/public/BranchSummary';
 import { PublicLayout } from '@/layouts/PublicLayout';
 
@@ -35,6 +36,7 @@ export default function BranchPage() {
     <PublicLayout branchSlug={branch.slug} branchName={branchName}>
       <div className="space-y-6">
         <BranchSummary branch={branch} />
+        <BranchOpenActions branch={branch} />
       </div>
     </PublicLayout>
   );
