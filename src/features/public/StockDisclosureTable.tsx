@@ -19,6 +19,11 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@/components/ui/tooltip';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -263,7 +268,7 @@ export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
         <AlertDescription>{t('stock.prescriptionNoticeBody')}</AlertDescription>
       </Alert>
 
-      <div className="grid gap-4 rounded-3xl border border-rule bg-card p-5 shadow-card sm:grid-cols-2 lg:grid-cols-4">
+      <div className="sticky top-16 z-30 grid gap-4 rounded-3xl glass p-5 sm:grid-cols-2 md:top-[5.25rem] lg:grid-cols-4">
         <div className="space-y-1.5 sm:col-span-2 lg:col-span-1">
           <Label htmlFor="stock-search">{t('stock.searchLabel')}</Label>
           <div className="relative">
@@ -382,6 +387,32 @@ export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
             {t('stock.downloadCsv')}
           </Button>
         </div>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-y border-rule py-3">
+        <span className="font-mono text-[10px] tracking-[0.16em] text-muted-foreground uppercase">
+          {t('branchLanding.scheduleLegendLabel')}
+        </span>
+        {SCHEDULES.map((schedule) => {
+          const isActive = getColumnFilterValue('schedule') === schedule;
+          return (
+            <Tooltip key={schedule}>
+              <TooltipTrigger asChild>
+                <button
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() =>
+                    setColumnFilterValue('schedule', isActive ? '' : schedule)
+                  }
+                  className="rounded-md transition-opacity hover:opacity-80 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                >
+                  <ScheduleBadge schedule={schedule} />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent>{t(`schedule.${schedule}.label`)}</TooltipContent>
+            </Tooltip>
+          );
+        })}
       </div>
 
       <div className="hidden overflow-hidden rounded-3xl border border-rule bg-card shadow-card md:block">
