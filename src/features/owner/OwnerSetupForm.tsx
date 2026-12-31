@@ -13,6 +13,7 @@ import {
   loadOwnerEdits,
   resetOwnerEdits,
   saveOwnerEdits,
+  setActiveSampleSlug,
   useBranches,
 } from '@/hooks/useBranch';
 import { getBranchBySlug } from '@/data/branches';
@@ -39,7 +40,11 @@ const LICENCE_FORMS: readonly LicenseRecord['formType'][] = [
 
 const DAYS: readonly OpeningHours['dayOfWeek'][] = [0, 1, 2, 3, 4, 5, 6];
 
-export function OwnerSetupForm() {
+export interface OwnerSetupFormProps {
+  onOpenStockTab?: () => void;
+}
+
+export function OwnerSetupForm({ onOpenStockTab }: OwnerSetupFormProps) {
   const { t } = useTranslation('owner');
   const branches = useBranches();
   const [selectedSlug, setSelectedSlug] = useState(
@@ -224,18 +229,24 @@ export function OwnerSetupForm() {
             size="sm"
             className="w-full sm:w-auto"
           >
-            <Link to={`/b/${selectedBranch.slug}`}>
+            <Link
+              to="/"
+              onClick={() => setActiveSampleSlug(selectedBranch.slug)}
+            >
               {t('setup.openPublicSite')}
             </Link>
           </Button>
-          <Button
-            asChild
-            variant="outline"
-            size="sm"
-            className="w-full sm:w-auto"
-          >
-            <Link to="/console">{t('setup.openStockConsole')}</Link>
-          </Button>
+          {onOpenStockTab ? (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="w-full sm:w-auto"
+              onClick={onOpenStockTab}
+            >
+              {t('setup.openStockConsole')}
+            </Button>
+          ) : null}
           <LanguageToggle />
         </div>
       </header>

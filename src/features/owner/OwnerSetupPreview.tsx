@@ -75,7 +75,7 @@ export function OwnerSetupPreview({ base, draft }: OwnerSetupPreviewProps) {
             <dt className="text-xs text-muted-foreground">
               {t('setup.preview.website')}
             </dt>
-            <dd className="text-foreground">/b/{branch.slug}</dd>
+            <dd className="text-foreground">/</dd>
           </div>
         </dl>
 
