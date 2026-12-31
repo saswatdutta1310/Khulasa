@@ -87,4 +87,20 @@ describe('PoliciesPage', () => {
     ).toBeInTheDocument();
     expect(screen.getByText(/किसी दवा से दुष्प्रभाव हुआ\?/)).toBeInTheDocument();
   });
+
+  it('renders accessibility notice in English and Hindi', async () => {
+    renderPoliciesPage();
+    expect(
+      screen.getByRole('heading', { name: /accessibility/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/keyboard navigation/i)).toBeInTheDocument();
+
+    await i18n.changeLanguage('hi');
+    cleanup();
+    renderPoliciesPage();
+    expect(
+      screen.getByRole('heading', { name: /सुगम्यता/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/कीबोर्ड नेविगेशन/i)).toBeInTheDocument();
+  });
 });

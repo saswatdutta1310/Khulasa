@@ -15,6 +15,7 @@ export default function PoliciesPage() {
     { id: 'privacy', label: t('policies.privacyHeading') },
     { id: 'grievance', label: t('policies.grievanceHeading') },
     { id: 'adr', label: t('policies.adrHeading') },
+    { id: 'accessibility', label: t('policies.accessibilityHeading') },
   ];
 
   return (
@@ -157,6 +158,19 @@ export default function PoliciesPage() {
                   {t('policies.pvpiQrSlotBody')}
                 </p>
               </div>
+            </CardContent>
+          </Card>
+        </section>
+
+        <section id="accessibility" className="scroll-mt-6">
+          <Card>
+            <CardHeader className="border-b border-border pb-3">
+              <CardTitle className="text-base">
+                {t('policies.accessibilityHeading')}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="pt-4 text-sm leading-relaxed text-foreground">
+              {t('policies.accessibilityBody')}
             </CardContent>
           </Card>
         </section>

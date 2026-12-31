@@ -304,6 +304,9 @@ export const publicTranslations = {
       pvpiQrSlotTitle: 'Official PvPI QR image slot (IPC)',
       pvpiQrSlotBody:
         'Place the official IPC PvPI QR image here at the counter or in production. Never generate a look-alike code.',
+      accessibilityHeading: 'Accessibility',
+      accessibilityBody:
+        'This website is built for mobile screens (from 360px), keyboard navigation with visible focus outlines, high-contrast ink-on-paper surfaces, and bilingual English and Hindi reading. If you face difficulty reading or using any page, contact the pharmacy counter or grievance officer.',
     },
     notFound: {
       codeLabel: '404',
@@ -694,6 +697,9 @@ export const publicTranslations = {
       pvpiQrSlotTitle: 'आधिकारिक PvPI QR छवि स्थान (IPC)',
       pvpiQrSlotBody:
         'यहाँ आधिकारिक IPC PvPI QR छवि लगाएँ। कभी भी मिलता-जुलता कोड न बनाएँ।',
+      accessibilityHeading: 'सुगम्यता (एक्सेसिबिलिटी)',
+      accessibilityBody:
+        'यह वेबसाइट मोबाइल स्क्रीन (360px से), स्पष्ट फ़ोकस आउटलाइन के साथ कीबोर्ड नेविगेशन, उच्च-कंट्रास्ट पठनीयता और अंग्रेज़ी व हिन्दी दोनों भाषाओं के लिए बनाई गई है। यदि आपको किसी पृष्ठ को पढ़ने या उपयोग करने में कठिनाई हो, तो फ़ार्मेसी काउंटर या शिकायत अधिकारी से संपर्क करें।',
     },
     notFound: {
       codeLabel: '404',
