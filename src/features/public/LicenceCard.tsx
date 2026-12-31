@@ -52,7 +52,7 @@ export function LicenceCard({ branchSlug, licenses }: LicenceCardProps) {
         <div className="border-t border-border px-6 py-3">
           <Link
             to={`/b/${branchSlug}/proof`}
-            className="text-xs font-medium text-primary underline-offset-4 hover:underline"
+            className="rounded-sm text-xs font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             {t('branchLanding.viewProofDetails')}
           </Link>

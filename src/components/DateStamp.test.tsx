@@ -34,7 +34,11 @@ describe('DateStamp', () => {
       name: /last updated 2026-12-22 \(due\)/i,
     });
     expect(stamp).toHaveAttribute('data-status', 'due');
-    expect(stamp).toHaveClass('border-due', 'text-due');
+    expect(stamp).toHaveClass(
+      'border-due',
+      'text-due-foreground',
+      'dark:text-due',
+    );
 
     rerender(<DateStamp daysAgo={14} date="2026-12-17" />);
     stamp = screen.getByRole('img', {

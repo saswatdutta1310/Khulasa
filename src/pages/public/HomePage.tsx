@@ -78,7 +78,7 @@ export default function HomePage() {
                     aria-pressed={isSelected}
                     onClick={() => setSelectedSlug(branch.slug)}
                     className={cn(
-                      'flex w-full items-start justify-between gap-4 rounded-lg border p-4 text-left transition-colors',
+                      'flex w-full items-start justify-between gap-4 rounded-lg border p-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
                       isSelected
                         ? 'border-primary bg-accent/60'
                         : 'border-border bg-card hover:bg-accent/30',
@@ -144,7 +144,7 @@ export default function HomePage() {
               <div className="grid gap-3 sm:grid-cols-3">
                 <Link
                   to="/console"
-                  className="group flex flex-col justify-between gap-2 rounded-lg border border-border bg-card p-4 transition-colors hover:bg-accent/40"
+                  className="group flex flex-col justify-between gap-2 rounded-lg border border-border bg-card p-4 transition-colors hover:bg-accent/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
                   <div className="space-y-1.5">
                     <ClipboardList
@@ -166,7 +166,7 @@ export default function HomePage() {
 
                 <Link
                   to={`/b/${selectedBranch.slug}/poster`}
-                  className="group flex flex-col justify-between gap-2 rounded-lg border border-border bg-card p-4 transition-colors hover:bg-accent/40"
+                  className="group flex flex-col justify-between gap-2 rounded-lg border border-border bg-card p-4 transition-colors hover:bg-accent/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
                   <div className="space-y-1.5">
                     <QrCode
@@ -191,7 +191,7 @@ export default function HomePage() {
 
                 <Link
                   to={`/b/${selectedBranch.slug}/inspection`}
-                  className="group flex flex-col justify-between gap-2 rounded-lg border border-border bg-card p-4 transition-colors hover:bg-accent/40"
+                  className="group flex flex-col justify-between gap-2 rounded-lg border border-border bg-card p-4 transition-colors hover:bg-accent/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
                   <div className="space-y-1.5">
                     <FolderCheck

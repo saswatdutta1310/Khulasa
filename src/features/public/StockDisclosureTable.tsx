@@ -74,7 +74,7 @@ const STATUSES: readonly StockStatus[] = [
 ];
 
 const SELECT_CLASS_NAME =
-  'flex h-9 w-full rounded-md border border-input bg-background px-3 py-1.5 text-sm shadow-xs focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none';
+  'flex h-9 w-full rounded-md border border-input bg-background px-3 py-1.5 text-sm text-foreground shadow-xs focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 
 export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
   const { t } = useTranslation('public');

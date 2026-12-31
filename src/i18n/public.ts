@@ -13,6 +13,7 @@ export const publicTranslations = {
     nav: {
       mainLabel: 'Primary navigation',
       branchLabel: 'Branch register navigation',
+      skipToContent: 'Skip to content',
       directory: 'Directory',
       policies: 'Policies',
       overview: 'Overview',
@@ -305,6 +306,7 @@ export const publicTranslations = {
     nav: {
       mainLabel: 'मुख्य नेविगेशन',
       branchLabel: 'शाखा रजिस्टर नेविगेशन',
+      skipToContent: 'सामग्री पर जाएँ',
       directory: 'निर्देशिका',
       policies: 'नीतियाँ',
       overview: 'सारांश',

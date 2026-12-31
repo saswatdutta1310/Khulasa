@@ -55,7 +55,7 @@ export default function NotFoundPage() {
                 <li key={branch.slug}>
                   <Link
                     to={`/b/${branch.slug}`}
-                    className="flex flex-col rounded-md border border-border bg-background px-3 py-2 text-sm transition-colors hover:bg-accent hover:text-accent-foreground"
+                    className="flex flex-col rounded-md border border-border bg-background px-3 py-2 text-sm transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   >
                     <span className="font-medium text-foreground">
                       {isHindi ? branch.nameHi : branch.name}

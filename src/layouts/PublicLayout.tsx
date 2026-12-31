@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { PublicFooter } from '@/components/PublicFooter';
 import { PublicHeader } from '@/components/PublicHeader';
 import { SampleDataRibbon } from '@/components/SampleDataRibbon';
@@ -19,13 +20,23 @@ export function PublicLayout({
   showSampleRibbon = false,
   className,
 }: PublicLayoutProps) {
+  const { t } = useTranslation('public');
+
   return (
     <div className="flex min-h-full flex-col">
+      <a
+        href="#page-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground focus:outline-2 focus:outline-offset-2 focus:outline-ring"
+      >
+        {t('nav.skipToContent')}
+      </a>
       {showSampleRibbon ? <SampleDataRibbon /> : null}
       <PublicHeader branchSlug={branchSlug} branchName={branchName} />
       <div
+        id="page-content"
+        tabIndex={-1}
         className={cn(
-          'mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 lg:px-8',
+          'mx-auto w-full max-w-5xl flex-1 px-4 py-8 focus:outline-none sm:px-6 lg:px-8',
           className,
         )}
       >

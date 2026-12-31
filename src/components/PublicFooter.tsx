@@ -30,13 +30,13 @@ export function PublicFooter({ branchSlug }: PublicFooterProps) {
           >
             <Link
               to="/"
-              className="font-medium text-foreground underline-offset-4 hover:underline"
+              className="rounded-sm font-medium text-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {t('nav.directory')}
             </Link>
             <Link
               to="/policies"
-              className="font-medium text-foreground underline-offset-4 hover:underline"
+              className="rounded-sm font-medium text-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {t('nav.policies')}
             </Link>
@@ -51,7 +51,7 @@ export function PublicFooter({ branchSlug }: PublicFooterProps) {
           <p className="mt-2 font-mono text-base font-semibold tracking-tight text-foreground tabular-nums">
             <a
               href="tel:18001803024"
-              className="underline-offset-4 hover:underline"
+              className="rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {t('footer.adrHelplineNumber')}
             </a>
@@ -63,7 +63,7 @@ export function PublicFooter({ branchSlug }: PublicFooterProps) {
             <p className="mt-3 border-t border-border pt-2.5 text-xs">
               <Link
                 to={`/b/${branchSlug}/report`}
-                className="font-medium text-primary underline-offset-4 hover:underline"
+                className="rounded-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 {t('footer.reportAdrLink')}
               </Link>

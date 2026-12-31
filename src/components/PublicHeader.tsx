@@ -13,7 +13,7 @@ export interface PublicHeaderProps {
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   cn(
-    'inline-flex items-center border-b-2 px-1 py-2 text-sm font-medium transition-colors',
+    'inline-flex items-center rounded-sm border-b-2 px-1 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
     isActive
       ? 'border-primary text-primary'
       : 'border-transparent text-muted-foreground hover:border-border hover:text-foreground',

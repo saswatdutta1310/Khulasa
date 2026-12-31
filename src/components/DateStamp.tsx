@@ -13,7 +13,7 @@ export interface DateStampProps {
 
 const STATUS_STYLES: Record<FreshnessStatus, string> = {
   current: 'border-primary text-primary',
-  due: 'border-due text-due',
+  due: 'border-due text-due-foreground dark:text-due',
   overdue: 'border-overdue text-overdue',
 };
 

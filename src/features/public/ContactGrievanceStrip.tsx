@@ -30,7 +30,7 @@ export function ContactGrievanceStrip({
         <p className="font-mono text-sm font-medium text-foreground tabular-nums">
           <a
             href={`tel:${phone}`}
-            className="underline-offset-4 hover:underline"
+            className="rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             {phone}
           </a>
@@ -45,19 +45,19 @@ export function ContactGrievanceStrip({
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
           <Link
             to={`/b/${branchSlug}/check`}
-            className="font-medium text-primary underline-offset-4 hover:underline"
+            className="rounded-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             {t('branchLanding.counterCheck')}
           </Link>
           <Link
             to={`/b/${branchSlug}/report`}
-            className="font-medium text-primary underline-offset-4 hover:underline"
+            className="rounded-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             {t('branchLanding.reportGrievance')}
           </Link>
           <Link
             to="/policies"
-            className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+            className="rounded-sm text-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             {t('branchLanding.grievancePolicy')}
           </Link>
