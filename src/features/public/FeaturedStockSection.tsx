@@ -60,50 +60,54 @@ export function FeaturedStockSection({ branch }: FeaturedStockSectionProps) {
 
       <ul className="grid gap-x-10 lg:grid-cols-2">
         {featured.map((item, index) => (
-          <Reveal key={item.id} delay={Math.min(index, 5) * 0.04}>
-            <li className="list-none">
+          <li key={item.id} className="min-w-0">
+            <Reveal delay={Math.min(index, 5) * 0.04}>
               <Link
                 to={`/medicines/${item.id}`}
-                className="group/row flex items-center gap-4 border-b border-rule py-5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:gap-6"
+                className="group/row grid min-w-0 grid-cols-[1.5rem_minmax(0,1fr)_auto] items-center gap-3 border-b border-rule py-5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:gap-5"
               >
                 <span
-                  className="w-8 shrink-0 font-mono text-xs text-muted-foreground tabular"
+                  className="font-mono text-xs text-muted-foreground tabular"
                   aria-hidden="true"
                 >
                   {String(index + 1).padStart(2, '0')}
                 </span>
 
-                <span className="min-w-0 flex-1 space-y-1.5">
-                  <span className="flex flex-wrap items-center gap-2">
+                <span className="min-w-0 space-y-1.5">
+                  <span className="flex min-w-0 flex-wrap items-center gap-2">
                     <span className="truncate title font-semibold tracking-tight transition-colors group-hover/row:text-leaf">
                       {item.brandName}
                     </span>
                     <ScheduleBadge schedule={item.schedule} />
                   </span>
                   <span className="block truncate text-xs text-muted-foreground">
-                    {item.genericName} · {item.strength} · {item.form} ·{' '}
-                    {item.manufacturer}
+                    {item.genericName} · {item.strength} · {item.form}
+                    <span className="hidden sm:inline">
+                      {' '}
+                      · {item.manufacturer}
+                    </span>
                   </span>
                 </span>
 
-                <span className="shrink-0 space-y-1 text-right">
-                  <span className="block font-mono text-sm font-medium tabular">
-                    ₹{item.mrpInr.toFixed(2)}
+                <span className="flex shrink-0 items-center gap-3">
+                  <span className="space-y-1 text-right">
+                    <span className="block font-mono text-sm font-medium tabular">
+                      ₹{item.mrpInr.toFixed(2)}
+                    </span>
+                    <span className="block text-[11px] text-muted-foreground">
+                      {item.status === 'in_stock'
+                        ? t('stock.status.in_stock')
+                        : t(`stock.status.${item.status}`)}
+                    </span>
                   </span>
-                  <span className="block text-[11px] text-muted-foreground">
-                    {item.status === 'in_stock'
-                      ? t('stock.status.in_stock')
-                      : t(`stock.status.${item.status}`)}
-                  </span>
+                  <ArrowUpRight
+                    className="hidden size-4 shrink-0 -translate-x-1 text-leaf opacity-0 transition-all duration-200 group-hover/row:translate-x-0 group-hover/row:opacity-100 motion-reduce:transition-none sm:block"
+                    aria-hidden="true"
+                  />
                 </span>
-
-                <ArrowUpRight
-                  className="hidden size-4 shrink-0 -translate-x-1 text-leaf opacity-0 transition-all duration-200 group-hover/row:translate-x-0 group-hover/row:opacity-100 motion-reduce:transition-none sm:block"
-                  aria-hidden="true"
-                />
               </Link>
-            </li>
-          </Reveal>
+            </Reveal>
+          </li>
         ))}
       </ul>
     </section>
