@@ -57,4 +57,26 @@ describe('CounterPoster', () => {
 
     printSpy.mockRestore();
   });
+
+  it('switches between A4 and A5 paper sizes', () => {
+    render(
+      <MemoryRouter initialEntries={[`/b/${hospital.slug}/poster`]}>
+        <Routes>
+          <Route path="/b/:slug/poster" element={<PosterPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    const poster = screen.getByRole('article');
+    expect(poster).toHaveAttribute('data-paper-size', 'a4');
+    expect(
+      screen.getByTestId('poster-qr-frame').querySelector('svg'),
+    ).toHaveAttribute('width', '232');
+
+    fireEvent.click(screen.getByRole('button', { name: /A5/i }));
+    expect(poster).toHaveAttribute('data-paper-size', 'a5');
+    expect(
+      screen.getByTestId('poster-qr-frame').querySelector('svg'),
+    ).toHaveAttribute('width', '176');
+  });
 });

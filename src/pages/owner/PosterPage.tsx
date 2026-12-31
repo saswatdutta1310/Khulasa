@@ -1,13 +1,15 @@
+import { useState } from 'react';
 import { ArrowLeft, ExternalLink, Printer } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { getBranchBySlug } from '@/data/branches';
-import { CounterPoster } from '@/features/owner/CounterPoster';
+import { CounterPoster, type PaperSize } from '@/features/owner/CounterPoster';
 
 export default function PosterPage() {
   const { t } = useTranslation('owner');
   const { slug } = useParams<{ slug: string }>();
+  const [paperSize, setPaperSize] = useState<PaperSize>('a4');
   const branch = slug ? getBranchBySlug(slug) : undefined;
 
   if (!branch) {
@@ -47,6 +49,30 @@ export default function PosterPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <div
+            role="group"
+            aria-label={t('poster.paperSizeLabel')}
+            className="inline-flex rounded-lg border border-border bg-background p-0.5"
+          >
+            <Button
+              type="button"
+              size="sm"
+              variant={paperSize === 'a4' ? 'default' : 'ghost'}
+              aria-pressed={paperSize === 'a4'}
+              onClick={() => setPaperSize('a4')}
+            >
+              {t('poster.paperA4')}
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant={paperSize === 'a5' ? 'default' : 'ghost'}
+              aria-pressed={paperSize === 'a5'}
+              onClick={() => setPaperSize('a5')}
+            >
+              {t('poster.paperA5')}
+            </Button>
+          </div>
           <Button asChild variant="outline" size="sm">
             <Link to="/console">
               <ArrowLeft className="size-4" />
@@ -66,7 +92,11 @@ export default function PosterPage() {
         </div>
       </div>
 
-      <CounterPoster branch={branch} branchUrl={branchUrl} />
+      <CounterPoster
+        branch={branch}
+        branchUrl={branchUrl}
+        paperSize={paperSize}
+      />
     </section>
   );
 }

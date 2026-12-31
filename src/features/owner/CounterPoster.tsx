@@ -4,14 +4,22 @@ import { Badge } from '@/components/ui/badge';
 import type { Branch } from '@/lib/types';
 import { ownerTranslations } from '@/i18n/owner';
 
+export type PaperSize = 'a4' | 'a5';
+
 export interface CounterPosterProps {
   branch: Branch;
   branchUrl: string;
+  paperSize?: PaperSize;
 }
 
-export function CounterPoster({ branch, branchUrl }: CounterPosterProps) {
+export function CounterPoster({
+  branch,
+  branchUrl,
+  paperSize = 'a4',
+}: CounterPosterProps) {
   const en = ownerTranslations.en.poster;
   const hi = ownerTranslations.hi.poster;
+  const isA5 = paperSize === 'a5';
 
   const licenseSummary = branch.licenses
     .map((lic) => `${lic.formType}: ${lic.licenseNumber}`)
@@ -20,7 +28,12 @@ export function CounterPoster({ branch, branchUrl }: CounterPosterProps) {
   return (
     <article
       aria-label={`${branch.name} counter poster`}
-      className="mx-auto flex w-full max-w-[210mm] flex-col justify-between rounded-xl border-2 border-[#164234] bg-[#faf7f0] p-8 text-[#13251e] shadow-sm"
+      data-paper-size={paperSize}
+      className={
+        isA5
+          ? 'mx-auto flex w-full max-w-[148mm] flex-col justify-between rounded-xl border-2 border-[#164234] bg-[#faf7f0] p-5 text-[#13251e] shadow-sm'
+          : 'mx-auto flex w-full max-w-[210mm] flex-col justify-between rounded-xl border-2 border-[#164234] bg-[#faf7f0] p-8 text-[#13251e] shadow-sm'
+      }
     >
       {/* Header */}
       <header className="border-b-2 border-[#164234]/20 pb-5">
@@ -83,14 +96,24 @@ export function CounterPoster({ branch, branchUrl }: CounterPosterProps) {
       </header>
 
       {/* QR Code Centerpiece */}
-      <div className="my-6 flex flex-col items-center text-center">
+      <div
+        className={
+          isA5
+            ? 'my-4 flex flex-col items-center text-center'
+            : 'my-6 flex flex-col items-center text-center'
+        }
+      >
         <div
           data-testid="poster-qr-frame"
-          className="rounded-2xl border-2 border-[#164234]/25 bg-white p-5 shadow-xs"
+          className={
+            isA5
+              ? 'rounded-xl border-2 border-[#164234]/25 bg-white p-3.5 shadow-xs'
+              : 'rounded-2xl border-2 border-[#164234]/25 bg-white p-5 shadow-xs'
+          }
         >
           <QRCodeSVG
             value={branchUrl}
-            size={232}
+            size={isA5 ? 176 : 232}
             bgColor="#ffffff"
             fgColor="#111111"
             level="M"
