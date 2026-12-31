@@ -5,6 +5,36 @@ export const ownerTranslations = {
     inspectionTitle: 'Inspection Readiness',
     consoleTitle: 'Owner Console',
     reportTitle: 'Adverse Drug Reaction Report',
+    poster: {
+      toolbarTitle: 'Counter QR Poster',
+      toolbarSubtitle:
+        'Print and display at the pharmacy counter for walk-in disclosure.',
+      printButton: 'Print Poster',
+      paperSizeLabel: 'Paper Size',
+      paperA4: 'A4 (210 x 297 mm)',
+      paperA5: 'A5 (148 x 210 mm)',
+      backToConsole: 'Owner Console',
+      viewBranchPage: 'View Public Page',
+      branchNotFound: 'Branch not found',
+      branchNotFoundHint:
+        'Select a sample branch from the owner console to generate its counter poster.',
+      sampleNotice: 'Sample data — demonstration only',
+      disclosureHeading: 'Pharmacy Disclosure',
+      hospitalLabel: 'Hospital Pharmacy',
+      retailLabel: 'Retail Pharmacy',
+      scanPrompt:
+        'Scan to view medicine stock availability, operating hours, and license details.',
+      urlLabel: 'Direct Link',
+      licensesLabel: 'Licenses',
+      pharmacistLabel: 'Pharmacist',
+      hoursLabel: 'Hours',
+      hours24: 'Open 24 Hours',
+      hoursScheduled: 'Scheduled Hours (IST)',
+      ptrBadge: 'PTR',
+      ptcBadge: 'PTC',
+      disclaimer:
+        'Informational disclosure only. No online ordering, discounts, or therapeutic claims.',
+    },
   },
   hi: {
     updatesTitle: 'स्टॉक और समय अपडेट',
@@ -12,5 +42,35 @@ export const ownerTranslations = {
     inspectionTitle: 'निरीक्षण तैयारी',
     consoleTitle: 'स्वामी कंसोल',
     reportTitle: 'प्रतिकूल दवा प्रतिक्रिया रिपोर्ट',
+    poster: {
+      toolbarTitle: 'काउंटर क्यूआर पोस्टर',
+      toolbarSubtitle:
+        'ग्राहकों को जानकारी दिखाने के लिए फ़ार्मेसी काउंटर पर प्रिंट कर लगाएं।',
+      printButton: 'पोस्टर प्रिंट करें',
+      paperSizeLabel: 'कागज़ का आकार',
+      paperA4: 'A4 (210 x 297 मिमी)',
+      paperA5: 'A5 (148 x 210 मिमी)',
+      backToConsole: 'स्वामी कंसोल',
+      viewBranchPage: 'सार्वजनिक पृष्ठ देखें',
+      branchNotFound: 'शाखा नहीं मिली',
+      branchNotFoundHint:
+        'काउंटर पोस्टर बनाने के लिए स्वामी कंसोल से एक नमूना शाखा चुनें।',
+      sampleNotice: 'नमूना डेटा — केवल प्रदर्शन के लिए',
+      disclosureHeading: 'फ़ार्मेसी प्रकटीकरण',
+      hospitalLabel: 'अस्पताल फ़ार्मेसी',
+      retailLabel: 'खुदरा फ़ार्मेसी',
+      scanPrompt:
+        'दवा स्टॉक उपलब्धता, खुलने का समय और लाइसेंस विवरण देखने के लिए स्कैन करें।',
+      urlLabel: 'सीधा लिंक',
+      licensesLabel: 'लाइसेंस',
+      pharmacistLabel: 'फ़ार्मासिस्ट',
+      hoursLabel: 'समय',
+      hours24: '24 घंटे खुला',
+      hoursScheduled: 'निर्धारित समय (IST)',
+      ptrBadge: 'PTR',
+      ptcBadge: 'PTC',
+      disclaimer:
+        'केवल सूचनात्मक प्रकटीकरण। कोई ऑनलाइन ऑर्डर, छूट या उपचार का दावा नहीं।',
+    },
   },
 } as const;

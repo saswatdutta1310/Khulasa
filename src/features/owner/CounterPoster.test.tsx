@@ -1,0 +1,60 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { describe, expect, it, vi } from 'vitest';
+import { SAMPLE_BRANCHES } from '@/data/branches';
+import '@/i18n';
+import PosterPage from '@/pages/owner/PosterPage';
+import { CounterPoster } from './CounterPoster';
+
+describe('CounterPoster', () => {
+  const hospital = SAMPLE_BRANCHES[0];
+  const branchUrl = `https://khulasa.demo/b/${hospital.slug}`;
+
+  it('renders bilingual English and Hindi branch details and readable URL', () => {
+    render(<CounterPoster branch={hospital} branchUrl={branchUrl} />);
+
+    expect(screen.getByText(hospital.name)).toBeInTheDocument();
+    expect(screen.getByText(hospital.nameHi)).toBeInTheDocument();
+    expect(screen.getByTestId('poster-branch-url')).toHaveTextContent(
+      branchUrl,
+    );
+    expect(
+      screen.getByText(/scan to view medicine stock/i),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/स्कैन करें/)).toBeInTheDocument();
+  });
+
+  it('keeps the QR code dark on white in a white frame and encodes the branch URL', () => {
+    render(<CounterPoster branch={hospital} branchUrl={branchUrl} />);
+
+    const frame = screen.getByTestId('poster-qr-frame');
+    expect(frame).toHaveClass('bg-white');
+
+    const svg = frame.querySelector('svg');
+    expect(svg).not.toBeNull();
+    expect(svg?.querySelector('title')?.textContent).toBe(branchUrl);
+
+    const paths = svg?.querySelectorAll('path') ?? [];
+    expect(paths.length).toBeGreaterThanOrEqual(2);
+    expect(paths[0]).toHaveAttribute('fill', '#ffffff');
+    expect(paths[1]).toHaveAttribute('fill', '#111111');
+  });
+
+  it('renders Print button on PosterPage and calls window.print', () => {
+    const printSpy = vi.spyOn(window, 'print').mockImplementation(() => {});
+
+    render(
+      <MemoryRouter initialEntries={[`/b/${hospital.slug}/poster`]}>
+        <Routes>
+          <Route path="/b/:slug/poster" element={<PosterPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    const printBtn = screen.getByRole('button', { name: /print poster/i });
+    fireEvent.click(printBtn);
+    expect(printSpy).toHaveBeenCalledTimes(1);
+
+    printSpy.mockRestore();
+  });
+});
