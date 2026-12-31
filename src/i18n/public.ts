@@ -82,6 +82,13 @@ export const publicTranslations = {
       closedToday: 'Closed today',
       searchMedicines: 'Search medicines',
       verifyLicence: 'Verify licence',
+      licencesHeading: 'Disclosed licences (sample)',
+      validUntil: 'Valid until {{date}}',
+      licenceStatus: {
+        active: 'Active',
+        renewal_pending: 'Renewal pending',
+      },
+      viewProofDetails: 'View licence & register details',
     },
   },
   hi: {
@@ -167,6 +174,13 @@ export const publicTranslations = {
       closedToday: 'आज बंद',
       searchMedicines: 'दवाइयाँ खोजें',
       verifyLicence: 'लाइसेंस सत्यापित करें',
+      licencesHeading: 'प्रकट लाइसेंस (नमूना)',
+      validUntil: '{{date}} तक वैध',
+      licenceStatus: {
+        active: 'सक्रिय',
+        renewal_pending: 'नवीनीकरण लंबित',
+      },
+      viewProofDetails: 'लाइसेंस और रजिस्टर विवरण देखें',
     },
   },
 } as const;

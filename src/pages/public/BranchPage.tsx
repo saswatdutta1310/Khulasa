@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { getBranchBySlug } from '@/data/branches';
 import { BranchOpenActions } from '@/features/public/BranchOpenActions';
 import { BranchSummary } from '@/features/public/BranchSummary';
+import { LicenceCard } from '@/features/public/LicenceCard';
 import { PublicLayout } from '@/layouts/PublicLayout';
 
 export default function BranchPage() {
@@ -37,6 +38,7 @@ export default function BranchPage() {
       <div className="space-y-6">
         <BranchSummary branch={branch} />
         <BranchOpenActions branch={branch} />
+        <LicenceCard branchSlug={branch.slug} licenses={branch.licenses} />
       </div>
     </PublicLayout>
   );
