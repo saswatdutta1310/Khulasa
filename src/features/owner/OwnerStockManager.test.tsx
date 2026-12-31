@@ -1,7 +1,9 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import i18n from '@/i18n';
+import { OWNER_EDITS_STORAGE_KEY } from '@/hooks/useBranch';
+import PublicStockPage from '@/pages/public/StockPage';
 import { OwnerStockManager } from './OwnerStockManager';
 
 function renderManager() {
@@ -170,5 +172,75 @@ describe('OwnerStockManager', () => {
     expect(
       screen.getByRole('button', { name: /import 0 checked items/i }),
     ).toBeDisabled();
+  });
+
+  it('saves stock changes, stamps lastUpdatedDaysAgo, records history, and updates public pages', async () => {
+    const { unmount } = renderManager();
+
+    fireEvent.click(screen.getByRole('button', { name: /add item/i }));
+    fireEvent.change(screen.getByLabelText(/brand name/i), {
+      target: { value: 'AaaSavedDeviceMonitor' },
+    });
+    fireEvent.change(screen.getByLabelText(/generic name/i), {
+      target: { value: 'Digital Thermometer' },
+    });
+    fireEvent.change(
+      screen.getByLabelText(/^category/i, {
+        selector: '#stock-item-category',
+      }),
+      {
+        target: { value: 'medical_device' },
+      },
+    );
+    fireEvent.change(screen.getByLabelText(/strength/i), {
+      target: { value: '1 unit' },
+    });
+    fireEvent.change(screen.getByLabelText(/dosage form/i), {
+      target: { value: 'Device' },
+    });
+    fireEvent.change(screen.getByLabelText(/pack unit/i), {
+      target: { value: 'box of 1' },
+    });
+    fireEvent.change(screen.getByLabelText(/mrp \(inr\)/i), {
+      target: { value: '250' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /apply item/i }));
+
+    fireEvent.click(
+      screen.getByRole('button', { name: /save stock changes/i }),
+    );
+
+    await waitFor(() => {
+      expect(screen.getByRole('status')).toHaveTextContent(
+        /last updated date and update history have been recorded/i,
+      );
+    });
+
+    const stored = window.localStorage.getItem(OWNER_EDITS_STORAGE_KEY);
+    expect(stored).toBeTruthy();
+    const edits = JSON.parse(stored as string)['gomti-hospital-pharmacy'];
+    expect(edits.lastUpdatedDaysAgo).toBe(0);
+    expect(edits.history[0].category).toBe('stock');
+    expect(edits.history[0].summary).toContain('1 added');
+    expect(
+      edits.stock.some(
+        (item: { brandName: string }) =>
+          item.brandName === 'AaaSavedDeviceMonitor',
+      ),
+    ).toBe(true);
+
+    unmount();
+
+    render(
+      <MemoryRouter initialEntries={['/b/gomti-hospital-pharmacy/stock']}>
+        <Routes>
+          <Route path="/b/:slug/stock" element={<PublicStockPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getAllByText('AaaSavedDeviceMonitor').length).toBeGreaterThan(
+      0,
+    );
   });
 });

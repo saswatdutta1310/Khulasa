@@ -1,5 +1,13 @@
 import { useMemo, useState } from 'react';
-import { Pencil, Plus, Search, Trash2, Upload } from 'lucide-react';
+import {
+  CheckCircle2,
+  Pencil,
+  Plus,
+  Save,
+  Search,
+  Trash2,
+  Upload,
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { LanguageToggle } from '@/components/LanguageToggle';
 import { Badge } from '@/components/ui/badge';
@@ -18,6 +26,7 @@ import {
 import { useBranches } from '@/hooks/useBranch';
 import { OwnerStockImport } from './OwnerStockImport';
 import { OwnerStockItemDialog } from './OwnerStockItemDialog';
+import { saveBranchStock, summarizeStockChanges } from './ownerStockSave';
 import type { ValidatedStockItem } from '@/lib/validation';
 import type { ItemCategory, MedicineStockItem, StockStatus } from '@/lib/types';
 
@@ -55,10 +64,21 @@ export function OwnerStockManager() {
   const [editingItem, setEditingItem] = useState<MedicineStockItem | null>(
     null,
   );
+  const [saveState, setSaveState] = useState<'idle' | 'saved' | 'error'>(
+    'idle',
+  );
+
+  const changeSummary = useMemo(
+    () => summarizeStockChanges(selectedBranch.stock, draftStock),
+    [selectedBranch.stock, draftStock],
+  );
+  const dirtyCount =
+    changeSummary.added + changeSummary.updated + changeSummary.removed;
 
   const handleBranchChange = (slug: string) => {
     const next = branches.find((b) => b.slug === slug);
     setSelectedSlug(slug);
+    setSaveState('idle');
     if (next) {
       setDraftStock(next.stock.map((item) => ({ ...item })));
     }
@@ -85,6 +105,7 @@ export function OwnerStockManager() {
   }, [draftStock, searchQuery, categoryFilter, statusFilter]);
 
   const handleStatusChange = (id: string, status: StockStatus) => {
+    setSaveState('idle');
     setDraftStock((prev) =>
       prev.map((item) =>
         item.id === id ? { ...item, status, updatedDaysAgo: 0 } : item,
@@ -93,6 +114,7 @@ export function OwnerStockManager() {
   };
 
   const handleRemoveItem = (id: string) => {
+    setSaveState('idle');
     setDraftStock((prev) => prev.filter((item) => item.id !== id));
   };
 
@@ -107,6 +129,7 @@ export function OwnerStockManager() {
   };
 
   const handleApplyItem = (nextItem: MedicineStockItem) => {
+    setSaveState('idle');
     setDraftStock((prev) => {
       const exists = prev.some((item) => item.id === nextItem.id);
       if (exists) {
@@ -161,8 +184,14 @@ export function OwnerStockManager() {
       }
     }
 
+    setSaveState('idle');
     setDraftStock(nextStock);
     return { added, updated };
+  };
+
+  const handleSaveStock = () => {
+    const result = saveBranchStock(selectedBranch, draftStock);
+    setSaveState(result.saved ? 'saved' : 'error');
   };
 
   const isHospital = selectedBranch.type === 'hospital';
@@ -188,6 +217,34 @@ export function OwnerStockManager() {
 
       {importOpen ? (
         <OwnerStockImport onImportItems={handleImportItems} />
+      ) : null}
+
+      {dirtyCount > 0 && saveState !== 'saved' ? (
+        <p className="text-xs font-medium text-foreground">
+          {t('stockManager.unsavedChanges', { count: dirtyCount })}
+        </p>
+      ) : null}
+
+      {saveState === 'saved' ? (
+        <p
+          role="status"
+          className="flex items-center gap-2 rounded-md border border-primary/30 bg-primary/10 px-4 py-2.5 text-sm text-foreground"
+        >
+          <CheckCircle2
+            className="size-4 shrink-0 text-primary"
+            aria-hidden="true"
+          />
+          {t('stockManager.savedMessage')}
+        </p>
+      ) : null}
+
+      {saveState === 'error' ? (
+        <p
+          role="alert"
+          className="rounded-md border border-destructive/40 bg-destructive/10 px-4 py-2.5 text-sm font-medium text-destructive"
+        >
+          {t('stockManager.saveError')}
+        </p>
       ) : null}
 
       <Card>
@@ -223,6 +280,15 @@ export function OwnerStockManager() {
               >
                 <Upload className="size-4" aria-hidden="true" />
                 {t('stockManager.importCsv')}
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                disabled={dirtyCount === 0}
+                onClick={handleSaveStock}
+              >
+                <Save className="size-4" aria-hidden="true" />
+                {t('stockManager.saveStock')}
               </Button>
             </div>
           </div>
