@@ -1,5 +1,5 @@
-import ConsolePage from './ConsolePage';
+import { OwnerSetupForm } from '@/features/owner/OwnerSetupForm';
 
 export default function OwnerPage() {
-  return <ConsolePage />;
+  return <OwnerSetupForm />;
 }
