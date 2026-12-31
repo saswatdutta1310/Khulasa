@@ -25,6 +25,9 @@ describe('BranchPage', () => {
       screen.getByRole('heading', { name: branch.name }),
     ).toBeInTheDocument();
     expect(
+      screen.getByRole('searchbox', { name: /search medicines/i }),
+    ).toBeInTheDocument();
+    expect(
       screen.getByRole('link', { name: /search medicines/i }),
     ).toBeInTheDocument();
     expect(
@@ -33,7 +36,13 @@ describe('BranchPage', () => {
     expect(
       screen.getByRole('link', { name: /counter check/i }),
     ).toHaveAttribute('href', `/b/${branch.slug}/check`);
+    expect(
+      screen.getByRole('link', { name: /report side effect or grievance/i }),
+    ).toHaveAttribute('href', `/b/${branch.slug}/report`);
     expect(screen.getByText(branch.pharmacist.name)).toBeInTheDocument();
+    expect(screen.getByText(/categories available/i)).toBeInTheDocument();
+    expect(screen.getByText(/pharmacy services/i)).toBeInTheDocument();
+    expect(screen.getByText(/hours & location/i)).toBeInTheDocument();
     expect(screen.getByText(/not for orders/i)).toBeInTheDocument();
   });
 

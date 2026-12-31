@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { useBranch } from '@/hooks/useBranch';
+import { BranchDetailsSections } from '@/features/public/BranchDetailsSections';
 import { BranchListenButton } from '@/features/public/BranchListenButton';
 import { BranchOpenActions } from '@/features/public/BranchOpenActions';
 import { BranchSummary } from '@/features/public/BranchSummary';
@@ -51,6 +52,7 @@ export default function BranchPage() {
             branchSlug={branch.slug}
           />
         </div>
+        <BranchDetailsSections branch={branch} />
         <ContactGrievanceStrip branchSlug={branch.slug} phone={branch.phone} />
       </div>
     </PublicLayout>
