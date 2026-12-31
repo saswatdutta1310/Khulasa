@@ -17,6 +17,7 @@ import { validateCsvRows } from '@/features/owner/csvValidation';
 import { StockDiffPanel } from '@/features/owner/StockDiffPanel';
 import { compareStockWithBranch } from '@/features/owner/stockDiff';
 import { ConsoleOverviewCards } from '@/features/owner/ConsoleOverviewCards';
+import { NearExpiryAlerts } from '@/features/owner/NearExpiryAlerts';
 import { PublicExportPanel } from '@/features/owner/PublicExportPanel';
 import { ScheduleCompliancePanel } from '@/features/owner/ScheduleCompliancePanel';
 import { StockDropZone } from '@/features/owner/StockDropZone';
@@ -185,6 +186,8 @@ export default function ConsolePage() {
         key={selectedBranch.slug}
         branchSlug={selectedBranch.slug}
       />
+
+      <NearExpiryAlerts branchSlug={selectedBranch.slug} />
 
       {parseError && (
         <div

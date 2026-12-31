@@ -24,6 +24,16 @@ export interface ScheduleXChecklistItem {
   labelHi: string;
 }
 
+export interface NearExpiryAlertItem {
+  id: string;
+  branchSlug: string;
+  medicine: string;
+  batchNo: string;
+  expiryDate: string;
+  daysToExpiry: number;
+  quantity: string;
+}
+
 export const SAMPLE_H1_REGISTER_ENTRIES: Record<
   string,
   ScheduleH1RegisterEntry[]
@@ -98,6 +108,52 @@ export const SAMPLE_SCHEDULE_X_CHECKLIST: ScheduleXChecklistItem[] = [
     labelHi: 'पंजीकृत फ़ार्मासिस्ट द्वारा वितरण प्रतिहस्ताक्षरित है',
   },
 ];
+
+export const SAMPLE_NEAR_EXPIRY_ALERTS: Record<string, NearExpiryAlertItem[]> =
+  {
+    'gomti-hospital-pharmacy': [
+      {
+        id: 'exp-gomti-1',
+        branchSlug: 'gomti-hospital-pharmacy',
+        medicine: 'Metformin 500 mg (SampleFormin 500)',
+        batchNo: 'SMP-B204',
+        expiryDate: '2027-01-22',
+        daysToExpiry: 22,
+        quantity: '4 strips',
+      },
+      {
+        id: 'exp-gomti-2',
+        branchSlug: 'gomti-hospital-pharmacy',
+        medicine: 'Alprazolam 0.25 mg (SampleRest 0.25)',
+        batchNo: 'SMP-B198',
+        expiryDate: '2027-02-28',
+        daysToExpiry: 59,
+        quantity: '2 strips',
+      },
+    ],
+    'civil-lines-chemist': [
+      {
+        id: 'exp-civil-1',
+        branchSlug: 'civil-lines-chemist',
+        medicine: 'Cetirizine 10 mg (SampleCet 10)',
+        batchNo: 'SMP-C112',
+        expiryDate: '2027-02-14',
+        daysToExpiry: 45,
+        quantity: '6 strips',
+      },
+    ],
+    'kashi-medical-store': [
+      {
+        id: 'exp-kashi-1',
+        branchSlug: 'kashi-medical-store',
+        medicine: 'Amoxicillin 500 mg (SampleMox 500)',
+        batchNo: 'SMP-K089',
+        expiryDate: '2027-01-15',
+        daysToExpiry: 15,
+        quantity: '5 strips',
+      },
+    ],
+  };
 
 export const SAMPLE_RENEWAL_REMINDERS: Record<string, RenewalReminderItem[]> = {
   'gomti-hospital-pharmacy': [

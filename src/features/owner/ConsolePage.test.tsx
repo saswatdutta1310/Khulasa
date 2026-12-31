@@ -367,4 +367,24 @@ describe('ConsolePage', () => {
     fireEvent.click(lockCheckbox);
     expect(screen.getByText('1 / 4 checked')).toBeInTheDocument();
   });
+
+  it('shows near-expiry alerts for the selected sample branch', () => {
+    render(
+      <MemoryRouter>
+        <ConsolePage />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText(/near-expiry alerts/i)).toBeInTheDocument();
+    expect(screen.getByText('2 alert(s)')).toBeInTheDocument();
+    expect(screen.getByText(/22d left/i)).toBeInTheDocument();
+    expect(screen.getByText(/59d left/i)).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText(/compare against sample branch/i), {
+      target: { value: 'kashi-medical-store' },
+    });
+
+    expect(screen.getByText('1 alert(s)')).toBeInTheDocument();
+    expect(screen.getByText(/15d left/i)).toBeInTheDocument();
+  });
 });

@@ -196,6 +196,13 @@ export const ownerTranslations = {
       scheduleXSubtitle:
         'In-browser verification checklist for Schedule X storage and records.',
       scheduleXProgress: '{{checked}} / {{total}} checked',
+      nearExpiryHeading: 'Near-Expiry Alerts',
+      nearExpirySubtitle:
+        'Sample batches expiring within 90 days for return or quarantine review.',
+      nearExpiryCount: '{{count}} alert(s)',
+      nearExpiryEmpty: 'No batches expiring within 90 days.',
+      nearExpiryMeta: 'Batch {{batch}} · {{qty}} · Exp {{date}}',
+      daysToExpiry: '{{count}}d left',
     },
   },
   hi: {
@@ -390,6 +397,13 @@ export const ownerTranslations = {
       scheduleXSubtitle:
         'शेड्यूल X भंडारण और रिकॉर्ड के लिए ब्राउज़र-आधारित सत्यापन सूची।',
       scheduleXProgress: '{{checked}} / {{total}} जाँचे गए',
+      nearExpiryHeading: 'निकट-समाप्ति चेतावनी',
+      nearExpirySubtitle:
+        '90 दिनों के भीतर समाप्त होने वाले नमूना बैच (वापसी या अलग रखने की समीक्षा हेतु)।',
+      nearExpiryCount: '{{count}} चेतावनी',
+      nearExpiryEmpty: '90 दिनों के भीतर समाप्त होने वाला कोई बैच नहीं है।',
+      nearExpiryMeta: 'बैच {{batch}} · {{qty}} · समाप्ति {{date}}',
+      daysToExpiry: '{{count}} दिन शेष',
     },
   },
 } as const;
