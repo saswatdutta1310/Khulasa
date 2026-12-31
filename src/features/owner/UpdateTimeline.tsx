@@ -1,4 +1,11 @@
-import { ArrowLeft, CalendarDays, Minus, Plus, RefreshCw } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  CalendarDays,
+  Minus,
+  Plus,
+  RefreshCw,
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { DateStamp } from '@/components/DateStamp';
@@ -10,14 +17,50 @@ import {
   type StockItemDiff,
   type WeeklyUpdateGroup,
 } from '@/features/owner/updateHistory';
-import type { Branch } from '@/lib/types';
+import type { Branch, StockStatus } from '@/lib/types';
 
 export interface UpdateTimelineProps {
   branch: Branch;
   weeks?: WeeklyUpdateGroup[];
 }
 
+function statusBadgeVariant(status: StockStatus) {
+  if (status === 'in_stock') return 'default';
+  if (status === 'low_stock') return 'due';
+  return 'outline';
+}
+
+function formatInr(amount: number): string {
+  return `₹${amount}`;
+}
+
 function TimelineItemCard({ item }: { item: StockItemDiff }) {
+  const { t } = useTranslation('owner');
+
+  const hasPriceChange =
+    item.kind === 'changed' &&
+    item.oldPriceInr !== undefined &&
+    item.newPriceInr !== undefined &&
+    item.oldPriceInr !== item.newPriceInr;
+
+  const hasStatusChange =
+    item.kind === 'changed' &&
+    item.oldStatus !== undefined &&
+    item.newStatus !== undefined &&
+    item.oldStatus !== item.newStatus;
+
+  const displayPrice =
+    item.kind === 'removed' ? item.oldPriceInr : item.newPriceInr;
+  const displayStatus =
+    item.kind === 'removed' ? item.oldStatus : item.newStatus;
+
+  const priceDelta =
+    hasPriceChange &&
+    item.oldPriceInr !== undefined &&
+    item.newPriceInr !== undefined
+      ? item.newPriceInr - item.oldPriceInr
+      : 0;
+
   return (
     <li className="rounded-lg border border-border bg-card p-3">
       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -34,6 +77,72 @@ function TimelineItemCard({ item }: { item: StockItemDiff }) {
         </div>
         <ScheduleBadge schedule={item.schedule} />
       </div>
+
+      {item.kind === 'changed' && (hasPriceChange || hasStatusChange) && (
+        <div className="mt-2.5 space-y-1.5 border-t border-border/60 pt-2.5 text-xs">
+          {hasPriceChange &&
+            item.oldPriceInr !== undefined &&
+            item.newPriceInr !== undefined && (
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span className="font-medium text-muted-foreground">
+                  {t('updates.priceLabel')}:
+                </span>
+                <span className="font-mono text-muted-foreground tabular-nums line-through">
+                  {formatInr(item.oldPriceInr)}
+                </span>
+                <ArrowRight
+                  className="size-3 shrink-0 text-muted-foreground"
+                  aria-hidden="true"
+                />
+                <span className="font-mono font-semibold text-foreground tabular-nums">
+                  {formatInr(item.newPriceInr)}
+                </span>
+                <Badge
+                  variant="secondary"
+                  className="font-mono text-[11px] tabular-nums"
+                >
+                  {priceDelta > 0
+                    ? `+${formatInr(priceDelta)}`
+                    : `-${formatInr(Math.abs(priceDelta))}`}
+                </Badge>
+              </div>
+            )}
+
+          {hasStatusChange && item.oldStatus && item.newStatus && (
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="font-medium text-muted-foreground">
+                {t('updates.availabilityLabel')}:
+              </span>
+              <span className="text-muted-foreground line-through">
+                {t(`updates.status.${item.oldStatus}`)}
+              </span>
+              <ArrowRight
+                className="size-3 shrink-0 text-muted-foreground"
+                aria-hidden="true"
+              />
+              <Badge variant={statusBadgeVariant(item.newStatus)}>
+                {t(`updates.status.${item.newStatus}`)}
+              </Badge>
+            </div>
+          )}
+        </div>
+      )}
+
+      {item.kind !== 'changed' &&
+        (displayPrice !== undefined || displayStatus !== undefined) && (
+          <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border/60 pt-2 text-xs">
+            {displayPrice !== undefined && (
+              <span className="font-mono text-foreground tabular-nums">
+                {t('updates.priceLabel')}: {formatInr(displayPrice)}
+              </span>
+            )}
+            {displayStatus !== undefined && (
+              <Badge variant={statusBadgeVariant(displayStatus)}>
+                {t(`updates.status.${displayStatus}`)}
+              </Badge>
+            )}
+          </div>
+        )}
     </li>
   );
 }
