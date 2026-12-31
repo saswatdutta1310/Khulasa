@@ -159,6 +159,17 @@ export const ownerTranslations = {
       priceApprovedBadge: 'Price approved',
       pricePendingBadge: 'Approval needed',
       approvePriceAria: 'Approve price change for {{name}}',
+      exportHeading: 'Export & Publish',
+      exportSubheading:
+        'Download public JSON or run a simulated branch publish once all checks and price approvals pass.',
+      exportBlockedErrors:
+        'Export blocked: resolve {{count}} row error(s) first.',
+      exportBlockedPrices:
+        'Export blocked: approve {{count}} remaining price change(s) first.',
+      downloadPublicJson: 'Download Public JSON',
+      publishSimulatedButton: 'Publish to Branch (Simulated)',
+      publishSimulatedDone:
+        'Simulated publish complete for {{branch}}. No data was sent over the network or saved.',
     },
   },
   hi: {
@@ -317,6 +328,16 @@ export const ownerTranslations = {
       priceApprovedBadge: 'मूल्य स्वीकृत',
       pricePendingBadge: 'स्वीकृति आवश्यक',
       approvePriceAria: '{{name}} के लिए मूल्य परिवर्तन स्वीकृत करें',
+      exportHeading: 'निर्यात और प्रकाशन',
+      exportSubheading:
+        'सभी जाँच और मूल्य स्वीकृतियाँ पूरी होने पर सार्वजनिक JSON डाउनलोड करें या सिमुलेटेड प्रकाशन चलाएँ।',
+      exportBlockedErrors: 'निर्यात अवरुद्ध: पहले {{count}} पंक्ति त्रुटि(याँ) ठीक करें।',
+      exportBlockedPrices:
+        'निर्यात अवरुद्ध: पहले {{count}} शेष मूल्य परिवर्तन स्वीकृत करें।',
+      downloadPublicJson: 'सार्वजनिक JSON डाउनलोड करें',
+      publishSimulatedButton: 'शाखा में प्रकाशित करें (सिमुलेटेड)',
+      publishSimulatedDone:
+        '{{branch}} के लिए सिमुलेटेड प्रकाशन पूरा हुआ। नेटवर्क पर कोई डेटा नहीं भेजा या सहेजा गया।',
     },
   },
 } as const;

@@ -16,6 +16,7 @@ import {
 import { validateCsvRows } from '@/features/owner/csvValidation';
 import { StockDiffPanel } from '@/features/owner/StockDiffPanel';
 import { compareStockWithBranch } from '@/features/owner/stockDiff';
+import { PublicExportPanel } from '@/features/owner/PublicExportPanel';
 import { StockDropZone } from '@/features/owner/StockDropZone';
 import { StockPreviewTable } from '@/features/owner/StockPreviewTable';
 import { validateStockBatch, type StockRowInput } from '@/lib/validation';
@@ -35,6 +36,7 @@ export default function ConsolePage() {
   const [approvedPriceKeys, setApprovedPriceKeys] = useState<Set<string>>(
     () => new Set(),
   );
+  const [simulatedPublished, setSimulatedPublished] = useState(false);
 
   const selectedBranch = useMemo(
     () =>
@@ -54,12 +56,16 @@ export default function ConsolePage() {
     validationSummary.totalCount > 0 &&
     validationSummary.errorRowCount === 0;
 
-  const stockDiff = useMemo(() => {
+  const validatedBatch = useMemo(() => {
     if (!filePassed) return null;
     const batch = validateStockBatch(publicRows);
-    if (!batch.valid) return null;
-    return compareStockWithBranch(batch.items, selectedBranch.stock);
-  }, [filePassed, publicRows, selectedBranch.stock]);
+    return batch.valid ? batch.items : null;
+  }, [filePassed, publicRows]);
+
+  const stockDiff = useMemo(() => {
+    if (!validatedBatch) return null;
+    return compareStockWithBranch(validatedBatch, selectedBranch.stock);
+  }, [validatedBatch, selectedBranch.stock]);
 
   const handleCsvLoaded = (csvText: string, name: string) => {
     const parsed = Papa.parse<Record<string, unknown>>(csvText, {
@@ -73,6 +79,7 @@ export default function ConsolePage() {
       setPublicRows([]);
       setHeaderResult(null);
       setApprovedPriceKeys(new Set());
+      setSimulatedPublished(false);
       return;
     }
 
@@ -85,6 +92,7 @@ export default function ConsolePage() {
     setHeaderResult(mapped.headerResult);
     setCopied(false);
     setApprovedPriceKeys(new Set());
+    setSimulatedPublished(false);
   };
 
   const handleClear = () => {
@@ -94,14 +102,17 @@ export default function ConsolePage() {
     setParseError(null);
     setCopied(false);
     setApprovedPriceKeys(new Set());
+    setSimulatedPublished(false);
   };
 
   const handleBranchChange = (slug: string) => {
     setSelectedSlug(slug);
     setApprovedPriceKeys(new Set());
+    setSimulatedPublished(false);
   };
 
   const handleTogglePriceApproval = (key: string) => {
+    setSimulatedPublished(false);
     setApprovedPriceKeys((prev) => {
       const next = new Set(prev);
       if (next.has(key)) {
@@ -246,6 +257,18 @@ export default function ConsolePage() {
           diff={stockDiff}
           approvedPriceKeys={approvedPriceKeys}
           onTogglePriceApproval={handleTogglePriceApproval}
+        />
+      )}
+
+      {headerResult && !parseError && validationSummary.totalCount > 0 && (
+        <PublicExportPanel
+          branch={selectedBranch}
+          errorCount={validationSummary.errorRowCount}
+          validatedItems={validatedBatch ?? []}
+          diff={stockDiff}
+          approvedPriceKeys={approvedPriceKeys}
+          simulatedPublished={simulatedPublished}
+          onSimulatedPublish={() => setSimulatedPublished(true)}
         />
       )}
     </section>
