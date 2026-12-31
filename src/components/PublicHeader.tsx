@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { ClipboardList } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink } from 'react-router-dom';
+import { LanguageToggle } from '@/components/LanguageToggle';
 import { cn } from '@/lib/utils';
 
 export interface PublicHeaderProps {
@@ -57,7 +58,10 @@ export function PublicHeader({
               {t('nav.policies')}
             </NavLink>
           </nav>
-          {actions ? <div className="flex items-center">{actions}</div> : null}
+          <div className="flex items-center gap-3">
+            {actions}
+            <LanguageToggle />
+          </div>
         </div>
       </div>
 

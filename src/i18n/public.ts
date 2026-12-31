@@ -31,6 +31,13 @@ export const publicTranslations = {
         'Demonstration register using synthetic sample data. Not medical advice, not government-approved, and does not guarantee regulatory compliance.',
       linksLabel: 'Footer navigation',
     },
+    language: {
+      label: 'Language',
+      en: 'EN',
+      hi: 'हिन्दी',
+      switchToEn: 'Switch language to English',
+      switchToHi: 'भाषा को हिन्दी में बदलें',
+    },
   },
   hi: {
     sampleDataRibbon: 'नमूना डेटा — केवल प्रदर्शन के लिए',
@@ -63,6 +70,13 @@ export const publicTranslations = {
       disclaimer:
         'यह काल्पनिक नमूना डेटा वाला प्रदर्शन रजिस्टर है। यह चिकित्सकीय सलाह नहीं है, सरकार द्वारा अनुमोदित नहीं है, और नियामक अनुपालन की गारंटी नहीं देता।',
       linksLabel: 'फ़ुटर नेविगेशन',
+    },
+    language: {
+      label: 'भाषा',
+      en: 'EN',
+      hi: 'हिन्दी',
+      switchToEn: 'भाषा को अंग्रेज़ी में बदलें',
+      switchToHi: 'भाषा को हिन्दी में बदलें',
     },
   },
 } as const;
