@@ -134,6 +134,35 @@ export const publicTranslations = {
       clearFilters: 'Clear filters',
       downloadCsv: 'Download CSV',
     },
+    proof: {
+      heading: 'Licence & Pharmacist Disclosure',
+      lastConfirmed: 'Last confirmed by owner on {{date}}',
+      noSealNote:
+        'Details below are disclosed by the pharmacy owner. Check registration directly with UP FSDA or the Uttar Pradesh State Pharmacy Council (UPSPC).',
+      licencesHeading: 'Disclosed licences (sample)',
+      columns: {
+        form: 'Form',
+        number: 'Licence number',
+        holder: 'Holder & premises',
+        validUntil: 'Valid until',
+        status: 'Status (declared)',
+      },
+      licenceStatus: {
+        active: 'Declared active',
+        renewal_pending: 'Renewal pending',
+      },
+      pharmacistHeading: 'Registered pharmacist & duty hours',
+      physicalCertificateNote:
+        'Original UPSPC registration certificate is displayed physically at the premises.',
+      hoursLabel: 'Duty / counter hours',
+      enquiryHeading: 'Premises & enquiry contact',
+      typeLabel: 'Pharmacy type',
+      addressLabel: 'Licensed premises',
+      phoneLabel: 'Enquiry phone',
+      registersLabel: 'Hospital registers',
+      ptrPtcDisclosed: 'PTR & PTC registers maintained',
+      backToOverview: 'Back to branch overview',
+    },
   },
   hi: {
     sampleDataRibbon: 'नमूना डेटा — केवल प्रदर्शन के लिए',
@@ -269,6 +298,35 @@ export const publicTranslations = {
       allAvailability: 'सभी उपलब्धता',
       clearFilters: 'फ़िल्टर साफ़ करें',
       downloadCsv: 'CSV डाउनलोड करें',
+    },
+    proof: {
+      heading: 'लाइसेंस और फ़ार्मासिस्ट प्रकटीकरण',
+      lastConfirmed: 'स्वामी द्वारा अंतिम पुष्टि: {{date}}',
+      noSealNote:
+        'नीचे दिया गया विवरण फ़ार्मेसी स्वामी द्वारा प्रकट किया गया है। पंजीकरण की जाँच सीधे UP FSDA या उत्तर प्रदेश राज्य फ़ार्मेसी परिषद (UPSPC) से करें।',
+      licencesHeading: 'प्रकट लाइसेंस (नमूना)',
+      columns: {
+        form: 'फ़ॉर्म',
+        number: 'लाइसेंस संख्या',
+        holder: 'धारक एवं परिसर',
+        validUntil: 'वैधता तिथि',
+        status: 'स्थिति (घोषित)',
+      },
+      licenceStatus: {
+        active: 'घोषित सक्रिय',
+        renewal_pending: 'नवीनीकरण लंबित',
+      },
+      pharmacistHeading: 'पंजीकृत फ़ार्मासिस्ट एवं ड्यूटी समय',
+      physicalCertificateNote:
+        'मूल UPSPC पंजीकरण प्रमाणपत्र परिसर में भौतिक रूप से प्रदर्शित है।',
+      hoursLabel: 'ड्यूटी / काउंटर समय',
+      enquiryHeading: 'परिसर एवं पूछताछ संपर्क',
+      typeLabel: 'फ़ार्मेसी प्रकार',
+      addressLabel: 'लाइसेंस प्राप्त परिसर',
+      phoneLabel: 'पूछताछ फ़ोन',
+      registersLabel: 'अस्पताल रजिस्टर',
+      ptrPtcDisclosed: 'PTR और PTC रजिस्टर संधारित',
+      backToOverview: 'शाखा सारांश पर लौटें',
     },
   },
 } as const;
