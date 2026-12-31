@@ -148,10 +148,6 @@ function toPlainCellText(value: unknown): string {
   return String(value).trim();
 }
 
-/**
- * Copies ONLY the 8 public stock columns from parsed CSV rows.
- * Any unmapped or private columns are discarded.
- */
 export function mapCsvRowsToPublic(
   rawRows: readonly Record<string, unknown>[],
   headers: readonly string[],
@@ -178,9 +174,6 @@ export function mapCsvRowsToPublic(
   return { headerResult, rows };
 }
 
-/**
- * Serializes only the 8 public stock columns as CSV text.
- */
 export function buildPublicCsv(rows: readonly StockRowInput[]): string {
   const publicOnly = rows.map((row) => ({
     genericName: row.genericName ?? '',

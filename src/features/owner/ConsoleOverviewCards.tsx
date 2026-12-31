@@ -43,7 +43,6 @@ export function ConsoleOverviewCards({ branch }: ConsoleOverviewCardsProps) {
       aria-label={t('console.overviewHeading')}
       className="grid gap-4 sm:grid-cols-2"
     >
-      {/* Days since update card */}
       <div className="space-y-2 rounded-xl border border-border bg-card p-4">
         <div className="flex items-center justify-between gap-2">
           <span className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
@@ -62,7 +61,6 @@ export function ConsoleOverviewCards({ branch }: ConsoleOverviewCardsProps) {
         </p>
       </div>
 
-      {/* Renewal reminders card */}
       <div className="space-y-2 rounded-xl border border-border bg-card p-4">
         <div className="flex items-center justify-between gap-2">
           <span className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">

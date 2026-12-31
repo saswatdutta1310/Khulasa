@@ -39,7 +39,6 @@ export default function PosterPage() {
 
   return (
     <section className="mx-auto max-w-5xl px-4 py-6 sm:px-6">
-      {/* Toolbar */}
       <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-card p-4">
         <div>
           <h1 className="text-lg font-semibold">{t('poster.toolbarTitle')}</h1>

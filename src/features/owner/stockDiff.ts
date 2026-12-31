@@ -57,9 +57,6 @@ export function buildStockItemKey(item: {
   ].join('|');
 }
 
-/**
- * Compares validated uploaded stock rows against a sample branch's current stock.
- */
 export function compareStockWithBranch(
   uploadedItems: readonly ValidatedStockItem[],
   currentStock: readonly MedicineStockItem[],

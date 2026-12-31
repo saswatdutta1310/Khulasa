@@ -15,10 +15,6 @@ export interface PublicBranchExportPayload {
   stock: ValidatedStockItem[];
 }
 
-/**
- * Serializes validated public stock items and diff counts for a sample branch.
- * Only public stock fields are included.
- */
 export function buildPublicBranchJson(
   branch: Pick<Branch, 'slug' | 'name'>,
   items: readonly ValidatedStockItem[],

@@ -50,10 +50,6 @@ export interface WeeklyUpdateGroup {
   };
 }
 
-/**
- * Returns the Monday–Sunday IST date bounds (YYYY-MM-DD) for the week containing
- * the date `daysAgo` days before `now`.
- */
 export function getIstWeekBounds(
   daysAgo: number,
   now: Date = new Date(),
@@ -61,7 +57,7 @@ export function getIstWeekBounds(
   const isoDate = getIstDateFromDaysAgo(daysAgo, now);
   const [year, month, day] = isoDate.split('-').map(Number);
   const utcDate = new Date(Date.UTC(year, month - 1, day));
-  const dayOfWeek = utcDate.getUTCDay(); // 0 (Sun) .. 6 (Sat)
+  const dayOfWeek = utcDate.getUTCDay();
   const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
 
   const monday = new Date(utcDate.getTime() + diffToMonday * 86_400_000);
@@ -73,10 +69,6 @@ export function getIstWeekBounds(
   };
 }
 
-/**
- * Groups item-level diffs into added, removed, and changed buckets while
- * preserving their original order within each bucket.
- */
 export function groupChangesByKind(
   changes: readonly StockItemDiff[],
 ): GroupedChanges {
@@ -93,9 +85,6 @@ export function groupChangesByKind(
   return grouped;
 }
 
-/**
- * Groups update snapshots into Monday–Sunday IST weeks, sorted newest-first.
- */
 export function groupUpdatesByWeek(
   snapshots: readonly WeeklyUpdateSnapshot[],
   now: Date = new Date(),
@@ -355,10 +344,6 @@ const SAMPLE_WEEKLY_UPDATES: Record<string, WeeklyUpdateSnapshot[]> = {
   ],
 };
 
-/**
- * Returns weekly grouped update history for a branch. Uses rich synthetic
- * item-level snapshots when available, falling back to `branch.history` entries.
- */
 export function getBranchWeeklyUpdates(
   branch: Branch,
   now: Date = new Date(),

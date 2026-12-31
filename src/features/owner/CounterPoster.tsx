@@ -36,7 +36,6 @@ export function CounterPoster({
           : 'poster-print-root mx-auto flex w-full max-w-[210mm] flex-col justify-between rounded-xl border-2 border-[#164234] bg-[#faf7f0] p-8 text-[#13251e] shadow-sm'
       }
     >
-      {/* Header */}
       <header className="border-b-2 border-[#164234]/20 pb-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
@@ -96,7 +95,6 @@ export function CounterPoster({
         </div>
       </header>
 
-      {/* QR Code Centerpiece */}
       <div
         className={
           isA5
@@ -142,7 +140,6 @@ export function CounterPoster({
         </div>
       </div>
 
-      {/* Disclosure Summary Footer */}
       <footer className="border-t-2 border-[#164234]/20 pt-4">
         <div className="grid gap-3 text-xs text-[#2b3f37] sm:grid-cols-3">
           <div className="flex items-start gap-2">

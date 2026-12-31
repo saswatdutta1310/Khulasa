@@ -46,7 +46,6 @@ export function ScheduleCompliancePanel({
       aria-label={t('console.complianceHeading')}
       className="grid gap-4 lg:grid-cols-2"
     >
-      {/* Schedule H1 Register Preview */}
       <div className="space-y-3 rounded-xl border border-border bg-card p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
@@ -103,7 +102,6 @@ export function ScheduleCompliancePanel({
         )}
       </div>
 
-      {/* Schedule X Checklist */}
       <div className="space-y-3 rounded-xl border border-border bg-card p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">

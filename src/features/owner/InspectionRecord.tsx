@@ -92,7 +92,6 @@ export function InspectionRecord({ branch }: InspectionRecordProps) {
       aria-label={`${branch.name} inspection record`}
       className="inspection-print-root mx-auto max-w-[210mm] space-y-5 rounded-xl border border-border bg-card p-6 text-card-foreground shadow-xs"
     >
-      {/* Header */}
       <header className="border-b border-border pb-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -133,7 +132,6 @@ export function InspectionRecord({ branch }: InspectionRecordProps) {
         </p>
       </header>
 
-      {/* Licences */}
       <section className="space-y-2">
         <h3 className="flex items-center gap-2 text-sm font-semibold">
           <FileCheck2 className="size-4 text-primary" />
@@ -173,7 +171,6 @@ export function InspectionRecord({ branch }: InspectionRecordProps) {
         </div>
       </section>
 
-      {/* Pharmacist */}
       <section className="space-y-2">
         <h3 className="flex items-center gap-2 text-sm font-semibold">
           <ShieldCheck className="size-4 text-primary" />
@@ -213,7 +210,6 @@ export function InspectionRecord({ branch }: InspectionRecordProps) {
         </div>
       </section>
 
-      {/* Recent Updates */}
       <section className="space-y-2">
         <h3 className="flex items-center gap-2 text-sm font-semibold">
           <History className="size-4 text-primary" />
@@ -253,7 +249,6 @@ export function InspectionRecord({ branch }: InspectionRecordProps) {
         )}
       </section>
 
-      {/* Open Validation Issues */}
       <section className="space-y-2">
         <h3 className="flex items-center gap-2 text-sm font-semibold">
           <AlertTriangle className="size-4 text-primary" />
