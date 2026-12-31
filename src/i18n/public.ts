@@ -100,6 +100,10 @@ export const publicTranslations = {
       reportGrievance: 'Report side effect or grievance',
       grievancePolicy: 'Disclosure policy',
       counterCheck: 'Counter check',
+      listenStart: 'Listen',
+      listenStop: 'Stop',
+      listenSpeech:
+        '{{name}}. Disclosed licences: {{licences}}. Registered pharmacist: {{pharmacist}}, registration {{regNo}}, {{dutyStatus}}. Last updated on {{date}}.',
     },
     stock: {
       heading: 'Stock availability',
@@ -388,6 +392,10 @@ export const publicTranslations = {
       reportGrievance: 'दुष्प्रभाव या शिकायत दर्ज करें',
       grievancePolicy: 'प्रकटीकरण नीति',
       counterCheck: 'काउंटर जाँच',
+      listenStart: 'सुनें',
+      listenStop: 'रोकें',
+      listenSpeech:
+        '{{name}}। प्रकट लाइसेंस: {{licences}}। पंजीकृत फ़ार्मासिस्ट: {{pharmacist}}, पंजीकरण संख्या {{regNo}}, {{dutyStatus}}। अंतिम अपडेट {{date}}।',
     },
     stock: {
       heading: 'स्टॉक उपलब्धता',
