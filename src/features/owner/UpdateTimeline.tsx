@@ -72,7 +72,7 @@ function TimelineItemCard({ item }: { item: StockItemDiff }) {
       : 0;
 
   return (
-    <li className="rounded-lg border border-border bg-card p-3">
+    <li className="min-w-0 rounded-lg border border-border bg-card p-2.5 sm:p-3">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold break-words text-foreground">
@@ -187,7 +187,7 @@ export function UpdateTimeline({ branch, weeks }: UpdateTimelineProps) {
 
   return (
     <section aria-label={t('updates.pageTitle')} className="space-y-6">
-      <header className="flex flex-col gap-4 rounded-xl border border-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+      <header className="flex flex-col gap-3 rounded-xl border border-border bg-card p-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-6">
         <div className="min-w-0 space-y-1.5">
           <Button
             asChild
@@ -218,9 +218,9 @@ export function UpdateTimeline({ branch, weeks }: UpdateTimelineProps) {
         />
       </header>
 
-      <div className="space-y-2 rounded-xl border border-border bg-card p-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="space-y-0.5">
+      <div className="space-y-2 rounded-xl border border-border bg-card p-3.5 sm:p-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0 space-y-0.5">
             <p className="text-xs font-semibold text-muted-foreground">
               {t('updates.historyCodeLabel')}
             </p>
@@ -236,6 +236,7 @@ export function UpdateTimeline({ branch, weeks }: UpdateTimelineProps) {
             type="button"
             size="sm"
             variant="outline"
+            className="w-full sm:w-auto"
             disabled={!chain}
             onClick={() => void handleCheckHistory()}
           >
@@ -282,12 +283,12 @@ export function UpdateTimeline({ branch, weeks }: UpdateTimelineProps) {
           {t('updates.noUpdates')}
         </div>
       ) : (
-        <ol className="relative space-y-6 border-l-2 border-border pl-4 sm:pl-6">
+        <ol className="relative space-y-5 border-l-2 border-border pl-3.5 sm:space-y-6 sm:pl-6">
           {timelineWeeks.map((week) => (
-            <li key={week.weekStart} className="relative space-y-3">
+            <li key={week.weekStart} className="relative min-w-0 space-y-3">
               <span
                 aria-hidden="true"
-                className="absolute top-1.5 -left-[21px] size-2.5 rounded-full border-2 border-primary bg-background sm:-left-[29px]"
+                className="absolute top-1.5 -left-[19px] size-2.5 rounded-full border-2 border-primary bg-background sm:-left-[29px]"
               />
 
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -337,7 +338,7 @@ export function UpdateTimeline({ branch, weeks }: UpdateTimelineProps) {
                   return (
                     <article
                       key={entry.id}
-                      className="space-y-4 rounded-xl border border-border bg-background p-4"
+                      className="space-y-3 rounded-xl border border-border bg-background p-3 sm:space-y-4 sm:p-4"
                     >
                       <div className="flex flex-col gap-1 border-b border-border pb-3 sm:flex-row sm:items-center sm:justify-between">
                         <p className="text-sm font-medium break-words text-foreground">
