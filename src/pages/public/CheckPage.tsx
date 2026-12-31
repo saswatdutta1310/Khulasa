@@ -1,12 +1,15 @@
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
+import { PublicLayout } from '@/layouts/PublicLayout';
 
 export default function CheckPage() {
   const { t } = useTranslation('public');
   const { slug } = useParams();
   return (
-    <section className="p-6">
-      {t('checkTitle')}: {slug}
-    </section>
+    <PublicLayout branchSlug={slug}>
+      <section className="py-2">
+        {t('checkTitle')}: {slug}
+      </section>
+    </PublicLayout>
   );
 }
