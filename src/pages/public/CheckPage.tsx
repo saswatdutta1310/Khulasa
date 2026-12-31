@@ -1,3 +1,4 @@
+import { Check, Copy } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
@@ -5,6 +6,8 @@ import { DateStamp } from '@/components/DateStamp';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
 import { getBranchBySlug } from '@/data/branches';
 import { PublicLayout } from '@/layouts/PublicLayout';
 import { getIstDateFromDaysAgo } from '@/lib/freshness';
@@ -62,6 +65,8 @@ export default function CheckPage() {
   const [licenceAnswer, setLicenceAnswer] = useState<StepAnswer>(null);
   const [pharmacistAnswer, setPharmacistAnswer] = useState<StepAnswer>(null);
   const [dateAnswer, setDateAnswer] = useState<StepAnswer>(null);
+  const [customMessage, setCustomMessage] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
 
   if (!branch) {
     return (
@@ -84,6 +89,60 @@ export default function CheckPage() {
   const isHindi = (i18n.resolvedLanguage ?? i18n.language).startsWith('hi');
   const branchName = isHindi ? branch.nameHi : branch.name;
   const updatedDate = getIstDateFromDaysAgo(branch.lastUpdatedDaysAgo);
+
+  const hasMismatchOrUnsure =
+    licenceAnswer === 'no' ||
+    licenceAnswer === 'unsure' ||
+    pharmacistAnswer === 'no' ||
+    pharmacistAnswer === 'unsure' ||
+    dateAnswer === 'no' ||
+    dateAnswer === 'unsure';
+
+  const allMatched =
+    licenceAnswer === 'yes' &&
+    pharmacistAnswer === 'yes' &&
+    dateAnswer === 'yes';
+
+  const prefillLines: string[] = [
+    t('check.prefillIntro', { branchName, date: updatedDate }),
+  ];
+  if (licenceAnswer === 'no') {
+    prefillLines.push(t('check.prefillLicenceMismatch'));
+  } else if (licenceAnswer === 'unsure') {
+    prefillLines.push(t('check.prefillLicenceUnsure'));
+  }
+  if (pharmacistAnswer === 'no') {
+    prefillLines.push(t('check.prefillPharmacistMismatch'));
+  } else if (pharmacistAnswer === 'unsure') {
+    prefillLines.push(t('check.prefillPharmacistUnsure'));
+  }
+  if (dateAnswer === 'no') {
+    prefillLines.push(t('check.prefillDateMismatch'));
+  } else if (dateAnswer === 'unsure') {
+    prefillLines.push(t('check.prefillDateUnsure'));
+  }
+  prefillLines.push(t('check.prefillOutro'));
+
+  const defaultMessage = prefillLines.join('\n');
+  const messageValue = customMessage ?? defaultMessage;
+
+  function formatAnswer(
+    answer: StepAnswer,
+    yesKey: string,
+    noKey: string,
+  ): string {
+    if (answer === 'yes') return t(yesKey);
+    if (answer === 'no') return t(noKey);
+    if (answer === 'unsure') return t('check.options.unsure');
+    return t('check.notAnswered');
+  }
+
+  async function handleCopyMessage() {
+    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(messageValue);
+      setCopied(true);
+    }
+  }
 
   return (
     <PublicLayout branchSlug={branch.slug} branchName={branchName}>
@@ -218,6 +277,149 @@ export default function CheckPage() {
             </CardContent>
           </Card>
         </div>
+
+        <section aria-labelledby="check-summary-heading" className="space-y-4">
+          <Card>
+            <CardHeader className="border-b border-border pb-3">
+              <CardTitle id="check-summary-heading" className="text-lg">
+                {t('check.summaryHeading')}
+              </CardTitle>
+              <p className="text-sm text-muted-foreground">
+                {t('check.summaryNote')}
+              </p>
+            </CardHeader>
+            <CardContent className="space-y-4 pt-4">
+              <dl className="divide-y divide-border text-sm">
+                <div className="flex flex-wrap items-center justify-between gap-2 py-2.5">
+                  <dt className="font-medium text-foreground">
+                    {t('check.summaryLicenceLabel')}
+                  </dt>
+                  <dd className="text-muted-foreground">
+                    {formatAnswer(
+                      licenceAnswer,
+                      'check.options.yes',
+                      'check.options.no',
+                    )}
+                  </dd>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 py-2.5">
+                  <dt className="font-medium text-foreground">
+                    {t('check.summaryPharmacistLabel')}
+                  </dt>
+                  <dd className="text-muted-foreground">
+                    {formatAnswer(
+                      pharmacistAnswer,
+                      'check.options.pharmacistYes',
+                      'check.options.pharmacistNo',
+                    )}
+                  </dd>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 py-2.5">
+                  <dt className="font-medium text-foreground">
+                    {t('check.summaryDateLabel')}
+                  </dt>
+                  <dd className="text-muted-foreground">
+                    {formatAnswer(
+                      dateAnswer,
+                      'check.options.recentYes',
+                      'check.options.recentNo',
+                    )}
+                  </dd>
+                </div>
+              </dl>
+
+              {allMatched ? (
+                <p className="rounded-md border border-primary/30 bg-accent/50 p-3 text-sm text-foreground">
+                  {t('check.allMatchedNote')}
+                </p>
+              ) : null}
+
+              {hasMismatchOrUnsure ? (
+                <div className="space-y-4 rounded-lg border border-border bg-muted/30 p-4">
+                  <div className="space-y-1">
+                    <h2 className="text-base font-semibold text-foreground">
+                      {t('check.grievanceHeading')}
+                    </h2>
+                    <p className="text-sm text-muted-foreground">
+                      {t('check.grievanceNote')}
+                    </p>
+                  </div>
+
+                  <div className="space-y-1 rounded-md border border-border bg-card p-3 text-xs text-muted-foreground">
+                    <p className="font-medium text-foreground">
+                      {t('policies.grievanceOfficerName')} ·{' '}
+                      {t('policies.grievanceOfficerDesignation')}
+                    </p>
+                    <p className="font-mono tabular-nums">
+                      {t('policies.grievanceOfficerEmail')} ·{' '}
+                      {t('policies.grievanceOfficerPhone')}
+                    </p>
+                    <p className="font-mono tabular-nums">
+                      {t('branchLanding.enquiryHeading')}: {branch.phone}
+                    </p>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="mismatch-message">
+                      {t('check.messageLabel')}
+                    </Label>
+                    <Textarea
+                      id="mismatch-message"
+                      rows={5}
+                      value={messageValue}
+                      onChange={(event) => {
+                        setCustomMessage(event.target.value);
+                        setCopied(false);
+                      }}
+                    />
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        onClick={handleCopyMessage}
+                      >
+                        {copied ? (
+                          <Check className="size-3.5" aria-hidden="true" />
+                        ) : (
+                          <Copy className="size-3.5" aria-hidden="true" />
+                        )}
+                        <span>
+                          {copied
+                            ? t('check.copiedMessage')
+                            : t('check.copyMessage')}
+                        </span>
+                      </Button>
+                      {customMessage !== null ? (
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => {
+                            setCustomMessage(null);
+                            setCopied(false);
+                          }}
+                        >
+                          {t('check.resetMessage')}
+                        </Button>
+                      ) : null}
+                      <Button asChild size="sm" variant="link">
+                        <Link to={`/b/${branch.slug}/report`}>
+                          {t('branchLanding.reportGrievance')}
+                        </Link>
+                      </Button>
+                      <Button asChild size="sm" variant="link">
+                        <Link to="/policies#grievance">
+                          {t('branchLanding.grievancePolicy')}
+                        </Link>
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              ) : null}
+            </CardContent>
+          </Card>
+        </section>
       </div>
     </PublicLayout>
   );

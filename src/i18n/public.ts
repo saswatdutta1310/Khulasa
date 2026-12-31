@@ -256,6 +256,35 @@ export const publicTranslations = {
         recentNo: 'No, outdated',
       },
       notAnswered: 'Not answered yet',
+      summaryHeading: 'Summary of your check',
+      summaryNote:
+        'This summary is shown only for your reference and is not saved or scored.',
+      summaryLicenceLabel: 'Licence number on wall',
+      summaryPharmacistLabel: 'Pharmacist on duty',
+      summaryDateLabel: 'Date stamp',
+      allMatchedNote:
+        'All three items matched what you saw at the counter. No further action is needed.',
+      grievanceHeading: 'Grievance contact for a mismatch',
+      grievanceNote:
+        'If something did not match or was unclear, you can contact the branch or the Grievance Officer below. You can edit the message before sending or copying it.',
+      messageLabel: 'Prefilled message (editable)',
+      copyMessage: 'Copy message',
+      copiedMessage: 'Copied',
+      resetMessage: 'Reset message',
+      prefillIntro:
+        'Counter check note for {{branchName}} (disclosure dated {{date}}):',
+      prefillLicenceMismatch:
+        '- The licence number on the wall did not match the disclosed number.',
+      prefillLicenceUnsure:
+        '- The licence number on the wall was not visible or could not be confirmed.',
+      prefillPharmacistMismatch:
+        '- The named pharmacist was not present or on duty at the counter.',
+      prefillPharmacistUnsure:
+        '- Pharmacist presence at the counter could not be confirmed.',
+      prefillDateMismatch:
+        '- The date stamp on the disclosure appeared outdated.',
+      prefillDateUnsure: '- The date stamp could not be confirmed.',
+      prefillOutro: 'Please review and share an update.',
     },
   },
   hi: {
@@ -512,6 +541,34 @@ export const publicTranslations = {
         recentNo: 'नहीं, पुरानी है',
       },
       notAnswered: 'अभी उत्तर नहीं दिया गया',
+      summaryHeading: 'आपकी जाँच का सारांश',
+      summaryNote:
+        'यह सारांश केवल आपकी जानकारी के लिए है; इसे सहेजा नहीं जाता और न ही कोई स्कोर दिया जाता है।',
+      summaryLicenceLabel: 'दीवार पर लाइसेंस नंबर',
+      summaryPharmacistLabel: 'ड्यूटी पर फ़ार्मासिस्ट',
+      summaryDateLabel: 'दिनांक मुहर',
+      allMatchedNote:
+        'काउंटर पर देखी गई तीनों बातें मेल खाती हैं। किसी अन्य कार्रवाई की आवश्यकता नहीं है।',
+      grievanceHeading: 'अंतर होने पर शिकायत संपर्क',
+      grievanceNote:
+        'यदि कोई जानकारी मेल नहीं खाती या स्पष्ट नहीं है, तो आप नीचे दिए शाखा या शिकायत अधिकारी के संपर्क पर बात कर सकते हैं। भेजने या कॉपी करने से पहले आप संदेश संपादित कर सकते हैं।',
+      messageLabel: 'पहले से भरा संदेश (संपादन योग्य)',
+      copyMessage: 'संदेश कॉपी करें',
+      copiedMessage: 'कॉपी हो गया',
+      resetMessage: 'संदेश रीसेट करें',
+      prefillIntro:
+        '{{branchName}} के लिए काउंटर जाँच नोट (प्रकटीकरण तिथि {{date}}):',
+      prefillLicenceMismatch:
+        '- दीवार पर लिखा लाइसेंस नंबर प्रकट नंबर से मेल नहीं खाया।',
+      prefillLicenceUnsure:
+        '- दीवार पर लाइसेंस नंबर दिखाई नहीं दिया या पुष्टि नहीं हो सकी।',
+      prefillPharmacistMismatch:
+        '- नामित फ़ार्मासिस्ट काउंटर पर मौजूद या ड्यूटी पर नहीं थे।',
+      prefillPharmacistUnsure:
+        '- काउंटर पर फ़ार्मासिस्ट की उपस्थिति की पुष्टि नहीं हो सकी।',
+      prefillDateMismatch: '- प्रकटीकरण पर दिनांक मुहर पुरानी प्रतीत हुई।',
+      prefillDateUnsure: '- दिनांक मुहर की पुष्टि नहीं हो सकी।',
+      prefillOutro: 'कृपया इसकी समीक्षा करें और अद्यतन जानकारी साझा करें।',
     },
   },
 } as const;
