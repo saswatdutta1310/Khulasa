@@ -1,0 +1,129 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Khulasa theme tokens
+ * - Warm paper surfaces
+ * - Deep ink green primary
+ * - Red reserved strictly for schedule marks (H/H1/X) and overdue status
+ */
+:root {
+  --radius: 0.5rem;
+
+  /* Warm paper surfaces */
+  --background: oklch(0.976 0.009 82);
+  --foreground: oklch(0.21 0.018 155);
+  --card: oklch(0.99 0.006 82);
+  --card-foreground: oklch(0.21 0.018 155);
+  --popover: oklch(0.99 0.006 82);
+  --popover-foreground: oklch(0.21 0.018 155);
+
+  /* Deep ink green primary */
+  --primary: oklch(0.35 0.082 162);
+  --primary-foreground: oklch(0.98 0.006 82);
+
+  /* Warm muted paper secondary */
+  --secondary: oklch(0.94 0.012 80);
+  --secondary-foreground: oklch(0.24 0.02 155);
+  --muted: oklch(0.935 0.011 80);
+  --muted-foreground: oklch(0.46 0.018 150);
+  --accent: oklch(0.92 0.022 155);
+  --accent-foreground: oklch(0.26 0.06 162);
+
+  /* Red ONLY for schedule marks and overdue */
+  --destructive: oklch(0.51 0.19 25);
+  --destructive-foreground: oklch(0.985 0.005 82);
+  --schedule: oklch(0.51 0.19 25);
+  --schedule-foreground: oklch(0.985 0.005 82);
+  --overdue: oklch(0.51 0.19 25);
+  --overdue-foreground: oklch(0.985 0.005 82);
+
+  /* Due (8-10 days) warm amber, distinct from red */
+  --due: oklch(0.62 0.14 68);
+  --due-foreground: oklch(0.2 0.03 60);
+
+  /* Hairlines and inputs */
+  --border: oklch(0.87 0.014 80);
+  --input: oklch(0.87 0.014 80);
+  --ring: oklch(0.35 0.082 162);
+}
+
+.dark {
+  /* Warm dark ink-paper surfaces */
+  --background: oklch(0.18 0.009 75);
+  --foreground: oklch(0.94 0.009 82);
+  --card: oklch(0.22 0.011 75);
+  --card-foreground: oklch(0.94 0.009 82);
+  --popover: oklch(0.22 0.011 75);
+  --popover-foreground: oklch(0.94 0.009 82);
+
+  /* Luminous ink green for dark mode legibility */
+  --primary: oklch(0.71 0.11 160);
+  --primary-foreground: oklch(0.16 0.02 160);
+
+  --secondary: oklch(0.27 0.012 75);
+  --secondary-foreground: oklch(0.92 0.01 82);
+  --muted: oklch(0.27 0.012 75);
+  --muted-foreground: oklch(0.72 0.015 80);
+  --accent: oklch(0.29 0.03 160);
+  --accent-foreground: oklch(0.88 0.05 160);
+
+  /* Red ONLY for schedule marks and overdue */
+  --destructive: oklch(0.63 0.2 25);
+  --destructive-foreground: oklch(0.98 0.005 82);
+  --schedule: oklch(0.63 0.2 25);
+  --schedule-foreground: oklch(0.98 0.005 82);
+  --overdue: oklch(0.63 0.2 25);
+  --overdue-foreground: oklch(0.98 0.005 82);
+
+  --due: oklch(0.74 0.14 70);
+  --due-foreground: oklch(0.18 0.02 60);
+
+  --border: oklch(0.32 0.014 75);
+  --input: oklch(0.32 0.014 75);
+  --ring: oklch(0.71 0.11 160);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-schedule: var(--schedule);
+  --color-schedule-foreground: var(--schedule-foreground);
+  --color-overdue: var(--overdue);
+  --color-overdue-foreground: var(--overdue-foreground);
+  --color-due: var(--due);
+  --color-due-foreground: var(--due-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
