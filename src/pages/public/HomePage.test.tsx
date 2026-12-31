@@ -51,5 +51,11 @@ describe('HomePage', () => {
     expect(
       screen.getByRole('link', { name: /Open branch page/i }),
     ).toHaveAttribute('href', '/b/civil-lines-chemist');
+
+    const preview = screen.getByRole('complementary', {
+      name: /Live phone preview/i,
+    });
+    expect(preview).toHaveTextContent('Civil Lines Retail Chemist (Sample)');
+    expect(preview).toHaveTextContent('UP-PRJ-20-SAMPLE-201');
   });
 });

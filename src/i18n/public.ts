@@ -217,6 +217,10 @@ export const publicTranslations = {
       pickerHint:
         'Select a sample branch to preview its public page and owner tools.',
       openBranchPage: 'Open branch page',
+      phonePreviewLabel: 'Live phone preview',
+      phonePreviewUrl: '/b/{{slug}}',
+      previewLicencesLabel: 'Disclosed licences',
+      previewPharmacistLabel: 'Pharmacist',
     },
   },
   hi: {
@@ -435,6 +439,10 @@ export const publicTranslations = {
       pickerHeading: 'नमूना शाखाएँ',
       pickerHint: 'सार्वजनिक पृष्ठ और स्वामी उपकरण देखने के लिए एक नमूना शाखा चुनें।',
       openBranchPage: 'शाखा पृष्ठ खोलें',
+      phonePreviewLabel: 'लाइव फ़ोन पूर्वावलोकन',
+      phonePreviewUrl: '/b/{{slug}}',
+      previewLicencesLabel: 'प्रकट लाइसेंस',
+      previewPharmacistLabel: 'फ़ार्मासिस्ट',
     },
   },
 } as const;

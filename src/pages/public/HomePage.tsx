@@ -6,6 +6,7 @@ import { DateStamp } from '@/components/DateStamp';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { SAMPLE_BRANCHES, getBranchBySlug } from '@/data/branches';
+import { HomePhonePreview } from '@/features/public/HomePhonePreview';
 import { PublicLayout } from '@/layouts/PublicLayout';
 import { cn } from '@/lib/utils';
 
@@ -109,6 +110,8 @@ export default function HomePage() {
             })}
           </div>
         </section>
+
+        {selectedBranch ? <HomePhonePreview branch={selectedBranch} /> : null}
       </div>
     </PublicLayout>
   );
