@@ -258,6 +258,10 @@ export const publicTranslations = {
       ptrPtcDisclosed: 'PTR & PTC registers maintained',
       backToOverview: 'Back to branch overview',
     },
+    aboutPage: {
+      introHeading: 'About this pharmacy',
+      contactLink: 'Contact & grievance details',
+    },
     policies: {
       heading: 'Disclosure Policies & Legal Notices',
       subtitle:
@@ -638,6 +642,10 @@ export const publicTranslations = {
       registersLabel: 'अस्पताल रजिस्टर',
       ptrPtcDisclosed: 'PTR और PTC रजिस्टर संधारित',
       backToOverview: 'शाखा सारांश पर लौटें',
+    },
+    aboutPage: {
+      introHeading: 'इस फ़ार्मेसी के बारे में',
+      contactLink: 'संपर्क और शिकायत विवरण',
     },
     policies: {
       heading: 'प्रकटीकरण नीतियाँ एवं विधिक सूचनाएँ',
