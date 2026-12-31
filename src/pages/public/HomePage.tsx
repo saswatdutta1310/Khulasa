@@ -30,7 +30,7 @@ export default function HomePage() {
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start lg:gap-10">
         <div className="min-w-0 space-y-8">
           <header className="space-y-3 border-b border-border pb-6">
-            <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+            <p className="text-xs font-semibold tracking-wider text-primary uppercase">
               {t('homeTitle')}
             </p>
             <h1 className="max-w-2xl text-2xl leading-tight font-semibold tracking-tight text-foreground sm:text-3xl">
