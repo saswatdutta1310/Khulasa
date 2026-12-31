@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import i18n from '@/i18n';
@@ -112,5 +112,63 @@ describe('OwnerStockManager', () => {
     fireEvent.click(screen.getByRole('button', { name: /apply item/i }));
 
     expect(screen.getByText('EditedBrand 500')).toBeInTheDocument();
+  });
+
+  it('imports checked CSV items and blocks invalid CSV files', async () => {
+    const { container } = renderManager();
+
+    fireEvent.click(screen.getByRole('button', { name: /import csv/i }));
+
+    const validCsv = [
+      'Generic Name,Brand,Strength,Form,Schedule,Status,MRP,Unit',
+      'Azithromycin,SampleZith 500,500 mg,Tablet,H,in_stock,95,strip of 5',
+    ].join('\n');
+
+    const fileInput = container.querySelector(
+      'input[type="file"]',
+    ) as HTMLInputElement;
+    expect(fileInput).not.toBeNull();
+
+    fireEvent.change(fileInput, {
+      target: {
+        files: [new File([validCsv], 'checked.csv', { type: 'text/csv' })],
+      },
+    });
+
+    await waitFor(() => {
+      expect(
+        screen.getByRole('button', { name: /import 1 checked items/i }),
+      ).toBeEnabled();
+    });
+
+    fireEvent.click(
+      screen.getByRole('button', { name: /import 1 checked items/i }),
+    );
+    expect(screen.getAllByText('SampleZith 500').length).toBeGreaterThanOrEqual(
+      2,
+    );
+    expect(
+      screen.getByText(/imported 1 new and 0 updated items/i),
+    ).toBeInTheDocument();
+
+    const invalidCsv = [
+      'Generic Name,Brand,Strength,Form,Schedule,Status,MRP,Unit',
+      'Azithromycin,BadPrice 500,500 mg,Tablet,H,in_stock,-5,strip of 5',
+    ].join('\n');
+
+    fireEvent.change(fileInput, {
+      target: {
+        files: [new File([invalidCsv], 'invalid.csv', { type: 'text/csv' })],
+      },
+    });
+
+    await waitFor(() => {
+      expect(
+        screen.getByText(/fix 1 validation error\(s\) in the csv/i),
+      ).toBeInTheDocument();
+    });
+    expect(
+      screen.getByRole('button', { name: /import 0 checked items/i }),
+    ).toBeDisabled();
   });
 });

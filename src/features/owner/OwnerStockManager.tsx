@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Pencil, Plus, Search, Trash2 } from 'lucide-react';
+import { Pencil, Plus, Search, Trash2, Upload } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { LanguageToggle } from '@/components/LanguageToggle';
 import { Badge } from '@/components/ui/badge';
@@ -16,7 +16,9 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { useBranches } from '@/hooks/useBranch';
+import { OwnerStockImport } from './OwnerStockImport';
 import { OwnerStockItemDialog } from './OwnerStockItemDialog';
+import type { ValidatedStockItem } from '@/lib/validation';
 import type { ItemCategory, MedicineStockItem, StockStatus } from '@/lib/types';
 
 const CATEGORY_OPTIONS: readonly ItemCategory[] = [
@@ -49,6 +51,7 @@ export function OwnerStockManager() {
   );
   const [statusFilter, setStatusFilter] = useState<StockStatus | 'all'>('all');
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<MedicineStockItem | null>(
     null,
   );
@@ -113,6 +116,55 @@ export function OwnerStockManager() {
     });
   };
 
+  const handleImportItems = (items: readonly ValidatedStockItem[]) => {
+    let added = 0;
+    let updated = 0;
+    const itemKey = (entry: {
+      brandName: string;
+      genericName: string;
+      strength: string;
+      form: string;
+    }) =>
+      [
+        entry.brandName.trim().toLowerCase(),
+        entry.genericName.trim().toLowerCase(),
+        entry.strength.trim().toLowerCase(),
+        entry.form.trim().toLowerCase(),
+      ].join('|');
+
+    const nextStock = [...draftStock];
+    const indexByKey = new Map<string, number>();
+    nextStock.forEach((existing, index) => {
+      indexByKey.set(itemKey(existing), index);
+    });
+
+    for (const imported of items) {
+      const key = itemKey(imported);
+      const existingIndex = indexByKey.get(key);
+      if (existingIndex !== undefined) {
+        nextStock[existingIndex] = {
+          ...nextStock[existingIndex]!,
+          ...imported,
+          updatedDaysAgo: 0,
+        };
+        updated += 1;
+      } else {
+        const created: MedicineStockItem = {
+          ...imported,
+          id: `csv-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          category: imported.category ?? 'medicine',
+          updatedDaysAgo: 0,
+        };
+        nextStock.unshift(created);
+        indexByKey.set(key, 0);
+        added += 1;
+      }
+    }
+
+    setDraftStock(nextStock);
+    return { added, updated };
+  };
+
   const isHospital = selectedBranch.type === 'hospital';
 
   return (
@@ -133,6 +185,10 @@ export function OwnerStockManager() {
 
         <LanguageToggle />
       </header>
+
+      {importOpen ? (
+        <OwnerStockImport onImportItems={handleImportItems} />
+      ) : null}
 
       <Card>
         <CardHeader className="border-b border-border pb-3">
@@ -157,6 +213,16 @@ export function OwnerStockManager() {
               <Button type="button" size="sm" onClick={handleOpenAdd}>
                 <Plus className="size-4" aria-hidden="true" />
                 {t('stockManager.addItem')}
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                aria-expanded={importOpen}
+                onClick={() => setImportOpen((open) => !open)}
+              >
+                <Upload className="size-4" aria-hidden="true" />
+                {t('stockManager.importCsv')}
               </Button>
             </div>
           </div>
