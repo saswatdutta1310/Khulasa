@@ -16,6 +16,7 @@ import { ScheduleBadge } from '@/components/ScheduleBadge';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -296,7 +297,7 @@ export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
         ) : null}
       </div>
 
-      <div className="rounded-lg border border-border bg-card">
+      <div className="hidden rounded-lg border border-border bg-card md:block">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -335,6 +336,55 @@ export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
           </TableBody>
         </Table>
       </div>
+
+      <ul
+        data-testid="stock-mobile-cards"
+        className="space-y-3 md:hidden"
+        aria-label={t('stock.heading')}
+      >
+        {rows.length === 0 ? (
+          <li className="rounded-lg border border-border bg-card px-4 py-8 text-center text-sm text-muted-foreground">
+            {t('stock.emptyState')}
+          </li>
+        ) : (
+          rows.map((row) => {
+            const item = row.original;
+            return (
+              <li key={row.id}>
+                <Card className="gap-3 py-4">
+                  <CardHeader className="px-4">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <CardTitle className="text-base">
+                          {item.genericName}
+                        </CardTitle>
+                        <p className="mt-0.5 text-xs text-muted-foreground tabular-nums">
+                          {item.strength} · {item.unit}
+                        </p>
+                      </div>
+                      <Badge variant={AVAILABILITY_VARIANTS[item.status]}>
+                        {t(`stock.status.${item.status}`)}
+                      </Badge>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="space-y-2 px-4 text-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-foreground">{item.brandName}</span>
+                      <ScheduleBadge schedule={item.schedule} />
+                    </div>
+                    <div className="flex items-center justify-between border-t border-border pt-2 text-xs text-muted-foreground">
+                      <span>{item.form}</span>
+                      <span className="font-mono tabular-nums">
+                        {getIstDateFromDaysAgo(item.updatedDaysAgo)}
+                      </span>
+                    </div>
+                  </CardContent>
+                </Card>
+              </li>
+            );
+          })
+        )}
+      </ul>
     </div>
   );
 }

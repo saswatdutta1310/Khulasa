@@ -82,8 +82,25 @@ describe('StockPage', () => {
       target: { value: 'in_stock' },
     });
     expect(
-      screen.getByText(/no medicines match the current filters/i),
-    ).toBeInTheDocument();
+      screen.getAllByText(/no medicines match the current filters/i).length,
+    ).toBeGreaterThan(0);
+  });
+
+  it('renders mobile card view synced with search and filters', () => {
+    renderStockPage(hospitalBranch.slug);
+
+    const mobileList = screen.getByTestId('stock-mobile-cards');
+    expect(mobileList).toBeInTheDocument();
+    expect(mobileList.querySelectorAll('li')).toHaveLength(
+      hospitalBranch.stock.length,
+    );
+
+    fireEvent.change(screen.getByLabelText(/search medicines/i), {
+      target: { value: 'Alprazolam' },
+    });
+    expect(mobileList.querySelectorAll('li')).toHaveLength(1);
+    expect(mobileList).toHaveTextContent('Alprazolam');
+    expect(mobileList).toHaveTextContent('SampleRest 0.25');
   });
 
   it('renders a not-found notice for an unknown branch slug', () => {
