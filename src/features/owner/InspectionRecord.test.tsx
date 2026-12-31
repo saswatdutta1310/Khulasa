@@ -16,7 +16,9 @@ describe('InspectionRecord', () => {
     expect(
       screen.getByText(hospital.licenses[0].licenseNumber),
     ).toBeInTheDocument();
-    expect(screen.getByText(hospital.pharmacist.name)).toBeInTheDocument();
+    expect(
+      screen.getAllByText(hospital.pharmacist.name).length,
+    ).toBeGreaterThan(0);
     expect(
       screen.getByText(hospital.pharmacist.registrationNumber),
     ).toBeInTheDocument();
@@ -40,5 +42,49 @@ describe('InspectionRecord', () => {
     expect(printSpy).toHaveBeenCalledTimes(1);
 
     printSpy.mockRestore();
+  });
+
+  it('caps the update log to the last 12 updates', () => {
+    const manyUpdates = Array.from({ length: 15 }, (_, idx) => ({
+      id: `upd-${idx}`,
+      branchSlug: hospital.slug,
+      daysAgo: idx,
+      summary: `Update entry #${idx + 1}`,
+      summaryHi: `अपडेट #${idx + 1}`,
+      updatedBy: hospital.pharmacist.name,
+      itemsUpdated: 1,
+      category: 'stock' as const,
+    }));
+
+    render(<InspectionRecord branch={{ ...hospital, history: manyUpdates }} />);
+
+    expect(screen.getByText('Update entry #1')).toBeInTheDocument();
+    expect(screen.getByText('Update entry #12')).toBeInTheDocument();
+    expect(screen.queryByText('Update entry #13')).not.toBeInTheDocument();
+  });
+
+  it('lists open validation issues from src/lib and branch status', () => {
+    const overdueBranch = SAMPLE_BRANCHES[2];
+    const invalidStockBranch = {
+      ...overdueBranch,
+      stock: [
+        ...overdueBranch.stock,
+        {
+          ...overdueBranch.stock[0],
+          id: 'bad-row',
+          mrpInr: 0,
+        },
+      ],
+    };
+
+    render(<InspectionRecord branch={invalidStockBranch} />);
+
+    const issuesList = screen.getByTestId('inspection-open-issues');
+    expect(issuesList).toHaveTextContent(/overdue/i);
+    expect(issuesList).toHaveTextContent(/renewal pending/i);
+    expect(issuesList).toHaveTextContent(/off duty/i);
+    expect(issuesList).toHaveTextContent(
+      /MRP \(INR\) must be a positive number/i,
+    );
   });
 });

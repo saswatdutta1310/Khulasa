@@ -1,4 +1,4 @@
-import { FileCheck2, ShieldCheck } from 'lucide-react';
+import { AlertTriangle, FileCheck2, History, ShieldCheck } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -11,6 +11,7 @@ import {
 } from '@/components/ui/table';
 import { getFreshnessStatus, getIstDateFromDaysAgo } from '@/lib/freshness';
 import type { Branch } from '@/lib/types';
+import { validateStockBatch } from '@/lib/validation';
 
 export interface InspectionRecordProps {
   branch: Branch;
@@ -27,6 +28,47 @@ export function InspectionRecord({ branch }: InspectionRecordProps) {
       : freshness === 'due'
         ? t('inspection.freshnessDue')
         : t('inspection.freshnessOverdue');
+
+  const recentUpdates = [...branch.history]
+    .sort((a, b) => a.daysAgo - b.daysAgo)
+    .slice(0, 12);
+
+  const stockValidation = validateStockBatch(branch.stock);
+  const openIssues: Array<{ id: string; source: string; message: string }> = [
+    ...stockValidation.errors.map((err) => ({
+      id: `stock-${err.row}-${err.field}`,
+      source: `${t('inspection.stockValidationLabel')} #${err.row + 1} (${err.field})`,
+      message: err.message,
+    })),
+    ...(freshness === 'overdue'
+      ? [
+          {
+            id: 'freshness-overdue',
+            source: t('inspection.freshnessLabel'),
+            message: t('inspection.overdueIssue'),
+          },
+        ]
+      : []),
+    ...branch.licenses
+      .filter((lic) => lic.status === 'renewal_pending')
+      .map((lic) => ({
+        id: `licence-${lic.formType}-${lic.licenseNumber}`,
+        source: t('inspection.licencesHeading'),
+        message: t('inspection.renewalIssue', {
+          formType: lic.formType,
+          licenceNumber: lic.licenseNumber,
+        }),
+      })),
+    ...(!branch.pharmacist.onDuty
+      ? [
+          {
+            id: 'pharmacist-off-duty',
+            source: t('inspection.pharmacistHeading'),
+            message: t('inspection.pharmacistOffDutyIssue'),
+          },
+        ]
+      : []),
+  ];
 
   return (
     <article
@@ -152,6 +194,74 @@ export function InspectionRecord({ branch }: InspectionRecordProps) {
             </Badge>
           </div>
         </div>
+      </section>
+
+      {/* Recent Updates */}
+      <section className="space-y-2">
+        <h3 className="flex items-center gap-2 text-sm font-semibold">
+          <History className="size-4 text-primary" />
+          {t('inspection.updatesHeading')}
+        </h3>
+        {recentUpdates.length === 0 ? (
+          <p className="text-xs text-muted-foreground">
+            {t('inspection.noUpdates')}
+          </p>
+        ) : (
+          <div className="overflow-hidden rounded-lg border border-border">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>{t('inspection.lastUpdatedLabel')}</TableHead>
+                  <TableHead>Summary</TableHead>
+                  <TableHead>Category</TableHead>
+                  <TableHead>By</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {recentUpdates.map((entry) => (
+                  <TableRow key={entry.id}>
+                    <TableCell className="font-mono text-xs whitespace-nowrap">
+                      {getIstDateFromDaysAgo(entry.daysAgo)}
+                    </TableCell>
+                    <TableCell className="text-xs">{entry.summary}</TableCell>
+                    <TableCell className="text-xs capitalize">
+                      {entry.category}
+                    </TableCell>
+                    <TableCell className="text-xs">{entry.updatedBy}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        )}
+      </section>
+
+      {/* Open Validation Issues */}
+      <section className="space-y-2">
+        <h3 className="flex items-center gap-2 text-sm font-semibold">
+          <AlertTriangle className="size-4 text-primary" />
+          {t('inspection.openIssuesHeading')} ({openIssues.length})
+        </h3>
+        {openIssues.length === 0 ? (
+          <p className="rounded-lg border border-border px-3 py-2 text-xs text-muted-foreground">
+            {t('inspection.noOpenIssues')}
+          </p>
+        ) : (
+          <ul
+            data-testid="inspection-open-issues"
+            className="divide-y divide-border rounded-lg border border-border"
+          >
+            {openIssues.map((issue) => (
+              <li
+                key={issue.id}
+                className="flex flex-wrap items-baseline justify-between gap-2 px-3 py-2 text-xs"
+              >
+                <span className="font-medium">{issue.message}</span>
+                <span className="text-muted-foreground">{issue.source}</span>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 text-xs text-muted-foreground">
