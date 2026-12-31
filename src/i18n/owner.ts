@@ -217,6 +217,35 @@ export const ownerTranslations = {
       nearExpiryMeta: 'Batch {{batch}} · {{qty}} · Exp {{date}}',
       daysToExpiry: '{{count}}d left',
     },
+    report: {
+      emergencyBanner: 'In an emergency go to the nearest hospital',
+      pageTitle: 'Prepare a PvPI Side-Effect Note',
+      pageSubtitle:
+        'Answer any of the optional questions below to prepare a short note to read aloud to the PvPI helpline. Nothing is sent, stored, or added to the URL. This page gives no medical advice.',
+      privacyNotice:
+        'No names or phone numbers are asked. Nothing leaves this screen.',
+      medicineLabel: '1. Which medicine? (Optional)',
+      medicinePlaceholder: 'Type a medicine name, e.g. Amoxicillin 500mg',
+      whatHappenedLabel: '2. What happened? (Optional)',
+      whatHappenedPlaceholder:
+        'Describe what you noticed, e.g. skin rash or stomach upset',
+      whenStartedLabel: '3. When did it start? (Optional)',
+      whenOptions: {
+        today: 'Today',
+        yesterday: 'Yesterday',
+        few_days: '2–3 days ago',
+        about_week: 'About a week ago',
+        over_week: 'More than a week ago',
+      },
+      ageGroupLabel: '4. Age group (Optional)',
+      ageOptions: {
+        child: 'Child (under 12)',
+        teen: 'Teen (12–17)',
+        adult: 'Adult (18–59)',
+        older_adult: 'Older adult (60+)',
+      },
+      clearButton: 'Clear answers',
+    },
   },
   hi: {
     updatesTitle: 'स्टॉक और समय अपडेट',
@@ -430,6 +459,35 @@ export const ownerTranslations = {
       nearExpiryEmpty: '90 दिनों के भीतर समाप्त होने वाला कोई बैच नहीं है।',
       nearExpiryMeta: 'बैच {{batch}} · {{qty}} · समाप्ति {{date}}',
       daysToExpiry: '{{count}} दिन शेष',
+    },
+    report: {
+      emergencyBanner: 'आपातकाल में नज़दीकी अस्पताल जाएं',
+      pageTitle: 'PvPI दुष्प्रभाव नोट तैयार करें',
+      pageSubtitle:
+        'PvPI हेल्पलाइन पर पढ़कर सुनाने के लिए नीचे दिए गए किसी भी वैकल्पिक प्रश्न का उत्तर दें। कोई भी जानकारी भेजी, सहेजी या URL में जोड़ी नहीं जाती। यह पृष्ठ कोई चिकित्सीय सलाह नहीं देता।',
+      privacyNotice:
+        'कोई नाम या फ़ोन नंबर नहीं पूछा जाता। कुछ भी इस स्क्रीन से बाहर नहीं जाता।',
+      medicineLabel: '1. कौन-सी दवा? (वैकल्पिक)',
+      medicinePlaceholder: 'दवा का नाम लिखें, जैसे Amoxicillin 500mg',
+      whatHappenedLabel: '2. क्या हुआ? (वैकल्पिक)',
+      whatHappenedPlaceholder:
+        'जो लक्षण दिखे वे लिखें, जैसे त्वचा पर दाने या पेट खराब होना',
+      whenStartedLabel: '3. यह कब शुरू हुआ? (वैकल्पिक)',
+      whenOptions: {
+        today: 'आज',
+        yesterday: 'कल',
+        few_days: '2–3 दिन पहले',
+        about_week: 'लगभग एक सप्ताह पहले',
+        over_week: 'एक सप्ताह से अधिक पहले',
+      },
+      ageGroupLabel: '4. आयु वर्ग (वैकल्पिक)',
+      ageOptions: {
+        child: 'बच्चा (12 से कम)',
+        teen: 'किशोर (12–17)',
+        adult: 'वयस्क (18–59)',
+        older_adult: 'वरिष्ठ (60+)',
+      },
+      clearButton: 'उत्तर साफ़ करें',
     },
   },
 } as const;
