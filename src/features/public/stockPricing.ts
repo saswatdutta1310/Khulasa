@@ -11,9 +11,14 @@ export function isHospitalPriceDisclosed(branch: Branch): boolean {
 }
 
 export function getHospitalPrices(item: MedicineStockItem): HospitalPrices {
+  const ptrInr = item.ptrInr ?? Math.round(item.mrpInr * 0.72 * 100) / 100;
+  const ptcInr = Math.min(
+    item.mrpInr,
+    item.ptcInr ?? Math.round(item.mrpInr * 0.8 * 100) / 100,
+  );
   return {
-    ptrInr: Math.round(item.mrpInr * 0.72 * 100) / 100,
-    ptcInr: Math.round(item.mrpInr * 0.8 * 100) / 100,
+    ptrInr,
+    ptcInr,
     mrpInr: item.mrpInr,
   };
 }

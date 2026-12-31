@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { SAMPLE_BRANCHES } from '@/data/branches';
@@ -82,6 +82,16 @@ describe('StockPage', () => {
       target: { value: 'in_stock' },
     });
     expect(
+      screen.getAllByText('Amoxicillin + Clavulanic Acid').length,
+    ).toBeGreaterThan(0);
+
+    fireEvent.change(screen.getByRole('combobox', { name: /category/i }), {
+      target: { value: 'Sachet' },
+    });
+    fireEvent.change(screen.getByRole('combobox', { name: /availability/i }), {
+      target: { value: 'out_of_stock' },
+    });
+    expect(
       screen.getAllByText(/no medicines match the current filters/i).length,
     ).toBeGreaterThan(0);
   });
@@ -117,12 +127,17 @@ describe('StockPage', () => {
     ).toBeInTheDocument();
     expect(screen.getAllByText('₹18.00').length).toBeGreaterThan(0);
 
+    cleanup();
     renderStockPage(retailBranch.slug);
-    const allPtrHeaders = screen.queryAllByRole('columnheader', {
-      name: /^PTR$/i,
-    });
-    expect(allPtrHeaders).toHaveLength(1);
-    expect(screen.queryByText('₹22.00')).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('columnheader', { name: /^PTR$/i }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('columnheader', { name: /^PTC$/i }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('columnheader', { name: /^MRP$/i }),
+    ).not.toBeInTheDocument();
   });
 
   it('exports visible rows as CSV when clicking Download CSV', () => {

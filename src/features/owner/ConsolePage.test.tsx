@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
+import { SAMPLE_BRANCHES } from '@/data/branches';
 import '@/i18n';
 import ConsolePage from '@/pages/owner/ConsolePage';
 
@@ -106,16 +107,11 @@ describe('ConsolePage', () => {
       </MemoryRouter>,
     );
 
-    // Gomti Care Hospital Pharmacy (Sample) has:
-    // Paracetamol (SampleDol 500, 500 mg, Tablet, strip of 15, MRP 18, in_stock)
-    // Amoxicillin + Clavulanic Acid (SampleClav 625, 625 mg, Tablet, strip of 10, MRP 198, in_stock)
-    // Metformin (SampleFormin 500, 500 mg, Tablet, strip of 20, MRP 42, low_stock)
-    // Alprazolam (SampleRest 0.25, 0.25 mg, Tablet, strip of 10, MRP 36, in_stock)
     const validCsv = [
       'Generic Name,Brand,Strength,Form,Schedule,Status,MRP,Unit',
       'Paracetamol,SampleDol 500,500 mg,Tablet,OTC,in_stock,18,strip of 15',
       'Metformin,SampleFormin 500,500 mg,Tablet,H,in_stock,45,strip of 20',
-      'Cetirizine,SampleCet 10,10 mg,Tablet,OTC,in_stock,20,strip of 10',
+      'SampleUniqueMed,SampleUnique 100,100 mg,Tablet,OTC,in_stock,25,strip of 10',
     ].join('\n');
 
     const file = new File([validCsv], 'valid-stock.csv', { type: 'text/csv' });
@@ -135,8 +131,9 @@ describe('ConsolePage', () => {
       ).toBeInTheDocument();
     });
 
+    const expectedRemoved = SAMPLE_BRANCHES[0]!.stock.length - 2;
     expect(screen.getByText('+1 added')).toBeInTheDocument();
-    expect(screen.getByText('-2 removed')).toBeInTheDocument();
+    expect(screen.getByText(`-${expectedRemoved} removed`)).toBeInTheDocument();
     expect(screen.getByText('~1 changed')).toBeInTheDocument();
     expect(screen.getByText(/1 unchanged/i)).toBeInTheDocument();
   });
