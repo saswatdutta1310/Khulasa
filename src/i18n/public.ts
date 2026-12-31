@@ -4,10 +4,6 @@ export const publicTranslations = {
     loadingState: 'Loading disclosure register...',
     brandName: 'Khulasa',
     brandSubtitle: 'Pharmacy Disclosure Register · Uttar Pradesh',
-    homeTitle: 'Khulasa Pharmacy Disclosure Directory',
-    branchTitle: 'Branch Disclosure',
-    stockTitle: 'Stock Availability',
-    policiesTitle: 'Disclosure Policies',
     notFoundTitle: 'Page Not Found',
     nav: {
       mainLabel: 'Primary navigation',
@@ -22,7 +18,6 @@ export const publicTranslations = {
       pharmacist: 'Pharmacist',
       about: 'About',
       contact: 'Contact',
-      overview: 'Overview',
       stock: 'Stock',
       proof: 'Proof & Licenses',
       check: 'Prescription Check',
@@ -31,7 +26,6 @@ export const publicTranslations = {
       closeMenu: 'Close register menu',
       mobilePanelLabel: 'Register menu',
       quickSearch: 'Search the register',
-      backToTop: 'Back to top',
     },
     searchPalette: {
       trigger: 'Search',
@@ -45,7 +39,6 @@ export const publicTranslations = {
       adrHelplineNumber: '1800-180-3024',
       adrDescription:
         'Toll-free helpline for reporting suspected adverse drug reactions.',
-      reportAdrLink: 'Submit branch ADR report',
       disclaimer:
         'Demonstration register using synthetic sample data. Not medical advice, not government-approved, and does not guarantee regulatory compliance.',
       linksLabel: 'Footer navigation',
@@ -397,10 +390,6 @@ export const publicTranslations = {
     loadingState: 'प्रकटीकरण रजिस्टर लोड हो रहा है...',
     brandName: 'खुलासा',
     brandSubtitle: 'फ़ार्मेसी प्रकटीकरण रजिस्टर · उत्तर प्रदेश',
-    homeTitle: 'खुलासा फ़ार्मेसी प्रकटीकरण निर्देशिका',
-    branchTitle: 'शाखा प्रकटीकरण',
-    stockTitle: 'स्टॉक उपलब्धता',
-    policiesTitle: 'प्रकटीकरण नीतियाँ',
     notFoundTitle: 'पृष्ठ नहीं मिला',
     nav: {
       mainLabel: 'मुख्य नेविगेशन',
@@ -415,7 +404,6 @@ export const publicTranslations = {
       pharmacist: 'फ़ार्मासिस्ट',
       about: 'परिचय',
       contact: 'संपर्क',
-      overview: 'सारांश',
       stock: 'स्टॉक',
       proof: 'प्रमाण और लाइसेंस',
       check: 'पर्ची जाँच',
@@ -424,7 +412,6 @@ export const publicTranslations = {
       closeMenu: 'रजिस्टर मेनू बंद करें',
       mobilePanelLabel: 'रजिस्टर मेनू',
       quickSearch: 'रजिस्टर में खोजें',
-      backToTop: 'ऊपर जाएँ',
     },
     searchPalette: {
       trigger: 'खोजें',
@@ -438,7 +425,6 @@ export const publicTranslations = {
       adrHelplineNumber: '1800-180-3024',
       adrDescription:
         'दवा के संदिग्ध प्रतिकूल प्रभाव की रिपोर्ट करने हेतु टोल-फ्री हेल्पलाइन।',
-      reportAdrLink: 'शाखा एडीआर रिपोर्ट दर्ज करें',
       disclaimer:
         'यह काल्पनिक नमूना डेटा वाला प्रदर्शन रजिस्टर है। यह चिकित्सकीय सलाह नहीं है, सरकार द्वारा अनुमोदित नहीं है, और नियामक अनुपालन की गारंटी नहीं देता।',
       linksLabel: 'फ़ुटर नेविगेशन',
