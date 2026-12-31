@@ -13,6 +13,8 @@ import {
   type HeaderMappingResult,
 } from '@/features/owner/csvMapping';
 import { StockDropZone } from '@/features/owner/StockDropZone';
+import { StockPreviewTable } from '@/features/owner/StockPreviewTable';
+import { validateCsvRows } from '@/features/owner/csvValidation';
 import type { StockRowInput } from '@/lib/validation';
 
 export default function ConsolePage() {
@@ -157,6 +159,10 @@ export default function ConsolePage() {
               </p>
             )}
         </div>
+      )}
+
+      {headerResult && !parseError && (
+        <StockPreviewTable summary={validateCsvRows(publicRows)} />
       )}
     </section>
   );
