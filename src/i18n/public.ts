@@ -163,6 +163,29 @@ export const publicTranslations = {
       ptrPtcDisclosed: 'PTR & PTC registers maintained',
       backToOverview: 'Back to branch overview',
     },
+    policies: {
+      heading: 'Disclosure Policies & Legal Notices',
+      subtitle:
+        'Standard regulatory disclosures and patient safety notices for sample branches.',
+      samplePharmacyName: 'Khulasa Sample Pharmacy',
+      tocLabel: 'On this page',
+      disclaimerHeading: 'General disclaimer',
+      disclaimerBody:
+        'This website is maintained by {{pharmacyName}} to disclose licence, pharmacist and stock information. It is not a government website. Information was last updated on {{date}} and availability may have changed. It is not medical advice. Medicines are not sold or booked through this website.',
+      priceNoteHeading: 'Price note (hospital pharmacies)',
+      priceNoteBody:
+        'PTR is the rate at which this pharmacy bought the item. PTC is the price charged to the patient. PTC does not exceed the MRP. Check the unit and pack size before comparing.',
+      schedulesHeading: 'Prescription medicines (Schedule H, H1, X)',
+      scheduleHBody:
+        'Prescription medicine (Schedule H). Supplied only against a valid prescription of a Registered Medical Practitioner. This listing is a disclosure, not an advertisement or offer to sell.',
+      scheduleH1Body:
+        'Schedule H1 medicine. Supplied only against a valid prescription. The pharmacy records each supply in a register as required by law. Do not take or stop this medicine without medical advice.',
+      scheduleXBody:
+        'Schedule X medicine. Supplied only by a specially licensed pharmacy against a prescription in duplicate. It cannot be reserved or ordered online or by message.',
+      privacyHeading: 'Privacy notice',
+      privacyBody:
+        'You can view this website without logging in. We do not use tracking cookies or ask for your name or prescription. Our hosting provider may keep basic technical logs for security. If you contact us, we use your details only to answer you.',
+    },
   },
   hi: {
     sampleDataRibbon: 'नमूना डेटा — केवल प्रदर्शन के लिए',
@@ -327,6 +350,28 @@ export const publicTranslations = {
       registersLabel: 'अस्पताल रजिस्टर',
       ptrPtcDisclosed: 'PTR और PTC रजिस्टर संधारित',
       backToOverview: 'शाखा सारांश पर लौटें',
+    },
+    policies: {
+      heading: 'प्रकटीकरण नीतियाँ एवं विधिक सूचनाएँ',
+      subtitle: 'नमूना शाखाओं के लिए मानक नियामक प्रकटीकरण और रोगी सुरक्षा सूचनाएँ।',
+      samplePharmacyName: 'खुलासा नमूना फ़ार्मेसी',
+      tocLabel: 'इस पृष्ठ पर',
+      disclaimerHeading: 'सामान्य अस्वीकरण',
+      disclaimerBody:
+        'यह वेबसाइट {{pharmacyName}} द्वारा लाइसेंस, फार्मासिस्ट और स्टॉक की जानकारी सार्वजनिक करने के लिए चलाई जाती है। यह सरकारी वेबसाइट नहीं है। जानकारी अंतिम बार {{date}} को अपडेट की गई थी और उपलब्धता बदल सकती है। यह चिकित्सकीय सलाह नहीं है। इस वेबसाइट से दवाएँ न तो बेची जाती हैं और न बुक की जाती हैं।',
+      priceNoteHeading: 'मूल्य सूचना (अस्पताल फ़ार्मेसी)',
+      priceNoteBody:
+        'PTR वह दर है जिस पर इस फ़ार्मेसी ने वस्तु ख़रीदी है। PTC वह मूल्य है जो मरीज़ से लिया जाता है। PTC, MRP से अधिक नहीं है। तुलना करने से पहले इकाई और पैक साइज़ देखें।',
+      schedulesHeading: 'पर्चे की दवाइयाँ (अनुसूची H, H1, X)',
+      scheduleHBody:
+        'पर्चे वाली दवा (शेड्यूल H)। केवल पंजीकृत चिकित्सा व्यवसायी के वैध पर्चे पर दी जाती है। यह सूची केवल जानकारी के लिए है, विज्ञापन या बिक्री का प्रस्ताव नहीं।',
+      scheduleH1Body:
+        'शेड्यूल H1 दवा। केवल वैध पर्चे पर दी जाती है। कानून के अनुसार फ़ार्मेसी हर बिक्री का विवरण रजिस्टर में दर्ज करती है। डॉक्टर की सलाह के बिना यह दवा न लें और न बंद करें।',
+      scheduleXBody:
+        'शेड्यूल X दवा। केवल विशेष लाइसेंस वाली फ़ार्मेसी द्वारा, दो प्रतियों वाले पर्चे पर दी जाती है। इसे ऑनलाइन या संदेश से बुक या ऑर्डर नहीं किया जा सकता।',
+      privacyHeading: 'गोपनीयता सूचना',
+      privacyBody:
+        'आप बिना लॉगिन किए यह वेबसाइट देख सकते हैं। हम ट्रैकिंग कुकीज़ का उपयोग नहीं करते और आपका नाम या पर्चा नहीं माँगते। सुरक्षा के लिए होस्टिंग सेवा बुनियादी तकनीकी लॉग रख सकती है। आप संपर्क करें तो आपकी जानकारी केवल उत्तर देने के लिए उपयोग होगी।',
     },
   },
 } as const;
