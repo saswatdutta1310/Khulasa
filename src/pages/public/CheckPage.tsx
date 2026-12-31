@@ -47,7 +47,9 @@ function StepButtonGroup({
             variant={selected ? 'default' : 'outline'}
             aria-pressed={selected}
             onClick={() => onChange(option.value)}
-            className={cn('h-auto min-h-12 justify-start px-4 py-3 text-left')}
+            className={cn(
+              'h-auto min-h-12 justify-start px-4 py-3 text-left whitespace-normal',
+            )}
           >
             {option.label}
           </Button>

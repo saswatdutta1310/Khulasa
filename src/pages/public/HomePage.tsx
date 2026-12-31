@@ -96,7 +96,7 @@ export default function HomePage() {
                           </span>
                         </span>
                       </div>
-                      <p className="text-sm font-semibold text-foreground sm:text-base">
+                      <p className="text-sm font-semibold break-words text-foreground sm:text-base">
                         {name}
                       </p>
                     </div>
@@ -180,7 +180,7 @@ export default function HomePage() {
                       {t('home.posterLinkDesc')}
                     </p>
                   </div>
-                  <span className="inline-flex items-center gap-1 font-mono text-[11px] text-primary">
+                  <span className="inline-flex items-center gap-1 font-mono text-[11px] break-all text-primary">
                     <span>{`/b/${selectedBranch.slug}/poster`}</span>
                     <ArrowUpRight
                       className="size-3.5 shrink-0"
@@ -205,7 +205,7 @@ export default function HomePage() {
                       {t('home.inspectionLinkDesc')}
                     </p>
                   </div>
-                  <span className="inline-flex items-center gap-1 font-mono text-[11px] text-primary">
+                  <span className="inline-flex items-center gap-1 font-mono text-[11px] break-all text-primary">
                     <span>{`/b/${selectedBranch.slug}/inspection`}</span>
                     <ArrowUpRight
                       className="size-3.5 shrink-0"

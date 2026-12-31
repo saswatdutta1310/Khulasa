@@ -416,11 +416,11 @@ export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
                 <Card className="gap-3 py-4">
                   <CardHeader className="px-4">
                     <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <CardTitle className="text-base">
+                      <div className="min-w-0 flex-1">
+                        <CardTitle className="text-base break-words">
                           {item.genericName}
                         </CardTitle>
-                        <p className="mt-0.5 text-xs text-muted-foreground tabular-nums">
+                        <p className="mt-0.5 text-xs break-words text-muted-foreground tabular-nums">
                           {item.strength} · {item.unit}
                         </p>
                       </div>

@@ -13,11 +13,11 @@ export function PublicFooter({ branchSlug }: PublicFooterProps) {
     <footer className="border-t border-border bg-card text-sm text-muted-foreground">
       <div className="mx-auto grid max-w-5xl gap-8 px-4 py-8 sm:px-6 md:grid-cols-[1.3fr_1fr] lg:px-8">
         <div className="space-y-3">
-          <div className="flex items-baseline gap-2">
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
             <span className="font-semibold text-foreground">
               {t('brandName')}
             </span>
-            <span className="text-xs text-muted-foreground">
+            <span className="text-xs break-words text-muted-foreground">
               {t('brandSubtitle')}
             </span>
           </div>

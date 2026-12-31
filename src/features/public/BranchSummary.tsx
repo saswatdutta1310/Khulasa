@@ -18,8 +18,8 @@ export function BranchSummary({ branch }: BranchSummaryProps) {
       aria-labelledby="branch-heading"
       className="border-b border-border pb-6"
     >
-      <div className="flex items-start justify-between gap-4">
-        <div className="min-w-0 space-y-2.5">
+      <div className="flex items-start justify-between gap-3 sm:gap-4">
+        <div className="min-w-0 flex-1 space-y-2.5">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="secondary">
               {t(`branchLanding.type.${branch.type}`)}
@@ -31,12 +31,12 @@ export function BranchSummary({ branch }: BranchSummaryProps) {
 
           <h1
             id="branch-heading"
-            className="text-2xl leading-tight font-semibold tracking-tight text-foreground sm:text-3xl"
+            className="text-2xl leading-tight font-semibold tracking-tight break-words text-foreground sm:text-3xl"
           >
             {displayName}
           </h1>
 
-          <p className="flex items-start gap-2 text-sm leading-relaxed text-muted-foreground">
+          <p className="flex items-start gap-2 text-sm leading-relaxed break-words text-muted-foreground">
             <MapPin
               className="mt-0.5 size-4 shrink-0 text-primary"
               aria-hidden="true"
