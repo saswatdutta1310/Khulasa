@@ -16,6 +16,7 @@ import {
 import { validateCsvRows } from '@/features/owner/csvValidation';
 import { StockDiffPanel } from '@/features/owner/StockDiffPanel';
 import { compareStockWithBranch } from '@/features/owner/stockDiff';
+import { ConsoleOverviewCards } from '@/features/owner/ConsoleOverviewCards';
 import { PublicExportPanel } from '@/features/owner/PublicExportPanel';
 import { StockDropZone } from '@/features/owner/StockDropZone';
 import { StockPreviewTable } from '@/features/owner/StockPreviewTable';
@@ -176,6 +177,8 @@ export default function ConsolePage() {
           ))}
         </select>
       </div>
+
+      <ConsoleOverviewCards branch={selectedBranch} />
 
       {parseError && (
         <div

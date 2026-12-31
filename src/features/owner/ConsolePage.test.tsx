@@ -320,4 +320,28 @@ describe('ConsolePage', () => {
       screen.getByText(/simulated publish complete for gomti care hospital/i),
     ).toBeInTheDocument();
   });
+
+  it('shows days since update and renewal reminders for the selected sample branch', () => {
+    render(
+      <MemoryRouter>
+        <ConsolePage />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText(/days since update/i)).toBeInTheDocument();
+    expect(screen.getByText(/2 day\(s\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/renewal reminders/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/uppc pharmacist registration renewal window/i),
+    ).toBeInTheDocument();
+
+    // Switching to overdue branch updates days since update and shows pending licence renewal
+    fireEvent.change(screen.getByLabelText(/compare against sample branch/i), {
+      target: { value: 'kashi-medical-store' },
+    });
+
+    expect(screen.getByText(/14 day\(s\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/overdue/i)).toBeInTheDocument();
+    expect(screen.getByText(/form 20 renewal pending/i)).toBeInTheDocument();
+  });
 });

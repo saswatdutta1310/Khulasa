@@ -170,6 +170,16 @@ export const ownerTranslations = {
       publishSimulatedButton: 'Publish to Branch (Simulated)',
       publishSimulatedDone:
         'Simulated publish complete for {{branch}}. No data was sent over the network or saved.',
+      overviewHeading: 'Console Overview',
+      daysSinceUpdateLabel: 'Days since update',
+      daysAgoValue: '{{count}} day(s)',
+      lastUpdatedOn: 'Last updated on {{date}} (IST)',
+      renewalRemindersLabel: 'Renewal reminders',
+      renewalActionNeeded: '{{count}} action needed',
+      renewalAllClear: 'All active',
+      noRenewalReminders: 'No upcoming renewal reminders.',
+      licenceRenewalPendingItem:
+        '{{formType}} renewal pending ({{licenceNumber}})',
     },
   },
   hi: {
@@ -338,6 +348,16 @@ export const ownerTranslations = {
       publishSimulatedButton: 'शाखा में प्रकाशित करें (सिमुलेटेड)',
       publishSimulatedDone:
         '{{branch}} के लिए सिमुलेटेड प्रकाशन पूरा हुआ। नेटवर्क पर कोई डेटा नहीं भेजा या सहेजा गया।',
+      overviewHeading: 'कंसोल अवलोकन',
+      daysSinceUpdateLabel: 'अपडेट के बाद के दिन',
+      daysAgoValue: '{{count}} दिन',
+      lastUpdatedOn: 'अंतिम अपडेट: {{date}} (IST)',
+      renewalRemindersLabel: 'नवीनीकरण अनुस्मारक',
+      renewalActionNeeded: '{{count}} कार्रवाई आवश्यक',
+      renewalAllClear: 'सभी सक्रिय',
+      noRenewalReminders: 'कोई आगामी नवीनीकरण अनुस्मारक नहीं।',
+      licenceRenewalPendingItem:
+        '{{formType}} नवीनीकरण लंबित ({{licenceNumber}})',
     },
   },
 } as const;
