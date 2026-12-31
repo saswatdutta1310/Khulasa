@@ -3,14 +3,14 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const alertVariants = cva(
-  'relative w-full rounded-lg border px-4 py-3 text-sm grid has-[>svg]:grid-cols-[calc(var(--spacing)*4)_1fr] grid-cols-[0_1fr] has-[>svg]:gap-x-3 gap-y-0.5 items-start [&>svg]:size-4 [&>svg]:translate-y-0.5',
+  'relative grid w-full grid-cols-[0_1fr] items-start gap-y-1 rounded-xl border px-4 py-3.5 text-sm has-[>svg]:grid-cols-[calc(var(--spacing)*4)_1fr] has-[>svg]:gap-x-3 [&>svg]:size-4 [&>svg]:translate-y-0.5',
   {
     variants: {
       variant: {
-        default: 'bg-card text-card-foreground',
+        default: 'border-rule bg-card text-card-foreground',
         destructive:
-          'border-destructive/50 text-destructive bg-destructive/5 [&>svg]:text-destructive',
-        due: 'border-due/50 bg-due/10 text-foreground [&>svg]:text-due',
+          'border-destructive/40 bg-destructive/5 text-foreground [&>svg]:text-destructive',
+        due: 'border-due/40 bg-due/10 text-foreground [&>svg]:text-due',
       },
     },
     defaultVariants: {
@@ -41,7 +41,7 @@ export function AlertTitle({
   return (
     <h5
       data-slot="alert-title"
-      className={cn('col-start-2 font-medium tracking-tight', className)}
+      className={cn('col-start-2 font-semibold tracking-tight', className)}
       {...props}
     />
   );
@@ -54,7 +54,10 @@ export function AlertDescription({
   return (
     <div
       data-slot="alert-description"
-      className={cn('col-start-2 text-sm text-muted-foreground', className)}
+      className={cn(
+        'col-start-2 text-sm text-pretty text-muted-foreground',
+        className,
+      )}
       {...props}
     />
   );

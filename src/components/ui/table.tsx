@@ -12,7 +12,10 @@ export function Table({
     >
       <table
         data-slot="table"
-        className={cn('w-full caption-bottom text-sm', className)}
+        className={cn(
+          'w-full caption-bottom border-separate border-spacing-0 text-sm',
+          className,
+        )}
         {...props}
       />
     </div>
@@ -26,7 +29,7 @@ export function TableHeader({
   return (
     <thead
       data-slot="table-header"
-      className={cn('[&_tr]:border-b', className)}
+      className={cn('[&_tr]:border-b [&_tr]:border-rule-strong', className)}
       {...props}
     />
   );
@@ -53,7 +56,7 @@ export function TableRow({
     <tr
       data-slot="table-row"
       className={cn(
-        'border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted',
+        'border-b border-rule/80 transition-colors duration-150 hover:bg-muted/70 data-[state=selected]:bg-accent',
         className,
       )}
       {...props}
@@ -69,7 +72,7 @@ export function TableHead({
     <th
       data-slot="table-head"
       className={cn(
-        'h-10 px-3 text-left align-middle font-medium whitespace-nowrap text-foreground',
+        'px-3 py-2.5 text-left align-bottom font-mono text-[0.6875rem] font-medium tracking-[0.08em] whitespace-nowrap text-muted-foreground uppercase',
         className,
       )}
       {...props}
@@ -84,7 +87,7 @@ export function TableCell({
   return (
     <td
       data-slot="table-cell"
-      className={cn('p-3 align-middle whitespace-nowrap', className)}
+      className={cn('px-3 py-3 align-middle', className)}
       {...props}
     />
   );
