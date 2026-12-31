@@ -242,6 +242,11 @@ export const publicTranslations = {
       ownerLabel: 'Owner name',
       gstinLabel: 'GSTIN',
       pharmacistHeading: 'Registered pharmacist & duty hours',
+      pharmacistNameLabel: 'Name',
+      qualificationLabel: 'Qualification',
+      dutyHoursLabel: 'Duty hours',
+      dutyStatusLabel: 'Duty status',
+      dutyHoursNotDisclosed: 'Not disclosed',
       physicalCertificateNote:
         'Original UPSPC registration certificate is displayed physically at the premises.',
       hoursLabel: 'Duty / counter hours',
@@ -618,6 +623,11 @@ export const publicTranslations = {
       ownerLabel: 'स्वामी का नाम',
       gstinLabel: 'जीएसटीआईएन (GSTIN)',
       pharmacistHeading: 'पंजीकृत फ़ार्मासिस्ट एवं ड्यूटी समय',
+      pharmacistNameLabel: 'नाम',
+      qualificationLabel: 'योग्यता',
+      dutyHoursLabel: 'ड्यूटी समय',
+      dutyStatusLabel: 'ड्यूटी स्थिति',
+      dutyHoursNotDisclosed: 'प्रकट नहीं किया गया',
       physicalCertificateNote:
         'मूल UPSPC पंजीकरण प्रमाणपत्र परिसर में भौतिक रूप से प्रदर्शित है।',
       hoursLabel: 'ड्यूटी / काउंटर समय',
