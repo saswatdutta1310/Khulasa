@@ -89,6 +89,11 @@ export const publicTranslations = {
         renewal_pending: 'Renewal pending',
       },
       viewProofDetails: 'View licence & register details',
+      pharmacistHeading: 'Registered pharmacist',
+      portraitPlaceholder: 'Sample portrait placeholder',
+      registrationLabel: 'Reg. No.',
+      onDuty: 'On duty',
+      offDuty: 'Off duty',
     },
   },
   hi: {
@@ -181,6 +186,11 @@ export const publicTranslations = {
         renewal_pending: 'नवीनीकरण लंबित',
       },
       viewProofDetails: 'लाइसेंस और रजिस्टर विवरण देखें',
+      pharmacistHeading: 'पंजीकृत फ़ार्मासिस्ट',
+      portraitPlaceholder: 'नमूना फ़ोटो स्थान',
+      registrationLabel: 'पंजीकरण सं.',
+      onDuty: 'ड्यूटी पर',
+      offDuty: 'ड्यूटी पर नहीं',
     },
   },
 } as const;

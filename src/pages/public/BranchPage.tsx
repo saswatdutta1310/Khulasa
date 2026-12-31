@@ -5,6 +5,7 @@ import { getBranchBySlug } from '@/data/branches';
 import { BranchOpenActions } from '@/features/public/BranchOpenActions';
 import { BranchSummary } from '@/features/public/BranchSummary';
 import { LicenceCard } from '@/features/public/LicenceCard';
+import { PharmacistCard } from '@/features/public/PharmacistCard';
 import { PublicLayout } from '@/layouts/PublicLayout';
 
 export default function BranchPage() {
@@ -39,6 +40,7 @@ export default function BranchPage() {
         <BranchSummary branch={branch} />
         <BranchOpenActions branch={branch} />
         <LicenceCard branchSlug={branch.slug} licenses={branch.licenses} />
+        <PharmacistCard pharmacist={branch.pharmacist} />
       </div>
     </PublicLayout>
   );
