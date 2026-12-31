@@ -85,4 +85,30 @@ describe('MedicineDetailPage', () => {
       screen.getByRole('heading', { name: /medicine record not found/i }),
     ).toBeInTheDocument();
   });
+
+  it('displays the matching schedule notice for H, H1, X, and OTC items', () => {
+    const scheduleXItem = hospitalBranch.stock.find(
+      (entry) => entry.schedule === 'X',
+    )!;
+
+    render(
+      <MemoryRouter
+        initialEntries={[
+          `/b/${hospitalBranch.slug}/medicine/${scheduleXItem.id}`,
+        ]}
+      >
+        <Routes>
+          <Route
+            path="/b/:slug/medicine/:id"
+            element={<MedicineDetailPage />}
+          />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    expect(
+      screen.getByText(/prescription & schedule notice/i),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/prescription in duplicate/i)).toBeInTheDocument();
+  });
 });

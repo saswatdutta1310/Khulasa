@@ -1,7 +1,9 @@
+import { FileWarning } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
 import { DateStamp } from '@/components/DateStamp';
 import { ScheduleBadge } from '@/components/ScheduleBadge';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -12,6 +14,14 @@ import {
 } from '@/features/public/stockPricing';
 import { useBranch } from '@/hooks/useBranch';
 import { PublicLayout } from '@/layouts/PublicLayout';
+import type { DrugSchedule } from '@/lib/types';
+
+const SCHEDULE_NOTICE_KEY: Record<DrugSchedule, string> = {
+  H: 'policies.scheduleHBody',
+  H1: 'policies.scheduleH1Body',
+  X: 'policies.scheduleXBody',
+  OTC: 'medicineDetail.scheduleOtcBody',
+};
 
 export default function MedicineDetailPage() {
   const { i18n, t } = useTranslation('public');
@@ -185,6 +195,14 @@ export default function MedicineDetailPage() {
             </p>
           </CardContent>
         </Card>
+
+        <Alert>
+          <FileWarning aria-hidden="true" />
+          <AlertTitle>{t('medicineDetail.scheduleNoticeHeading')}</AlertTitle>
+          <AlertDescription>
+            {t(SCHEDULE_NOTICE_KEY[item.schedule])}
+          </AlertDescription>
+        </Alert>
 
         <div>
           <Button asChild variant="outline" size="sm">
