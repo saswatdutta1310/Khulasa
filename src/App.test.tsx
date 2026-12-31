@@ -26,8 +26,12 @@ describe('App', () => {
     );
 
     expect(
-      await screen.findByText(/UP-LKO-20F-SAMPLE-103/i, {}, { timeout: 5000 }),
-    ).toBeInTheDocument();
+      await screen.findAllByText(
+        /UP-LKO-20F-SAMPLE-103/i,
+        {},
+        { timeout: 5000 },
+      ),
+    ).not.toHaveLength(0);
   });
 
   it.each([

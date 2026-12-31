@@ -30,8 +30,9 @@ describe('CheckPage', () => {
     expect(
       screen.getByRole('heading', { name: /Counter check/i }),
     ).toBeInTheDocument();
+    // Licence number appears in both the licence card and footer; check the first occurrence
     expect(
-      screen.getByText(branch.licenses[0]!.licenseNumber),
+      screen.getAllByText(branch.licenses[0]!.licenseNumber)[0],
     ).toBeInTheDocument();
     expect(screen.getByText(branch.pharmacist.name)).toBeInTheDocument();
 

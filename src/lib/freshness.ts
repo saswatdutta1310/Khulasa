@@ -51,3 +51,30 @@ export function getDaysAgoFromIstDate(
   const utc2 = Date.UTC(y2, m2 - 1, d2);
   return Math.max(0, Math.round((utc2 - utc1) / 86_400_000));
 }
+
+export function formatDaysAgo(daysAgo: number): string {
+  if (!Number.isFinite(daysAgo) || daysAgo < 0) {
+    return '—';
+  }
+  if (daysAgo === 0) {
+    return 'Today';
+  }
+  if (daysAgo === 1) {
+    return '1 day ago';
+  }
+  if (daysAgo < 7) {
+    return `${daysAgo} days ago`;
+  }
+  const weeks = Math.floor(daysAgo / 7);
+  if (weeks === 1) {
+    return '1 week ago';
+  }
+  if (weeks < 4) {
+    return `${weeks} weeks ago`;
+  }
+  const months = Math.floor(daysAgo / 30);
+  if (months === 1) {
+    return '1 month ago';
+  }
+  return `${months} months ago`;
+}

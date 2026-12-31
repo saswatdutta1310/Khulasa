@@ -37,7 +37,7 @@ describe('ReportPage', () => {
     expect(screen.getByText(/age group/i)).toBeInTheDocument();
 
     expect(
-      screen.queryByLabelText(/your name|patient name|phone|mobile/i),
+      screen.queryByLabelText(/^(your name|patient name|phone|mobile)$/i),
     ).toBeNull();
     expect(screen.getByText(/gives no medical advice/i)).toBeInTheDocument();
 

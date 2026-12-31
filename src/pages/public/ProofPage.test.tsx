@@ -32,7 +32,8 @@ describe('ProofPage', () => {
 
     for (const license of hospitalBranch.licenses) {
       expect(screen.getByText(license.formType)).toBeInTheDocument();
-      expect(screen.getByText(license.licenseNumber)).toBeInTheDocument();
+      // Licence number appears in both the table and footer; check the first occurrence
+      expect(screen.getAllByText(license.licenseNumber)[0]).toBeInTheDocument();
     }
 
     expect(
