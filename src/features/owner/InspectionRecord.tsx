@@ -12,6 +12,7 @@ import {
 import { getFreshnessStatus, getIstDateFromDaysAgo } from '@/lib/freshness';
 import type { Branch } from '@/lib/types';
 import { validateStockBatch } from '@/lib/validation';
+import './inspection.css';
 
 export interface InspectionRecordProps {
   branch: Branch;
@@ -73,7 +74,7 @@ export function InspectionRecord({ branch }: InspectionRecordProps) {
   return (
     <article
       aria-label={`${branch.name} inspection record`}
-      className="mx-auto max-w-[210mm] space-y-5 rounded-xl border border-border bg-card p-6 text-card-foreground shadow-xs"
+      className="inspection-print-root mx-auto max-w-[210mm] space-y-5 rounded-xl border border-border bg-card p-6 text-card-foreground shadow-xs"
     >
       {/* Header */}
       <header className="border-b border-border pb-4">

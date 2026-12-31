@@ -1,0 +1,59 @@
+@page inspection-a4 {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color-scheme: light;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .inspection-print-root,
+  .inspection-print-root * {
+    visibility: visible !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .inspection-print-root {
+    page: inspection-a4;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 190mm;
+    max-width: 190mm;
+    margin: 0 auto !important;
+    padding: 12px 16px !important;
+    border-color: #d4d4d8 !important;
+    background: #ffffff !important;
+    color: #13251e !important;
+    box-shadow: none !important;
+    font-size: 11px !important;
+  }
+
+  .inspection-print-root section {
+    break-inside: avoid;
+  }
+
+  .inspection-print-root table {
+    font-size: 10.5px !important;
+  }
+
+  .inspection-print-root th,
+  .inspection-print-root td {
+    padding: 4px 8px !important;
+  }
+}

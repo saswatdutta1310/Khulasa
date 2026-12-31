@@ -87,4 +87,19 @@ describe('InspectionRecord', () => {
       /MRP \(INR\) must be a positive number/i,
     );
   });
+
+  it('marks the record as A4 print root and excludes the toolbar', () => {
+    render(
+      <MemoryRouter initialEntries={[`/b/${hospital.slug}/inspection`]}>
+        <Routes>
+          <Route path="/b/:slug/inspection" element={<InspectionPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    const record = screen.getByRole('article');
+    expect(record).toHaveClass('inspection-print-root');
+    const printBtn = screen.getByRole('button', { name: /print record/i });
+    expect(printBtn.closest('.inspection-print-root')).toBeNull();
+  });
 });
