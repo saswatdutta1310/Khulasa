@@ -1,38 +1,14 @@
 import { useTranslation } from 'react-i18next';
 import { ScheduleBadge } from '@/components/ScheduleBadge';
-import { Reveal } from '@/components/motion';
 import { PageHero } from '@/components/PageHero';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion';
 import { PublicLayout, Container } from '@/layouts/PublicLayout';
 import { getIstDateFromDaysAgo } from '@/lib/freshness';
-
-interface PolicySectionProps {
-  id: string;
-  heading: string;
-  children: React.ReactNode;
-  delay?: number;
-}
-
-function PolicySection({
-  id,
-  heading,
-  children,
-  delay = 0,
-}: PolicySectionProps) {
-  return (
-    <section id={id} className="scroll-mt-32">
-      <Reveal delay={delay}>
-        <article className="overflow-hidden rounded-3xl border border-rule bg-card shadow-card">
-          <h2 className="border-b border-rule px-6 py-5 font-mono text-[10px] tracking-[0.16em] text-leaf uppercase sm:px-8">
-            {heading}
-          </h2>
-          <div className="space-y-4 px-6 py-6 text-sm leading-relaxed text-pretty sm:px-8">
-            {children}
-          </div>
-        </article>
-      </Reveal>
-    </section>
-  );
-}
 
 export default function PoliciesPage() {
   const { t } = useTranslation('public');
@@ -79,102 +55,140 @@ export default function PoliciesPage() {
             </ul>
           </nav>
 
-          <div className="space-y-6 lg:col-span-9">
-            <PolicySection
-              id="disclaimer"
-              heading={t('policies.disclaimerHeading')}
+          {/* Every notice starts open: the register reads as a document first,
+              and collapses for someone scanning for one clause. */}
+          <div className="lg:col-span-9">
+            <Accordion
+              type="multiple"
+              defaultValue={sections.map((section) => section.id)}
+              className="space-y-4"
             >
-              <p>
-                {t('policies.disclaimerBody', {
-                  pharmacyName: t('policies.samplePharmacyName'),
-                  date: lastUpdated,
-                })}
-              </p>
-            </PolicySection>
-
-            <PolicySection
-              id="price-note"
-              heading={t('policies.priceNoteHeading')}
-              delay={0.04}
-            >
-              <p>{t('policies.priceNoteBody')}</p>
-            </PolicySection>
-
-            <PolicySection
-              id="schedules"
-              heading={t('policies.schedulesHeading')}
-              delay={0.08}
-            >
-              {(
-                [
-                  ['H', t('policies.scheduleHBody')],
-                  ['H1', t('policies.scheduleH1Body')],
-                  ['X', t('policies.scheduleXBody')],
-                ] as const
-              ).map(([schedule, body]) => (
-                <div
-                  key={schedule}
-                  className="space-y-2.5 border-b border-rule pb-4 last:border-b-0 last:pb-0"
-                >
-                  <ScheduleBadge schedule={schedule} />
-                  <p>{body}</p>
-                </div>
-              ))}
-            </PolicySection>
-
-            <PolicySection
-              id="privacy"
-              heading={t('policies.privacyHeading')}
-              delay={0.04}
-            >
-              <p>{t('policies.privacyBody')}</p>
-            </PolicySection>
-
-            <PolicySection
-              id="grievance"
-              heading={t('policies.grievanceHeading')}
-              delay={0.04}
-            >
-              <p>
-                {t('policies.grievanceBody', {
-                  name: t('policies.grievanceOfficerName'),
-                  designation: t('policies.grievanceOfficerDesignation'),
-                  email: t('policies.grievanceOfficerEmail'),
-                  phone: t('policies.grievanceOfficerPhone'),
-                  address: t('policies.grievanceOfficerAddress'),
-                })}
-              </p>
-            </PolicySection>
-
-            <PolicySection
-              id="adr"
-              heading={t('policies.adrHeading')}
-              delay={0.04}
-            >
-              <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
-                <p>{t('policies.adrBody')}</p>
-                <div
-                  role="img"
-                  aria-label={t('policies.pvpiQrSlotTitle')}
-                  className="flex min-h-32 w-full flex-col items-center justify-center rounded-2xl border border-dashed border-rule-strong bg-muted p-4 text-center md:w-56"
-                >
-                  <p className="font-mono text-[10px] tracking-[0.12em] uppercase">
-                    {t('policies.pvpiQrSlotTitle')}
+              <AccordionItem
+                id="disclaimer"
+                value="disclaimer"
+                className="scroll-mt-32"
+              >
+                <AccordionTrigger>
+                  {t('policies.disclaimerHeading')}
+                </AccordionTrigger>
+                <AccordionContent>
+                  <p>
+                    {t('policies.disclaimerBody', {
+                      pharmacyName: t('policies.samplePharmacyName'),
+                      date: lastUpdated,
+                    })}
                   </p>
-                  <p className="mt-2 text-xs text-muted-foreground">
-                    {t('policies.pvpiQrSlotBody')}
-                  </p>
-                </div>
-              </div>
-            </PolicySection>
+                </AccordionContent>
+              </AccordionItem>
 
-            <PolicySection
-              id="accessibility"
-              heading={t('policies.accessibilityHeading')}
-              delay={0.04}
-            >
-              <p>{t('policies.accessibilityBody')}</p>
-            </PolicySection>
+              <AccordionItem
+                id="price-note"
+                value="price-note"
+                className="scroll-mt-32"
+              >
+                <AccordionTrigger>
+                  {t('policies.priceNoteHeading')}
+                </AccordionTrigger>
+                <AccordionContent>
+                  <p>{t('policies.priceNoteBody')}</p>
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem
+                id="schedules"
+                value="schedules"
+                className="scroll-mt-32"
+              >
+                <AccordionTrigger>
+                  {t('policies.schedulesHeading')}
+                </AccordionTrigger>
+                <AccordionContent>
+                  {(
+                    [
+                      ['H', t('policies.scheduleHBody')],
+                      ['H1', t('policies.scheduleH1Body')],
+                      ['X', t('policies.scheduleXBody')],
+                    ] as const
+                  ).map(([schedule, body]) => (
+                    <div
+                      key={schedule}
+                      className="space-y-2.5 border-b border-rule pb-4 last:border-b-0 last:pb-0"
+                    >
+                      <ScheduleBadge schedule={schedule} />
+                      <p>{body}</p>
+                    </div>
+                  ))}
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem
+                id="privacy"
+                value="privacy"
+                className="scroll-mt-32"
+              >
+                <AccordionTrigger>
+                  {t('policies.privacyHeading')}
+                </AccordionTrigger>
+                <AccordionContent>
+                  <p>{t('policies.privacyBody')}</p>
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem
+                id="grievance"
+                value="grievance"
+                className="scroll-mt-32"
+              >
+                <AccordionTrigger>
+                  {t('policies.grievanceHeading')}
+                </AccordionTrigger>
+                <AccordionContent>
+                  <p>
+                    {t('policies.grievanceBody', {
+                      name: t('policies.grievanceOfficerName'),
+                      designation: t('policies.grievanceOfficerDesignation'),
+                      email: t('policies.grievanceOfficerEmail'),
+                      phone: t('policies.grievanceOfficerPhone'),
+                      address: t('policies.grievanceOfficerAddress'),
+                    })}
+                  </p>
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem id="adr" value="adr" className="scroll-mt-32">
+                <AccordionTrigger>{t('policies.adrHeading')}</AccordionTrigger>
+                <AccordionContent>
+                  <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
+                    <p>{t('policies.adrBody')}</p>
+                    <div
+                      role="img"
+                      aria-label={t('policies.pvpiQrSlotTitle')}
+                      className="flex min-h-32 w-full flex-col items-center justify-center rounded-2xl border border-dashed border-rule-strong bg-muted p-4 text-center md:w-56"
+                    >
+                      <p className="font-mono text-[10px] tracking-[0.12em] uppercase">
+                        {t('policies.pvpiQrSlotTitle')}
+                      </p>
+                      <p className="mt-2 text-xs text-muted-foreground">
+                        {t('policies.pvpiQrSlotBody')}
+                      </p>
+                    </div>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem
+                id="accessibility"
+                value="accessibility"
+                className="scroll-mt-32"
+              >
+                <AccordionTrigger>
+                  {t('policies.accessibilityHeading')}
+                </AccordionTrigger>
+                <AccordionContent>
+                  <p>{t('policies.accessibilityBody')}</p>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
           </div>
         </div>
       </Container>
