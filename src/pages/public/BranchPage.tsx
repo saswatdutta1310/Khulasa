@@ -1,15 +1,41 @@
 import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
+import { getBranchBySlug } from '@/data/branches';
+import { BranchSummary } from '@/features/public/BranchSummary';
 import { PublicLayout } from '@/layouts/PublicLayout';
 
 export default function BranchPage() {
-  const { t } = useTranslation('public');
-  const { slug } = useParams();
+  const { i18n, t } = useTranslation('public');
+  const { slug = '' } = useParams();
+  const branch = getBranchBySlug(slug);
+
+  if (!branch) {
+    return (
+      <PublicLayout>
+        <section className="space-y-4 rounded-lg border border-border bg-card p-6">
+          <h1 className="text-xl font-semibold text-foreground">
+            {t('branchLanding.notFoundHeading')}
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            {t('branchLanding.notFoundBody')}
+          </p>
+          <Button asChild variant="outline">
+            <Link to="/">{t('branchLanding.backToDirectory')}</Link>
+          </Button>
+        </section>
+      </PublicLayout>
+    );
+  }
+
+  const isHindi = (i18n.resolvedLanguage ?? i18n.language).startsWith('hi');
+  const branchName = isHindi ? branch.nameHi : branch.name;
+
   return (
-    <PublicLayout branchSlug={slug}>
-      <section className="py-2">
-        {t('branchTitle')}: {slug}
-      </section>
+    <PublicLayout branchSlug={branch.slug} branchName={branchName}>
+      <div className="space-y-6">
+        <BranchSummary branch={branch} />
+      </div>
     </PublicLayout>
   );
 }

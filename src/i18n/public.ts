@@ -65,6 +65,17 @@ export const publicTranslations = {
         overdue: 'Overdue',
       },
     },
+    branchLanding: {
+      notFoundHeading: 'Branch register not found',
+      notFoundBody:
+        'No sample pharmacy register matches this address. Return to the directory to choose a branch.',
+      backToDirectory: 'Back to directory',
+      type: {
+        hospital: 'Hospital Pharmacy',
+        retail: 'Retail Medical Store',
+      },
+      pinLabel: 'PIN',
+    },
   },
   hi: {
     sampleDataRibbon: 'नमूना डेटा — केवल प्रदर्शन के लिए',
@@ -131,6 +142,17 @@ export const publicTranslations = {
         due: 'देय',
         overdue: 'अतिदेय',
       },
+    },
+    branchLanding: {
+      notFoundHeading: 'शाखा रजिस्टर नहीं मिला',
+      notFoundBody:
+        'इस पते से कोई नमूना फ़ार्मेसी रजिस्टर मेल नहीं खाता। शाखा चुनने के लिए निर्देशिका पर लौटें।',
+      backToDirectory: 'निर्देशिका पर लौटें',
+      type: {
+        hospital: 'अस्पताल फ़ार्मेसी',
+        retail: 'खुदरा मेडिकल स्टोर',
+      },
+      pinLabel: 'पिन',
     },
   },
 } as const;
