@@ -190,4 +190,134 @@ describe('ConsolePage', () => {
       screen.getByText(/price changes approved: 2 of 2/i),
     ).toBeInTheDocument();
   });
+
+  it('blocks export while validation errors remain', () => {
+    render(
+      <MemoryRouter>
+        <ConsolePage />
+      </MemoryRouter>,
+    );
+
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: /load sample csv \(with mistakes\)/i,
+      }),
+    );
+
+    expect(
+      screen.getByText(/export blocked: resolve 2 row error\(s\) first/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /download public json/i }),
+    ).toBeDisabled();
+    expect(
+      screen.getByRole('button', { name: /publish to branch \(simulated\)/i }),
+    ).toBeDisabled();
+  });
+
+  it('blocks export until every price change is approved, then downloads public JSON and allows simulated publish', async () => {
+    render(
+      <MemoryRouter>
+        <ConsolePage />
+      </MemoryRouter>,
+    );
+
+    const csvWithTwoPriceChanges = [
+      'Generic Name,Brand,Strength,Form,Schedule,Status,MRP,Unit,Cost Price',
+      'Paracetamol,SampleDol 500,500 mg,Tablet,OTC,in_stock,22,strip of 15,12',
+      'Metformin,SampleFormin 500,500 mg,Tablet,H,low_stock,48,strip of 20,30',
+    ].join('\n');
+
+    const file = new File([csvWithTwoPriceChanges], 'valid-prices.csv', {
+      type: 'text/csv',
+    });
+    const dropZone = screen
+      .getByText(/drag and drop a stock csv file here/i)
+      .closest('div') as HTMLElement;
+
+    fireEvent.drop(dropZone, {
+      dataTransfer: {
+        files: [file],
+      },
+    });
+
+    await waitFor(() => {
+      expect(
+        screen.getByText(
+          /export blocked: approve 2 remaining price change\(s\) first/i,
+        ),
+      ).toBeInTheDocument();
+    });
+
+    const downloadButton = screen.getByRole('button', {
+      name: /download public json/i,
+    });
+    const publishButton = screen.getByRole('button', {
+      name: /publish to branch \(simulated\)/i,
+    });
+
+    expect(downloadButton).toBeDisabled();
+    expect(publishButton).toBeDisabled();
+
+    // Approve first price change: still blocked
+    fireEvent.click(
+      screen.getByRole('checkbox', {
+        name: /approve price change for paracetamol/i,
+      }),
+    );
+
+    expect(
+      screen.getByText(
+        /export blocked: approve 1 remaining price change\(s\) first/i,
+      ),
+    ).toBeInTheDocument();
+    expect(downloadButton).toBeDisabled();
+    expect(publishButton).toBeDisabled();
+
+    // Approve second price change: unblocked
+    fireEvent.click(
+      screen.getByRole('checkbox', {
+        name: /approve price change for metformin/i,
+      }),
+    );
+
+    expect(downloadButton).toBeEnabled();
+    expect(publishButton).toBeEnabled();
+
+    let downloadedBlob: Blob | null = null;
+    const createObjectURL = vi.fn((blob: Blob) => {
+      downloadedBlob = blob;
+      return 'blob:mock-url';
+    });
+    const revokeObjectURL = vi.fn();
+    Object.assign(URL, { createObjectURL, revokeObjectURL });
+    const anchorClickSpy = vi
+      .spyOn(HTMLAnchorElement.prototype, 'click')
+      .mockImplementation(() => {});
+
+    fireEvent.click(downloadButton);
+
+    expect(createObjectURL).toHaveBeenCalledTimes(1);
+    expect(revokeObjectURL).toHaveBeenCalledWith('blob:mock-url');
+    expect(downloadedBlob).not.toBeNull();
+
+    const jsonText = await downloadedBlob!.text();
+    const parsed = JSON.parse(jsonText) as {
+      branchSlug: string;
+      sampleDataNotice: string;
+      stock: Array<Record<string, unknown>>;
+    };
+    expect(parsed.branchSlug).toBe('gomti-hospital-pharmacy');
+    expect(parsed.sampleDataNotice).toMatch(/sample data/i);
+    expect(parsed.stock).toHaveLength(2);
+    expect(parsed.stock[0]).not.toHaveProperty('Cost Price');
+
+    anchorClickSpy.mockRestore();
+
+    // Simulated publish button
+    fireEvent.click(publishButton);
+    expect(
+      screen.getByText(/simulated publish complete for gomti care hospital/i),
+    ).toBeInTheDocument();
+  });
 });
