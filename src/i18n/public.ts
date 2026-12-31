@@ -200,6 +200,14 @@ export const publicTranslations = {
       pvpiQrSlotBody:
         'Place the official IPC PvPI QR image here at the counter or in production. Never generate a look-alike code.',
     },
+    notFound: {
+      codeLabel: '404',
+      description:
+        'This address does not match any disclosure page or sample branch register. Check the link or choose one of the options below.',
+      backToDirectory: 'Back to directory',
+      viewPolicies: 'View disclosure policies',
+      sampleBranchesHeading: 'Sample branch registers',
+    },
   },
   hi: {
     sampleDataRibbon: 'नमूना डेटा — केवल प्रदर्शन के लिए',
@@ -400,6 +408,14 @@ export const publicTranslations = {
       pvpiQrSlotTitle: 'आधिकारिक PvPI QR छवि स्थान (IPC)',
       pvpiQrSlotBody:
         'यहाँ आधिकारिक IPC PvPI QR छवि लगाएँ। कभी भी मिलता-जुलता कोड न बनाएँ।',
+    },
+    notFound: {
+      codeLabel: '404',
+      description:
+        'यह पता किसी प्रकटीकरण पृष्ठ या नमूना शाखा रजिस्टर से मेल नहीं खाता। लिंक की जाँच करें या नीचे दिए विकल्पों में से चुनें।',
+      backToDirectory: 'निर्देशिका पर लौटें',
+      viewPolicies: 'प्रकटीकरण नीतियाँ देखें',
+      sampleBranchesHeading: 'नमूना शाखा रजिस्टर',
     },
   },
 } as const;
