@@ -132,6 +132,7 @@ export const publicTranslations = {
       availabilityLabel: 'Availability',
       allAvailability: 'All availability',
       clearFilters: 'Clear filters',
+      downloadCsv: 'Download CSV',
     },
   },
   hi: {
@@ -267,6 +268,7 @@ export const publicTranslations = {
       availabilityLabel: 'उपलब्धता',
       allAvailability: 'सभी उपलब्धता',
       clearFilters: 'फ़िल्टर साफ़ करें',
+      downloadCsv: 'CSV डाउनलोड करें',
     },
   },
 } as const;

@@ -10,7 +10,7 @@ import {
   tableFeatures,
   useTable,
 } from '@tanstack/react-table';
-import { FileWarning, Search, X } from 'lucide-react';
+import { Download, FileWarning, Search, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ScheduleBadge } from '@/components/ScheduleBadge';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -34,6 +34,7 @@ import type {
   MedicineStockItem,
   StockStatus,
 } from '@/lib/types';
+import { downloadStockCsv } from './stockCsv';
 import {
   formatInr,
   getHospitalPrices,
@@ -327,17 +328,35 @@ export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
           })}
         </div>
 
-        {hasActiveFilters ? (
+        <div className="flex flex-wrap items-center gap-2">
+          {hasActiveFilters ? (
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={clearAllFilters}
+            >
+              <X className="size-3.5" aria-hidden="true" />
+              {t('stock.clearFilters')}
+            </Button>
+          ) : null}
+
           <Button
             type="button"
-            variant="ghost"
+            variant="outline"
             size="sm"
-            onClick={clearAllFilters}
+            disabled={rows.length === 0}
+            onClick={() =>
+              downloadStockCsv(
+                branch,
+                rows.map((row) => row.original),
+              )
+            }
           >
-            <X className="size-3.5" aria-hidden="true" />
-            {t('stock.clearFilters')}
+            <Download className="size-3.5" aria-hidden="true" />
+            {t('stock.downloadCsv')}
           </Button>
-        ) : null}
+        </div>
       </div>
 
       <div className="hidden rounded-lg border border-border bg-card md:block">

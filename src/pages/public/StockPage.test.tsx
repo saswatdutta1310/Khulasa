@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { SAMPLE_BRANCHES } from '@/data/branches';
 import i18n from '@/i18n';
 import StockPage from './StockPage';
@@ -123,6 +123,29 @@ describe('StockPage', () => {
     });
     expect(allPtrHeaders).toHaveLength(1);
     expect(screen.queryByText('₹22.00')).not.toBeInTheDocument();
+  });
+
+  it('exports visible rows as CSV when clicking Download CSV', () => {
+    const createObjectURL = vi
+      .spyOn(URL, 'createObjectURL')
+      .mockReturnValue('blob:mock-url');
+    const revokeObjectURL = vi
+      .spyOn(URL, 'revokeObjectURL')
+      .mockImplementation(() => {});
+    const clickSpy = vi
+      .spyOn(HTMLAnchorElement.prototype, 'click')
+      .mockImplementation(() => {});
+
+    renderStockPage(hospitalBranch.slug);
+    fireEvent.click(screen.getByRole('button', { name: /download csv/i }));
+
+    expect(createObjectURL).toHaveBeenCalledTimes(1);
+    expect(clickSpy).toHaveBeenCalledTimes(1);
+    expect(revokeObjectURL).toHaveBeenCalledWith('blob:mock-url');
+
+    createObjectURL.mockRestore();
+    revokeObjectURL.mockRestore();
+    clickSpy.mockRestore();
   });
 
   it('renders a not-found notice for an unknown branch slug', () => {
