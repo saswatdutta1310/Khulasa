@@ -94,6 +94,11 @@ export const publicTranslations = {
       registrationLabel: 'Reg. No.',
       onDuty: 'On duty',
       offDuty: 'Off duty',
+      enquiryHeading: 'Counter enquiry contact',
+      notForOrders: 'Not for orders',
+      grievanceHeading: 'Grievance & ADR reporting',
+      reportGrievance: 'Report side effect or grievance',
+      grievancePolicy: 'Disclosure policy',
     },
   },
   hi: {
@@ -191,6 +196,11 @@ export const publicTranslations = {
       registrationLabel: 'पंजीकरण सं.',
       onDuty: 'ड्यूटी पर',
       offDuty: 'ड्यूटी पर नहीं',
+      enquiryHeading: 'काउंटर पूछताछ संपर्क',
+      notForOrders: 'ऑर्डर के लिए नहीं',
+      grievanceHeading: 'शिकायत और एडीआर रिपोर्टिंग',
+      reportGrievance: 'दुष्प्रभाव या शिकायत दर्ज करें',
+      grievancePolicy: 'प्रकटीकरण नीति',
     },
   },
 } as const;

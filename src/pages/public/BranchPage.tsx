@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { getBranchBySlug } from '@/data/branches';
 import { BranchOpenActions } from '@/features/public/BranchOpenActions';
 import { BranchSummary } from '@/features/public/BranchSummary';
+import { ContactGrievanceStrip } from '@/features/public/ContactGrievanceStrip';
 import { LicenceCard } from '@/features/public/LicenceCard';
 import { PharmacistCard } from '@/features/public/PharmacistCard';
 import { PublicLayout } from '@/layouts/PublicLayout';
@@ -39,8 +40,11 @@ export default function BranchPage() {
       <div className="space-y-6">
         <BranchSummary branch={branch} />
         <BranchOpenActions branch={branch} />
-        <LicenceCard branchSlug={branch.slug} licenses={branch.licenses} />
-        <PharmacistCard pharmacist={branch.pharmacist} />
+        <div className="grid gap-6 md:grid-cols-2">
+          <LicenceCard branchSlug={branch.slug} licenses={branch.licenses} />
+          <PharmacistCard pharmacist={branch.pharmacist} />
+        </div>
+        <ContactGrievanceStrip branchSlug={branch.slug} phone={branch.phone} />
       </div>
     </PublicLayout>
   );
