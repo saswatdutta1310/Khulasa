@@ -33,7 +33,7 @@ export function HomePhonePreview({ branch, now }: HomePhonePreviewProps) {
   return (
     <aside
       aria-label={t('home.phonePreviewLabel')}
-      className="mx-auto w-full max-w-[360px]"
+      className="mx-auto w-full max-w-[360px] lg:mx-0"
     >
       <div className="mb-2 flex items-center justify-between px-1 text-xs font-medium text-muted-foreground">
         <span>{t('home.phonePreviewLabel')}</span>
