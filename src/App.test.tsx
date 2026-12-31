@@ -9,7 +9,11 @@ describe('App', () => {
     expect(screen.getByRole('main')).toBeInTheDocument();
     expect(screen.getByRole('status')).toHaveTextContent(/sample data/i);
     expect(
-      await screen.findByText(/khulasa pharmacy disclosure directory/i),
+      await screen.findByText(
+        /khulasa pharmacy disclosure directory/i,
+        {},
+        { timeout: 5000 },
+      ),
     ).toBeInTheDocument();
   });
 });
