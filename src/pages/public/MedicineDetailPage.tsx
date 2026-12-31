@@ -1,0 +1,173 @@
+import { useTranslation } from 'react-i18next';
+import { Link, useParams } from 'react-router-dom';
+import { DateStamp } from '@/components/DateStamp';
+import { ScheduleBadge } from '@/components/ScheduleBadge';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { getHospitalPrices, formatInr } from '@/features/public/stockPricing';
+import { useBranch } from '@/hooks/useBranch';
+import { PublicLayout } from '@/layouts/PublicLayout';
+
+export default function MedicineDetailPage() {
+  const { i18n, t } = useTranslation('public');
+  const { slug = '', id = '' } = useParams();
+  const branch = useBranch(slug);
+
+  if (!branch) {
+    return (
+      <PublicLayout>
+        <section className="space-y-4 rounded-lg border border-border bg-card p-6">
+          <h1 className="text-xl font-semibold text-foreground">
+            {t('branchLanding.notFoundHeading')}
+          </h1>
+          <Button asChild variant="outline">
+            <Link to="/">{t('branchLanding.backToDirectory')}</Link>
+          </Button>
+        </section>
+      </PublicLayout>
+    );
+  }
+
+  const isHindi = (i18n.resolvedLanguage ?? i18n.language).startsWith('hi');
+  const branchName = isHindi ? branch.nameHi : branch.name;
+  const item = branch.stock.find((entry) => entry.id === id);
+
+  if (!item) {
+    return (
+      <PublicLayout branchSlug={branch.slug} branchName={branchName}>
+        <section className="space-y-4 rounded-lg border border-border bg-card p-6">
+          <h1 className="text-xl font-semibold text-foreground">
+            {t('stock.empty')}
+          </h1>
+          <Button asChild variant="outline">
+            <Link to={`/b/${branch.slug}/stock`}>{t('nav.stock')}</Link>
+          </Button>
+        </section>
+      </PublicLayout>
+    );
+  }
+
+  const isHospital = branch.type === 'hospital';
+  const prices = isHospital ? getHospitalPrices(item) : null;
+
+  return (
+    <PublicLayout branchSlug={branch.slug} branchName={branchName}>
+      <div className="space-y-6">
+        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
+          <div className="space-y-1">
+            <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+              {item.brandName}
+            </h1>
+            <p className="text-sm text-muted-foreground">{item.genericName}</p>
+          </div>
+          <DateStamp daysAgo={item.updatedDaysAgo} size="sm" />
+        </header>
+
+        <Card>
+          <CardHeader className="border-b border-border pb-4">
+            <CardTitle className="flex flex-wrap items-center gap-2 text-base">
+              <ScheduleBadge schedule={item.schedule} />
+              <Badge variant="outline">
+                {t(`stock.status.${item.status}`)}
+              </Badge>
+              {item.category ? (
+                <Badge variant="secondary">{item.category}</Badge>
+              ) : null}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="pt-5">
+            <dl className="grid gap-4 text-sm sm:grid-cols-2">
+              <div>
+                <dt className="text-xs text-muted-foreground">
+                  {t('stock.columns.generic')}
+                </dt>
+                <dd className="font-medium text-foreground">
+                  {item.genericName}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs text-muted-foreground">
+                  {t('stock.columns.brand')}
+                </dt>
+                <dd className="font-medium text-foreground">
+                  {item.brandName}
+                </dd>
+              </div>
+              {item.composition ? (
+                <div>
+                  <dt className="text-xs text-muted-foreground">Composition</dt>
+                  <dd className="text-foreground">{item.composition}</dd>
+                </div>
+              ) : null}
+              {item.manufacturer ? (
+                <div>
+                  <dt className="text-xs text-muted-foreground">
+                    Manufacturer
+                  </dt>
+                  <dd className="text-foreground">{item.manufacturer}</dd>
+                </div>
+              ) : null}
+              <div>
+                <dt className="text-xs text-muted-foreground">Strength</dt>
+                <dd className="text-foreground">{item.strength}</dd>
+              </div>
+              <div>
+                <dt className="text-xs text-muted-foreground">
+                  {t('stock.columns.form')}
+                </dt>
+                <dd className="text-foreground">{item.form}</dd>
+              </div>
+              <div>
+                <dt className="text-xs text-muted-foreground">Pack</dt>
+                <dd className="text-foreground">{item.pack ?? item.unit}</dd>
+              </div>
+              <div>
+                <dt className="text-xs text-muted-foreground">
+                  {t('stock.columns.mrp')}
+                </dt>
+                <dd className="font-mono tabular-nums">
+                  {formatInr(item.mrpInr)}
+                </dd>
+              </div>
+              {prices ? (
+                <>
+                  <div>
+                    <dt className="text-xs text-muted-foreground">
+                      {t('stock.columns.ptr')}
+                    </dt>
+                    <dd className="font-mono tabular-nums">
+                      {formatInr(prices.ptrInr)}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs text-muted-foreground">
+                      {t('stock.columns.ptc')}
+                    </dt>
+                    <dd className="font-mono tabular-nums">
+                      {formatInr(prices.ptcInr)}
+                    </dd>
+                  </div>
+                  {item.priceUnit ? (
+                    <div>
+                      <dt className="text-xs text-muted-foreground">
+                        Price unit
+                      </dt>
+                      <dd className="text-foreground">{item.priceUnit}</dd>
+                    </div>
+                  ) : null}
+                </>
+              ) : null}
+            </dl>
+          </CardContent>
+        </Card>
+
+        <div>
+          <Button asChild variant="outline" size="sm">
+            <Link to={`/b/${branch.slug}/stock`}>{t('nav.stock')}</Link>
+          </Button>
+        </div>
+      </div>
+    </PublicLayout>
+  );
+}
