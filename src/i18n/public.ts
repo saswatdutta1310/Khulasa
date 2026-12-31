@@ -7,9 +7,7 @@ export const publicTranslations = {
     homeTitle: 'Khulasa Pharmacy Disclosure Directory',
     branchTitle: 'Branch Disclosure',
     stockTitle: 'Stock Availability',
-    proofTitle: 'Proof & Licenses',
     policiesTitle: 'Disclosure Policies',
-    checkTitle: 'Prescription & Schedule Check',
     notFoundTitle: 'Page Not Found',
     nav: {
       mainLabel: 'Primary navigation',
@@ -340,60 +338,6 @@ export const publicTranslations = {
       inspectionLinkTitle: 'Inspection file',
       inspectionLinkDesc: 'Disclosed licences, pharmacist, and update log',
     },
-    check: {
-      heading: 'Counter check',
-      subtitle:
-        'Compare what is displayed at the counter with this page. Your answers stay on this screen and are not saved.',
-      stepLabel: 'Step {{number}} of 3',
-      step1Title: 'Does the licence number on the wall match?',
-      step1Hint:
-        'Compare the Form 20 / 21 licence number displayed on the wall with the disclosed number below.',
-      step2Title: 'Is the pharmacist shown here present or on duty?',
-      step2Hint:
-        'Check whether the registered pharmacist named below is present at the counter or listed on duty.',
-      step3Title: 'Is the date stamp recent?',
-      step3Hint:
-        'Check the last-updated date shown on this disclosure ({{date}}).',
-      options: {
-        yes: 'Yes, matches',
-        no: 'No, mismatch',
-        unsure: 'Not visible / unsure',
-        pharmacistYes: 'Yes, present',
-        pharmacistNo: 'No, not present',
-        recentYes: 'Yes, recent',
-        recentNo: 'No, outdated',
-      },
-      notAnswered: 'Not answered yet',
-      summaryHeading: 'Summary of your check',
-      summaryNote:
-        'This summary is shown only for your reference and is not saved or scored.',
-      summaryLicenceLabel: 'Licence number on wall',
-      summaryPharmacistLabel: 'Pharmacist on duty',
-      summaryDateLabel: 'Date stamp',
-      allMatchedNote:
-        'All three items matched what you saw at the counter. No further action is needed.',
-      grievanceHeading: 'Grievance contact for a mismatch',
-      grievanceNote:
-        'If something did not match or was unclear, you can contact the branch or the Grievance Officer below. You can edit the message before sending or copying it.',
-      messageLabel: 'Prefilled message (editable)',
-      copyMessage: 'Copy message',
-      copiedMessage: 'Copied',
-      resetMessage: 'Reset message',
-      prefillIntro:
-        'Counter check note for {{branchName}} (disclosure dated {{date}}):',
-      prefillLicenceMismatch:
-        '- The licence number on the wall did not match the disclosed number.',
-      prefillLicenceUnsure:
-        '- The licence number on the wall was not visible or could not be confirmed.',
-      prefillPharmacistMismatch:
-        '- The named pharmacist was not present or on duty at the counter.',
-      prefillPharmacistUnsure:
-        '- Pharmacist presence at the counter could not be confirmed.',
-      prefillDateMismatch:
-        '- The date stamp on the disclosure appeared outdated.',
-      prefillDateUnsure: '- The date stamp could not be confirmed.',
-      prefillOutro: 'Please review and share an update.',
-    },
   },
   hi: {
     sampleDataRibbon: 'नमूना डेटा — केवल प्रदर्शन के लिए',
@@ -403,9 +347,7 @@ export const publicTranslations = {
     homeTitle: 'खुलासा फ़ार्मेसी प्रकटीकरण निर्देशिका',
     branchTitle: 'शाखा प्रकटीकरण',
     stockTitle: 'स्टॉक उपलब्धता',
-    proofTitle: 'प्रमाण और लाइसेंस',
     policiesTitle: 'प्रकटीकरण नीतियाँ',
-    checkTitle: 'पर्ची और अनुसूची जाँच',
     notFoundTitle: 'पृष्ठ नहीं मिला',
     nav: {
       mainLabel: 'मुख्य नेविगेशन',
@@ -731,58 +673,6 @@ export const publicTranslations = {
       posterLinkDesc: 'चयनित शाखा के लिए प्रिंट करने योग्य काउंटर शीट',
       inspectionLinkTitle: 'निरीक्षण फ़ाइल',
       inspectionLinkDesc: 'प्रकट लाइसेंस, फ़ार्मासिस्ट और अपडेट लॉग',
-    },
-    check: {
-      heading: 'काउंटर जाँच',
-      subtitle:
-        'काउंटर पर प्रदर्शित जानकारी की इस पृष्ठ से तुलना करें। आपके उत्तर केवल इसी स्क्रीन पर रहते हैं और सहेजे नहीं जाते।',
-      stepLabel: 'चरण {{number}} / 3',
-      step1Title: 'क्या दीवार पर लिखा लाइसेंस नंबर मेल खाता है?',
-      step1Hint:
-        'दीवार पर प्रदर्शित फ़ॉर्म 20 / 21 लाइसेंस संख्या की नीचे दिए नंबर से तुलना करें।',
-      step2Title: 'क्या यहाँ दिखाए गए फ़ार्मासिस्ट मौजूद या ड्यूटी पर हैं?',
-      step2Hint:
-        'जाँचें कि नीचे नामित पंजीकृत फ़ार्मासिस्ट काउंटर पर मौजूद हैं या ड्यूटी पर दर्ज हैं।',
-      step3Title: 'क्या दिनांक मुहर हाल की है?',
-      step3Hint: 'इस प्रकटीकरण पर दिखाई गई अंतिम अपडेट तिथि ({{date}}) देखें।',
-      options: {
-        yes: 'हाँ, मेल खाता है',
-        no: 'नहीं, अंतर है',
-        unsure: 'दिखाई नहीं दे रहा / अनिश्चित',
-        pharmacistYes: 'हाँ, मौजूद हैं',
-        pharmacistNo: 'नहीं, मौजूद नहीं हैं',
-        recentYes: 'हाँ, हाल की है',
-        recentNo: 'नहीं, पुरानी है',
-      },
-      notAnswered: 'अभी उत्तर नहीं दिया गया',
-      summaryHeading: 'आपकी जाँच का सारांश',
-      summaryNote:
-        'यह सारांश केवल आपकी जानकारी के लिए है; इसे सहेजा नहीं जाता और न ही कोई स्कोर दिया जाता है।',
-      summaryLicenceLabel: 'दीवार पर लाइसेंस नंबर',
-      summaryPharmacistLabel: 'ड्यूटी पर फ़ार्मासिस्ट',
-      summaryDateLabel: 'दिनांक मुहर',
-      allMatchedNote:
-        'काउंटर पर देखी गई तीनों बातें मेल खाती हैं। किसी अन्य कार्रवाई की आवश्यकता नहीं है।',
-      grievanceHeading: 'अंतर होने पर शिकायत संपर्क',
-      grievanceNote:
-        'यदि कोई जानकारी मेल नहीं खाती या स्पष्ट नहीं है, तो आप नीचे दिए शाखा या शिकायत अधिकारी के संपर्क पर बात कर सकते हैं। भेजने या कॉपी करने से पहले आप संदेश संपादित कर सकते हैं।',
-      messageLabel: 'पहले से भरा संदेश (संपादन योग्य)',
-      copyMessage: 'संदेश कॉपी करें',
-      copiedMessage: 'कॉपी हो गया',
-      resetMessage: 'संदेश रीसेट करें',
-      prefillIntro:
-        '{{branchName}} के लिए काउंटर जाँच नोट (प्रकटीकरण तिथि {{date}}):',
-      prefillLicenceMismatch:
-        '- दीवार पर लिखा लाइसेंस नंबर प्रकट नंबर से मेल नहीं खाया।',
-      prefillLicenceUnsure:
-        '- दीवार पर लाइसेंस नंबर दिखाई नहीं दिया या पुष्टि नहीं हो सकी।',
-      prefillPharmacistMismatch:
-        '- नामित फ़ार्मासिस्ट काउंटर पर मौजूद या ड्यूटी पर नहीं थे।',
-      prefillPharmacistUnsure:
-        '- काउंटर पर फ़ार्मासिस्ट की उपस्थिति की पुष्टि नहीं हो सकी।',
-      prefillDateMismatch: '- प्रकटीकरण पर दिनांक मुहर पुरानी प्रतीत हुई।',
-      prefillDateUnsure: '- दिनांक मुहर की पुष्टि नहीं हो सकी।',
-      prefillOutro: 'कृपया इसकी समीक्षा करें और अद्यतन जानकारी साझा करें।',
     },
   },
 } as const;

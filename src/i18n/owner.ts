@@ -1,10 +1,6 @@
 export const ownerTranslations = {
   en: {
-    updatesTitle: 'Stock & Hours Updates',
     posterTitle: 'Printable Branch Poster',
-    inspectionTitle: 'Inspection Readiness',
-    consoleTitle: 'Owner Console',
-    reportTitle: 'Adverse Drug Reaction Report',
     poster: {
       toolbarTitle: 'Counter QR Poster',
       toolbarSubtitle:
@@ -34,91 +30,6 @@ export const ownerTranslations = {
       ptcBadge: 'PTC',
       disclaimer:
         'Informational disclosure only. No online ordering, discounts, or therapeutic claims.',
-    },
-    inspection: {
-      toolbarTitle: 'Inspection Readiness Record',
-      toolbarSubtitle:
-        'Printable summary of licences, pharmacist, recent updates, and open validation issues.',
-      printButton: 'Print Record',
-      backToConsole: 'Owner Console',
-      viewBranchPage: 'View Public Page',
-      branchNotFound: 'Branch not found',
-      branchNotFoundHint:
-        'Select a sample branch from the owner console to view its inspection record.',
-      preparedByNotice:
-        'Prepared by the pharmacy as a self-declared demonstration record. This site is not government-approved and does not guarantee regulatory compliance.',
-      sampleNotice: 'Sample data — demonstration only',
-      lastUpdatedLabel: 'Last updated',
-      freshnessLabel: 'Freshness',
-      freshnessCurrent: 'Current',
-      freshnessDue: 'Due',
-      freshnessOverdue: 'Overdue',
-      licencesHeading: 'Licences',
-      formTypeLabel: 'Form',
-      licenceNumberLabel: 'Licence Number',
-      validUntilLabel: 'Valid Until',
-      statusLabel: 'Status',
-      statusActive: 'Active',
-      statusRenewalPending: 'Renewal Pending',
-      pharmacistHeading: 'Registered Pharmacist',
-      pharmacistNameLabel: 'Name',
-      registrationLabel: 'Registration No.',
-      qualificationLabel: 'Qualification',
-      dutyStatusLabel: 'Duty Status',
-      onDuty: 'On Duty',
-      offDuty: 'Off Duty',
-      updatesHeading: 'Recent Updates (Last 12)',
-      noUpdates: 'No recent updates recorded.',
-      openIssuesHeading: 'Open Validation Issues',
-      noOpenIssues: 'No open validation issues found.',
-      stockValidationLabel: 'Stock validation',
-      overdueIssue:
-        'Branch disclosure is overdue (more than 10 days since last update).',
-      renewalIssue:
-        'Licence renewal pending for {{formType}} ({{licenceNumber}}).',
-      pharmacistOffDutyIssue:
-        'Registered pharmacist is currently marked off duty.',
-      historyCodeLabel: 'Latest history code',
-      historyCodeEmpty: 'No updates',
-      historyCodeExplanation:
-        'This short code reveals changes only when compared with an earlier printed or saved code.',
-    },
-    updates: {
-      pageTitle: 'Weekly Stock Updates',
-      pageSubtitle:
-        'Chronological log of added, removed, and changed stock items.',
-      backToBranch: 'Back to branch',
-      branchNotFound: 'Branch not found',
-      branchNotFoundHint:
-        'Select a sample branch from the directory to view its weekly update timeline.',
-      backToDirectory: 'Directory',
-      weekRange: 'Week of {{start}} to {{end}}',
-      updatedOn: 'Updated {{date}}',
-      updatedBy: 'By {{name}}',
-      addedHeading: 'Added',
-      removedHeading: 'Removed',
-      changedHeading: 'Changed',
-      addedCount: '+{{count}} added',
-      removedCount: '-{{count}} removed',
-      changedCount: '~{{count}} changed',
-      noUpdates: 'No weekly updates recorded for this branch yet.',
-      noItemDiffs: 'No item-level stock changes recorded in this update.',
-      priceLabel: 'MRP',
-      availabilityLabel: 'Availability',
-      status: {
-        in_stock: 'In Stock',
-        low_stock: 'Low Stock',
-        out_of_stock: 'Out of Stock',
-      },
-      historyCodeHeading: 'History code',
-      historyCodeLabel: 'Latest short code',
-      historyCodeEmpty: 'No updates',
-      checkHistoryButton: 'Check this history',
-      historyCheckPassed:
-        'History check passed ({{count}} entries linked in sequence).',
-      historyCheckFailed: 'Change detected at entry #{{entry}}.',
-      historyCodeExplanation:
-        'This short code reveals changes only when compared with an earlier printed or saved code.',
     },
     console: {
       pageTitle: 'Owner Stock Import (Step 1)',
@@ -355,43 +266,6 @@ export const ownerTranslations = {
       showPreview: 'Show live preview',
       hidePreview: 'Hide live preview',
     },
-    report: {
-      emergencyBanner: 'In an emergency go to the nearest hospital',
-      pageTitle: 'Prepare a PvPI Side-Effect Note',
-      pageSubtitle:
-        'Answer any of the optional questions below to prepare a short note to read aloud to the PvPI helpline. Nothing is sent, stored, or added to the URL. This page gives no medical advice.',
-      privacyNotice:
-        'No names or phone numbers are asked. Nothing leaves this screen.',
-      medicineLabel: '1. Which medicine? (Optional)',
-      medicinePlaceholder: 'Type a medicine name, e.g. Amoxicillin 500mg',
-      whatHappenedLabel: '2. What happened? (Optional)',
-      whatHappenedPlaceholder:
-        'Describe what you noticed, e.g. skin rash or stomach upset',
-      whenStartedLabel: '3. When did it start? (Optional)',
-      whenOptions: {
-        today: 'Today',
-        yesterday: 'Yesterday',
-        few_days: '2–3 days ago',
-        about_week: 'About a week ago',
-        over_week: 'More than a week ago',
-      },
-      ageGroupLabel: '4. Age group (Optional)',
-      ageOptions: {
-        child: 'Child (under 12)',
-        teen: 'Teen (12–17)',
-        adult: 'Adult (18–59)',
-        older_adult: 'Older adult (60+)',
-      },
-      clearButton: 'Clear answers',
-      noteHeading: 'Short note to read out',
-      noteSubheading:
-        'Read this aloud when you call PvPI helpline 1800-180-3024.',
-      noteLangEn: 'English note',
-      noteLangHi: 'Hindi note',
-      callButton: 'Call PvPI helpline 1800-180-3024',
-      noMedicalAdviceNotice:
-        'This tool only helps you organize a note for the helpline. It does not give medical advice.',
-    },
     stockManager: {
       tabSetup: 'Pharmacy setup',
       tabStock: 'Stock & CSV',
@@ -506,11 +380,7 @@ export const ownerTranslations = {
     },
   },
   hi: {
-    updatesTitle: 'स्टॉक और समय अपडेट',
     posterTitle: 'प्रिंट करने योग्य शाखा पोस्टर',
-    inspectionTitle: 'निरीक्षण तैयारी',
-    consoleTitle: 'स्वामी कंसोल',
-    reportTitle: 'प्रतिकूल दवा प्रतिक्रिया रिपोर्ट',
     poster: {
       toolbarTitle: 'काउंटर क्यूआर पोस्टर',
       toolbarSubtitle:
@@ -540,87 +410,6 @@ export const ownerTranslations = {
       ptcBadge: 'PTC',
       disclaimer:
         'केवल सूचनात्मक प्रकटीकरण। कोई ऑनलाइन ऑर्डर, छूट या उपचार का दावा नहीं।',
-    },
-    inspection: {
-      toolbarTitle: 'निरीक्षण तैयारी रिकॉर्ड',
-      toolbarSubtitle:
-        'लाइसेंस, फ़ार्मासिस्ट, हाल के अपडेट और खुले सत्यापन मुद्दों का प्रिंट करने योग्य सारांश।',
-      printButton: 'रिकॉर्ड प्रिंट करें',
-      backToConsole: 'स्वामी कंसोल',
-      viewBranchPage: 'सार्वजनिक पृष्ठ देखें',
-      branchNotFound: 'शाखा नहीं मिली',
-      branchNotFoundHint:
-        'निरीक्षण रिकॉर्ड देखने के लिए स्वामी कंसोल से एक नमूना शाखा चुनें।',
-      preparedByNotice:
-        'यह रिकॉर्ड फ़ार्मेसी द्वारा स्वयं तैयार किया गया प्रदर्शन विवरण है। यह साइट सरकार द्वारा अनुमोदित नहीं है और नियामक अनुपालन की गारंटी नहीं देती।',
-      sampleNotice: 'नमूना डेटा — केवल प्रदर्शन के लिए',
-      lastUpdatedLabel: 'अंतिम अपडेट',
-      freshnessLabel: 'ताज़गी',
-      freshnessCurrent: 'अद्यतन',
-      freshnessDue: 'देय',
-      freshnessOverdue: 'अतिदेय',
-      licencesHeading: 'लाइसेंस',
-      formTypeLabel: 'फ़ॉर्म',
-      licenceNumberLabel: 'लाइसेंस संख्या',
-      validUntilLabel: 'वैधता तिथि',
-      statusLabel: 'स्थिति',
-      statusActive: 'सक्रिय',
-      statusRenewalPending: 'नवीनीकरण लंबित',
-      pharmacistHeading: 'पंजीकृत फ़ार्मासिस्ट',
-      pharmacistNameLabel: 'नाम',
-      registrationLabel: 'पंजीकरण संख्या',
-      qualificationLabel: 'योग्यता',
-      dutyStatusLabel: 'ड्यूटी स्थिति',
-      onDuty: 'ड्यूटी पर',
-      offDuty: 'ड्यूटी पर नहीं',
-      updatesHeading: 'हाल के अपडेट (अंतिम 12)',
-      noUpdates: 'कोई हालिया अपडेट दर्ज नहीं है।',
-      openIssuesHeading: 'खुले सत्यापन मुद्दे',
-      noOpenIssues: 'कोई खुला सत्यापन मुद्दा नहीं मिला।',
-      stockValidationLabel: 'स्टॉक सत्यापन',
-      overdueIssue: 'शाखा प्रकटीकरण अतिदेय है (अंतिम अपडेट से 10 से अधिक दिन)।',
-      renewalIssue: '{{formType}} ({{licenceNumber}}) का नवीनीकरण लंबित है।',
-      pharmacistOffDutyIssue: 'पंजीकृत फ़ार्मासिस्ट वर्तमान में ड्यूटी पर नहीं हैं।',
-      historyCodeLabel: 'नवीनतम इतिहास कोड',
-      historyCodeEmpty: 'कोई अपडेट नहीं',
-      historyCodeExplanation:
-        'यह संक्षिप्त कोड बदलाव तभी दिखाता है जब इसकी तुलना पहले प्रिंट या सहेजे गए कोड से की जाए।',
-    },
-    updates: {
-      pageTitle: 'साप्ताहिक स्टॉक अपडेट',
-      pageSubtitle: 'जोड़ी गई, हटाई गई और बदली गई दवाओं का कालानुक्रमिक विवरण।',
-      backToBranch: 'शाखा पर लौटें',
-      branchNotFound: 'शाखा नहीं मिली',
-      branchNotFoundHint:
-        'साप्ताहिक अपडेट समयरेखा देखने के लिए निर्देशिका से एक नमूना शाखा चुनें।',
-      backToDirectory: 'निर्देशिका',
-      weekRange: 'सप्ताह {{start}} से {{end}}',
-      updatedOn: 'अपडेट तिथि {{date}}',
-      updatedBy: 'द्वारा: {{name}}',
-      addedHeading: 'जोड़े गए',
-      removedHeading: 'हटाए गए',
-      changedHeading: 'बदले गए',
-      addedCount: '+{{count}} जोड़े गए',
-      removedCount: '-{{count}} हटाए गए',
-      changedCount: '~{{count}} बदले गए',
-      noUpdates: 'इस शाखा के लिए अभी कोई साप्ताहिक अपडेट दर्ज नहीं है।',
-      noItemDiffs: 'इस अपडेट में कोई आइटम-स्तरीय स्टॉक परिवर्तन दर्ज नहीं है।',
-      priceLabel: 'एमआरपी',
-      availabilityLabel: 'उपलब्धता',
-      status: {
-        in_stock: 'उपलब्ध',
-        low_stock: 'कम स्टॉक',
-        out_of_stock: 'स्टॉक समाप्त',
-      },
-      historyCodeHeading: 'इतिहास कोड',
-      historyCodeLabel: 'नवीनतम संक्षिप्त कोड',
-      historyCodeEmpty: 'कोई अपडेट नहीं',
-      checkHistoryButton: 'इस इतिहास की जाँच करें',
-      historyCheckPassed:
-        'इतिहास जाँच पूरी हुई ({{count}} प्रविष्टियाँ क्रम में जुड़ी हैं)।',
-      historyCheckFailed: 'प्रविष्टि #{{entry}} पर बदलाव मिला।',
-      historyCodeExplanation:
-        'यह संक्षिप्त कोड बदलाव तभी दिखाता है जब इसकी तुलना पहले प्रिंट या सहेजे गए कोड से की जाए।',
     },
     console: {
       pageTitle: 'स्वामी स्टॉक आयात (चरण 1)',
@@ -852,42 +641,6 @@ export const ownerTranslations = {
         'इस फ़ार्मेसी के सभी सेव किए गए बदलाव हटा दें और नमूना डेटा को पुनर्स्थापित करें?',
       showPreview: 'लाइव प्रीव्यू दिखाएँ',
       hidePreview: 'लाइव प्रीव्यू छिपाएँ',
-    },
-    report: {
-      emergencyBanner: 'आपातकाल में नज़दीकी अस्पताल जाएं',
-      pageTitle: 'PvPI दुष्प्रभाव नोट तैयार करें',
-      pageSubtitle:
-        'PvPI हेल्पलाइन पर पढ़कर सुनाने के लिए नीचे दिए गए किसी भी वैकल्पिक प्रश्न का उत्तर दें। कोई भी जानकारी भेजी, सहेजी या URL में जोड़ी नहीं जाती। यह पृष्ठ कोई चिकित्सीय सलाह नहीं देता।',
-      privacyNotice:
-        'कोई नाम या फ़ोन नंबर नहीं पूछा जाता। कुछ भी इस स्क्रीन से बाहर नहीं जाता।',
-      medicineLabel: '1. कौन-सी दवा? (वैकल्पिक)',
-      medicinePlaceholder: 'दवा का नाम लिखें, जैसे Amoxicillin 500mg',
-      whatHappenedLabel: '2. क्या हुआ? (वैकल्पिक)',
-      whatHappenedPlaceholder:
-        'जो लक्षण दिखे वे लिखें, जैसे त्वचा पर दाने या पेट खराब होना',
-      whenStartedLabel: '3. यह कब शुरू हुआ? (वैकल्पिक)',
-      whenOptions: {
-        today: 'आज',
-        yesterday: 'कल',
-        few_days: '2–3 दिन पहले',
-        about_week: 'लगभग एक सप्ताह पहले',
-        over_week: 'एक सप्ताह से अधिक पहले',
-      },
-      ageGroupLabel: '4. आयु वर्ग (वैकल्पिक)',
-      ageOptions: {
-        child: 'बच्चा (12 से कम)',
-        teen: 'किशोर (12–17)',
-        adult: 'वयस्क (18–59)',
-        older_adult: 'वरिष्ठ (60+)',
-      },
-      clearButton: 'उत्तर साफ़ करें',
-      noteHeading: 'पढ़कर सुनाने के लिए संक्षिप्त नोट',
-      noteSubheading: 'PvPI हेल्पलाइन 1800-180-3024 पर कॉल करते समय इसे पढ़कर सुनाएं।',
-      noteLangEn: 'अंग्रेज़ी नोट',
-      noteLangHi: 'हिंदी नोट',
-      callButton: 'PvPI हेल्पलाइन 1800-180-3024 पर कॉल करें',
-      noMedicalAdviceNotice:
-        'यह टूल केवल हेल्पलाइन के लिए नोट तैयार करने में मदद करता है। यह कोई चिकित्सीय सलाह नहीं देता।',
     },
     stockManager: {
       tabSetup: 'फ़ार्मेसी सेटअप',

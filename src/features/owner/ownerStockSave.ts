@@ -1,10 +1,26 @@
 import { loadOwnerEdits, saveOwnerEdits } from '@/hooks/useBranch';
-import type { StockItemDiff } from '@/features/owner/updateHistory';
 import type {
   Branch,
+  DrugSchedule,
   MedicineStockItem,
+  StockStatus,
   UpdateHistoryEntry,
 } from '@/lib/types';
+
+export interface StockItemDiff {
+  id: string;
+  kind: 'added' | 'removed' | 'changed';
+  genericName: string;
+  brandName: string;
+  strength: string;
+  form: string;
+  unit: string;
+  schedule: DrugSchedule;
+  oldPriceInr?: number;
+  newPriceInr?: number;
+  oldStatus?: StockStatus;
+  newStatus?: StockStatus;
+}
 
 export const OWNER_STOCK_DIFFS_STORAGE_KEY = 'khulasa:owner-stock-diffs:v1';
 
