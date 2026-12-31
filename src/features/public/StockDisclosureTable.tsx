@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   type ColumnFiltersState,
   columnFilteringFeature,
@@ -79,7 +80,10 @@ const SELECT_CLASS_NAME =
 
 export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
   const { t } = useTranslation('public');
-  const [globalFilter, setGlobalFilter] = useState('');
+  const [searchParams] = useSearchParams();
+  const [globalFilter, setGlobalFilter] = useState(
+    () => searchParams.get('q') ?? '',
+  );
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
   const showHospitalPrices = isHospitalPriceDisclosed(branch);
 

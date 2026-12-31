@@ -12,6 +12,9 @@ export function BranchSummary({ branch }: BranchSummaryProps) {
   const { i18n, t } = useTranslation('public');
   const isHindi = (i18n.resolvedLanguage ?? i18n.language).startsWith('hi');
   const displayName = isHindi ? branch.nameHi : branch.name;
+  const displayAbout = isHindi
+    ? (branch.aboutHi ?? branch.about)
+    : branch.about;
 
   return (
     <section
@@ -46,6 +49,12 @@ export function BranchSummary({ branch }: BranchSummaryProps) {
               <span className="font-mono tabular-nums">{branch.pincode}</span>
             </span>
           </p>
+
+          {displayAbout ? (
+            <p className="max-w-3xl text-sm leading-relaxed text-foreground/90">
+              {displayAbout}
+            </p>
+          ) : null}
         </div>
 
         <DateStamp

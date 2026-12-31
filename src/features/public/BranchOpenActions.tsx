@@ -1,7 +1,9 @@
+import { useState, type FormEvent } from 'react';
 import { Clock, Search, ShieldCheck } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { getTodayHours, isBranchOpen } from '@/lib/hours';
 import type { Branch } from '@/lib/types';
 import { cn } from '@/lib/utils';
@@ -13,6 +15,8 @@ export interface BranchOpenActionsProps {
 
 export function BranchOpenActions({ branch, now }: BranchOpenActionsProps) {
   const { t } = useTranslation('public');
+  const navigate = useNavigate();
+  const [query, setQuery] = useState('');
   const open = isBranchOpen(branch, now);
   const today = getTodayHours(branch, now);
 
@@ -24,6 +28,15 @@ export function BranchOpenActions({ branch, now }: BranchOpenActionsProps) {
       open: today.open,
       close: today.close,
     });
+  }
+
+  function handleSearchSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const trimmed = query.trim();
+    const target = trimmed
+      ? `/b/${branch.slug}/stock?q=${encodeURIComponent(trimmed)}`
+      : `/b/${branch.slug}/stock`;
+    navigate(target);
   }
 
   return (
@@ -56,15 +69,40 @@ export function BranchOpenActions({ branch, now }: BranchOpenActionsProps) {
         </span>
       </div>
 
+      <form
+        onSubmit={handleSearchSubmit}
+        role="search"
+        aria-label={t('branchLanding.searchMedicines')}
+        className="flex flex-col gap-2.5 rounded-lg border border-border bg-card p-3 sm:flex-row sm:items-center sm:p-4"
+      >
+        <div className="relative flex-1">
+          <Search
+            className="pointer-events-none absolute top-1/2 left-3.5 size-5 -translate-y-1/2 text-muted-foreground"
+            aria-hidden="true"
+          />
+          <Input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder={t('branchLanding.searchPlaceholder')}
+            aria-label={t('branchLanding.searchMedicines')}
+            className="h-12 pl-11 text-base"
+          />
+        </div>
+        <Button type="submit" size="lg" className="h-12 px-6">
+          {t('branchLanding.searchButton')}
+        </Button>
+      </form>
+
       <div className="grid gap-3 sm:grid-cols-2">
-        <Button asChild size="lg" className="w-full">
+        <Button asChild size="lg" variant="secondary" className="w-full">
           <Link to={`/b/${branch.slug}/stock`}>
             <Search className="size-4" aria-hidden="true" />
             {t('branchLanding.searchMedicines')}
           </Link>
         </Button>
         <Button asChild variant="outline" size="lg" className="w-full">
-          <Link to={`/b/${branch.slug}/proof`}>
+          <Link to={`/b/${branch.slug}/licence`}>
             <ShieldCheck className="size-4" aria-hidden="true" />
             {t('branchLanding.verifyLicence')}
           </Link>

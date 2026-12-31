@@ -19,6 +19,7 @@ describe('BranchSummary', () => {
     ).toBeInTheDocument();
     expect(screen.getByText(/plot 14, sample medical enclave/i)).toBeVisible();
     expect(screen.getByText(branch.pincode)).toBeInTheDocument();
+    expect(screen.getByText(/in-patient and outpatient/i)).toBeInTheDocument();
     expect(screen.getByRole('img', { name: /last updated/i })).toBeVisible();
   });
 
