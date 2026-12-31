@@ -154,28 +154,28 @@ export function BranchDetailsSections({ branch }: BranchDetailsSectionsProps) {
             <div className="flex flex-wrap gap-x-4 gap-y-2 border-t border-border pt-3 text-xs">
               <Link
                 to={`/b/${branch.slug}/about`}
-                className="inline-flex items-center gap-1 font-medium text-primary underline-offset-4 hover:underline"
+                className="inline-flex items-center gap-1 rounded-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 <Info className="size-3.5" aria-hidden="true" />
                 {t('branchLanding.aboutBranchLink')}
               </Link>
               <Link
                 to={`/b/${branch.slug}/contact`}
-                className="inline-flex items-center gap-1 font-medium text-primary underline-offset-4 hover:underline"
+                className="inline-flex items-center gap-1 rounded-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 <Phone className="size-3.5" aria-hidden="true" />
                 {t('branchLanding.contactHoursLink')}
               </Link>
               <Link
                 to={`/b/${branch.slug}/updates`}
-                className="inline-flex items-center gap-1 font-medium text-primary underline-offset-4 hover:underline"
+                className="inline-flex items-center gap-1 rounded-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 <History className="size-3.5" aria-hidden="true" />
                 {t('branchLanding.updatesHistoryLink')}
               </Link>
               <Link
                 to={`/b/${branch.slug}/poster`}
-                className="inline-flex items-center gap-1 font-medium text-primary underline-offset-4 hover:underline"
+                className="inline-flex items-center gap-1 rounded-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 <QrCode className="size-3.5" aria-hidden="true" />
                 {t('branchLanding.counterPosterLink')}

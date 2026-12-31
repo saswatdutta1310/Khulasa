@@ -93,7 +93,14 @@ export default function HomePage() {
                           <Badge variant="secondary">
                             {t(`branchLanding.type.${branch.type}`)}
                           </Badge>
-                          <span className="text-xs text-muted-foreground">
+                          <span
+                            className={cn(
+                              'text-xs',
+                              isSelected
+                                ? 'text-accent-foreground/90'
+                                : 'text-muted-foreground',
+                            )}
+                          >
                             {branch.city} ·{' '}
                             <span className="font-mono tabular-nums">
                               {branch.pincode}

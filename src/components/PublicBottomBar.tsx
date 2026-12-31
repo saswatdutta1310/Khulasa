@@ -13,7 +13,7 @@ const bottomLinkClass = ({ isActive }: { isActive: boolean }) =>
     'flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-sm px-0.5 py-1.5 text-[11px] leading-tight font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
     isActive
       ? 'font-semibold text-primary'
-      : 'text-muted-foreground hover:text-foreground',
+      : 'text-foreground/75 hover:text-foreground',
   );
 
 export function PublicBottomBar({ branchSlug }: PublicBottomBarProps) {

@@ -26,15 +26,15 @@ export function PublicLoadingState({
     >
       <div className="flex items-center gap-2.5 text-sm font-medium text-foreground">
         <Loader2
-          className="size-4 animate-spin text-primary"
+          className="size-4 animate-spin text-primary motion-reduce:animate-none"
           aria-hidden="true"
         />
         <span>{message}</span>
       </div>
       <div className="space-y-2.5" aria-hidden="true">
-        <div className="h-4 w-2/3 animate-pulse rounded bg-muted" />
-        <div className="h-4 w-full animate-pulse rounded bg-muted" />
-        <div className="h-4 w-4/5 animate-pulse rounded bg-muted" />
+        <div className="h-4 w-2/3 animate-pulse rounded bg-muted motion-reduce:animate-none" />
+        <div className="h-4 w-full animate-pulse rounded bg-muted motion-reduce:animate-none" />
+        <div className="h-4 w-4/5 animate-pulse rounded bg-muted motion-reduce:animate-none" />
       </div>
     </div>
   );

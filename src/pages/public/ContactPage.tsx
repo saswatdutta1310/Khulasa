@@ -141,13 +141,13 @@ export default function ContactPage() {
               <div className="flex flex-col items-start gap-2 border-t border-border pt-4 text-xs">
                 <Link
                   to={`/b/${branch.slug}/report`}
-                  className="font-medium text-primary underline-offset-4 hover:underline"
+                  className="rounded-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
                   {t('contactPage.reportIssueLink')}
                 </Link>
                 <Link
                   to="/policies#grievance"
-                  className="font-medium text-primary underline-offset-4 hover:underline"
+                  className="rounded-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
                   {t('contactPage.grievancePoliciesLink')}
                 </Link>
