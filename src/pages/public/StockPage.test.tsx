@@ -103,6 +103,28 @@ describe('StockPage', () => {
     expect(mobileList).toHaveTextContent('SampleRest 0.25');
   });
 
+  it('shows PTR, PTC, and MRP only for the hospital branch', () => {
+    renderStockPage(hospitalBranch.slug);
+
+    expect(
+      screen.getByRole('columnheader', { name: /^PTR$/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('columnheader', { name: /^PTC$/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('columnheader', { name: /^MRP$/i }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByText('₹18.00').length).toBeGreaterThan(0);
+
+    renderStockPage(retailBranch.slug);
+    const allPtrHeaders = screen.queryAllByRole('columnheader', {
+      name: /^PTR$/i,
+    });
+    expect(allPtrHeaders).toHaveLength(1);
+    expect(screen.queryByText('₹22.00')).not.toBeInTheDocument();
+  });
+
   it('renders a not-found notice for an unknown branch slug', () => {
     renderStockPage('unknown-branch');
 

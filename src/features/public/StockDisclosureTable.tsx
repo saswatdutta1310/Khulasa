@@ -34,6 +34,11 @@ import type {
   MedicineStockItem,
   StockStatus,
 } from '@/lib/types';
+import {
+  formatInr,
+  getHospitalPrices,
+  isHospitalPriceDisclosed,
+} from './stockPricing';
 
 export interface StockDisclosureTableProps {
   branch: Branch;
@@ -74,78 +79,116 @@ export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
   const { t } = useTranslation('public');
   const [globalFilter, setGlobalFilter] = useState('');
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
+  const showHospitalPrices = isHospitalPriceDisclosed(branch);
 
   const categories = useMemo(() => {
     const unique = new Set(branch.stock.map((item) => item.form));
     return Array.from(unique).sort((a, b) => a.localeCompare(b));
   }, [branch.stock]);
 
-  const columns = useMemo(
-    () =>
-      columnHelper.columns([
-        columnHelper.accessor('genericName', {
-          enableGlobalFilter: true,
-          header: () => t('stock.columns.generic'),
-          cell: (info) => {
-            const item = info.row.original;
-            return (
-              <div className="min-w-44 whitespace-normal">
-                <div className="font-medium text-foreground">
-                  {item.genericName}
-                </div>
-                <div className="text-xs text-muted-foreground tabular-nums">
-                  {item.strength} · {item.unit}
-                </div>
+  const columns = useMemo(() => {
+    const baseColumns = [
+      columnHelper.accessor('genericName', {
+        enableGlobalFilter: true,
+        header: () => t('stock.columns.generic'),
+        cell: (info) => {
+          const item = info.row.original;
+          return (
+            <div className="min-w-44 whitespace-normal">
+              <div className="font-medium text-foreground">
+                {item.genericName}
               </div>
-            );
-          },
-        }),
-        columnHelper.accessor('brandName', {
-          enableGlobalFilter: true,
-          header: () => t('stock.columns.brand'),
-          cell: (info) => (
-            <span className="text-foreground">{info.getValue()}</span>
-          ),
-        }),
-        columnHelper.accessor('form', {
-          enableGlobalFilter: false,
-          filterFn: 'equalsString',
-          header: () => t('stock.columns.category'),
-          cell: (info) => (
-            <span className="text-muted-foreground">{info.getValue()}</span>
-          ),
-        }),
-        columnHelper.accessor('schedule', {
-          enableGlobalFilter: false,
-          filterFn: 'equalsString',
-          header: () => t('stock.columns.schedule'),
-          cell: (info) => <ScheduleBadge schedule={info.getValue()} />,
-        }),
-        columnHelper.accessor('status', {
-          enableGlobalFilter: false,
-          filterFn: 'equalsString',
-          header: () => t('stock.columns.availability'),
-          cell: (info) => {
-            const status = info.getValue();
-            return (
-              <Badge variant={AVAILABILITY_VARIANTS[status]}>
-                {t(`stock.status.${status}`)}
-              </Badge>
-            );
-          },
-        }),
-        columnHelper.accessor('updatedDaysAgo', {
-          enableGlobalFilter: false,
-          header: () => t('stock.columns.updated'),
-          cell: (info) => (
-            <span className="font-mono text-xs text-muted-foreground tabular-nums">
-              {getIstDateFromDaysAgo(info.getValue())}
-            </span>
-          ),
-        }),
-      ]),
-    [t],
-  );
+              <div className="text-xs text-muted-foreground tabular-nums">
+                {item.strength} · {item.unit}
+              </div>
+            </div>
+          );
+        },
+      }),
+      columnHelper.accessor('brandName', {
+        enableGlobalFilter: true,
+        header: () => t('stock.columns.brand'),
+        cell: (info) => (
+          <span className="text-foreground">{info.getValue()}</span>
+        ),
+      }),
+      columnHelper.accessor('form', {
+        enableGlobalFilter: false,
+        filterFn: 'equalsString',
+        header: () => t('stock.columns.category'),
+        cell: (info) => (
+          <span className="text-muted-foreground">{info.getValue()}</span>
+        ),
+      }),
+      columnHelper.accessor('schedule', {
+        enableGlobalFilter: false,
+        filterFn: 'equalsString',
+        header: () => t('stock.columns.schedule'),
+        cell: (info) => <ScheduleBadge schedule={info.getValue()} />,
+      }),
+      columnHelper.accessor('status', {
+        enableGlobalFilter: false,
+        filterFn: 'equalsString',
+        header: () => t('stock.columns.availability'),
+        cell: (info) => {
+          const status = info.getValue();
+          return (
+            <Badge variant={AVAILABILITY_VARIANTS[status]}>
+              {t(`stock.status.${status}`)}
+            </Badge>
+          );
+        },
+      }),
+    ];
+
+    const hospitalColumns = showHospitalPrices
+      ? [
+          columnHelper.display({
+            id: 'ptr',
+            header: () => t('stock.columns.ptr'),
+            cell: (info) => (
+              <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                {formatInr(getHospitalPrices(info.row.original).ptrInr)}
+              </span>
+            ),
+          }),
+          columnHelper.display({
+            id: 'ptc',
+            header: () => t('stock.columns.ptc'),
+            cell: (info) => (
+              <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                {formatInr(getHospitalPrices(info.row.original).ptcInr)}
+              </span>
+            ),
+          }),
+          columnHelper.accessor('mrpInr', {
+            enableGlobalFilter: false,
+            header: () => t('stock.columns.mrp'),
+            cell: (info) => (
+              <span className="font-mono text-xs font-medium text-foreground tabular-nums">
+                {formatInr(info.getValue())}
+              </span>
+            ),
+          }),
+        ]
+      : [];
+
+    const updatedColumn = columnHelper.accessor('updatedDaysAgo', {
+      enableGlobalFilter: false,
+      header: () => t('stock.columns.updated'),
+      cell: (info) => (
+        <span className="font-mono text-xs text-muted-foreground tabular-nums">
+          {getIstDateFromDaysAgo(info.getValue())}
+        </span>
+      ),
+    });
+
+    return columnHelper.columns([
+      ...baseColumns,
+      ...hospitalColumns,
+      updatedColumn,
+    ]);
+  }, [showHospitalPrices, t]);
 
   const table = useTable({
     features,
@@ -372,6 +415,34 @@ export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
                       <span className="text-foreground">{item.brandName}</span>
                       <ScheduleBadge schedule={item.schedule} />
                     </div>
+                    {showHospitalPrices ? (
+                      <dl className="grid grid-cols-3 gap-2 border-t border-border pt-2 text-xs">
+                        <div>
+                          <dt className="text-muted-foreground">
+                            {t('stock.columns.ptr')}
+                          </dt>
+                          <dd className="font-mono tabular-nums">
+                            {formatInr(getHospitalPrices(item).ptrInr)}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="text-muted-foreground">
+                            {t('stock.columns.ptc')}
+                          </dt>
+                          <dd className="font-mono tabular-nums">
+                            {formatInr(getHospitalPrices(item).ptcInr)}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="text-muted-foreground">
+                            {t('stock.columns.mrp')}
+                          </dt>
+                          <dd className="font-mono font-medium tabular-nums">
+                            {formatInr(item.mrpInr)}
+                          </dd>
+                        </div>
+                      </dl>
+                    ) : null}
                     <div className="flex items-center justify-between border-t border-border pt-2 text-xs text-muted-foreground">
                       <span>{item.form}</span>
                       <span className="font-mono tabular-nums">
