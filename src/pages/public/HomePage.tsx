@@ -75,7 +75,7 @@ export default function HomePage() {
       >
         <div
           aria-hidden="true"
-          className="absolute inset-0 paper-grid opacity-[0.05]"
+          className="pointer-events-none absolute inset-0 paper-grid opacity-[0.05]"
         />
         <span
           aria-hidden="true"
@@ -207,7 +207,7 @@ export default function HomePage() {
                   <li key={category} className="bg-card">
                     <Reveal delay={index * 0.05} className="h-full">
                       <Link
-                        to="/medicines"
+                        to={`/medicines?category=${category}`}
                         className="group flex h-full flex-col justify-between gap-10 p-6 transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:p-7"
                       >
                         <span className="flex items-center justify-between">

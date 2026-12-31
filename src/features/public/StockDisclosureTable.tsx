@@ -38,6 +38,7 @@ import { getIstDateFromDaysAgo } from '@/lib/freshness';
 import type {
   Branch,
   DrugSchedule,
+  ItemCategory,
   MedicineStockItem,
   StockStatus,
 } from '@/lib/types';
@@ -74,6 +75,11 @@ const AVAILABILITY_VARIANTS: Record<
 };
 
 const SCHEDULES: readonly DrugSchedule[] = ['OTC', 'H', 'H1', 'X'];
+const ITEM_CATEGORIES: readonly ItemCategory[] = [
+  'medicine',
+  'medical_device',
+  'nutraceutical',
+];
 const STATUSES: readonly StockStatus[] = [
   'in_stock',
   'low_stock',
@@ -85,7 +91,7 @@ const SELECT_CLASS_NAME =
 
 export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
   const { t } = useTranslation('public');
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [globalFilter, setGlobalFilter] = useState(
     () => searchParams.get('q') ?? '',
   );
@@ -96,6 +102,19 @@ export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
     }
     return [];
   });
+  const categoryParam = searchParams.get('category');
+  const activeItemCategory =
+    categoryParam && ITEM_CATEGORIES.includes(categoryParam as ItemCategory)
+      ? (categoryParam as ItemCategory)
+      : null;
+
+  const filteredByCategory = useMemo(() => {
+    if (!activeItemCategory) return branch.stock;
+    return branch.stock.filter(
+      (item) => (item.category ?? 'medicine') === activeItemCategory,
+    );
+  }, [branch.stock, activeItemCategory]);
+
   const showHospitalPrices = isHospitalPriceDisclosed(branch);
 
   const categories = useMemo(() => {
@@ -224,7 +243,7 @@ export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
   const table = useTable({
     features,
     columns,
-    data: branch.stock,
+    data: filteredByCategory,
     getRowId: (row) => row.id,
     initialState: {
       globalFilter: '',
@@ -251,11 +270,16 @@ export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
   };
 
   const hasActiveFilters =
-    globalFilter.trim().length > 0 || columnFilters.length > 0;
+    globalFilter.trim().length > 0 ||
+    columnFilters.length > 0 ||
+    activeItemCategory !== null;
 
   const clearAllFilters = () => {
     setGlobalFilter('');
     setColumnFilters([]);
+    if (searchParams.toString()) {
+      setSearchParams({}, { replace: true });
+    }
   };
 
   const rows = table.getRowModel().rows;

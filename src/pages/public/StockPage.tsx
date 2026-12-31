@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { DateStamp } from '@/components/DateStamp';
 import { Button } from '@/components/ui/button';
 import { useActiveBranch, useBranch } from '@/hooks/useBranch';
@@ -9,6 +9,7 @@ import { PublicLayout, Container } from '@/layouts/PublicLayout';
 export default function StockPage() {
   const { i18n, t } = useTranslation('public');
   const { slug } = useParams();
+  const [searchParams] = useSearchParams();
   const { branch: activeBranch } = useActiveBranch();
   const paramBranch = useBranch(slug ?? '');
   const branch = slug ? paramBranch : activeBranch;
@@ -55,7 +56,7 @@ export default function StockPage() {
       </section>
 
       <Container size="wide" className="py-12">
-        <StockDisclosureTable branch={branch} />
+        <StockDisclosureTable key={searchParams.toString()} branch={branch} />
       </Container>
     </PublicLayout>
   );

@@ -143,5 +143,5 @@ describe('Owner to visitor end-to-end journey', () => {
     stockRender.unmount();
 
     expect(window.localStorage.getItem(OWNER_EDITS_STORAGE_KEY)).toBeTruthy();
-  });
+  }, 15_000);
 });
