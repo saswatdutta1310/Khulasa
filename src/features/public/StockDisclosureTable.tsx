@@ -1,14 +1,23 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import {
+  type ColumnFiltersState,
+  columnFilteringFeature,
   createColumnHelper,
+  createFilteredRowModel,
+  filterFn_equalsString,
+  filterFn_includesString,
+  globalFilteringFeature,
   tableFeatures,
   useTable,
 } from '@tanstack/react-table';
-import { FileWarning } from 'lucide-react';
+import { FileWarning, Search, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ScheduleBadge } from '@/components/ScheduleBadge';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Table,
   TableBody,
@@ -18,13 +27,27 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { getIstDateFromDaysAgo } from '@/lib/freshness';
-import type { Branch, MedicineStockItem, StockStatus } from '@/lib/types';
+import type {
+  Branch,
+  DrugSchedule,
+  MedicineStockItem,
+  StockStatus,
+} from '@/lib/types';
 
 export interface StockDisclosureTableProps {
   branch: Branch;
 }
 
-const features = tableFeatures({});
+const features = tableFeatures({
+  columnFilteringFeature,
+  globalFilteringFeature,
+  filteredRowModel: createFilteredRowModel(),
+  filterFns: {
+    equalsString: filterFn_equalsString,
+    includesString: filterFn_includesString,
+  },
+});
+
 const columnHelper = createColumnHelper<typeof features, MedicineStockItem>();
 
 const AVAILABILITY_VARIANTS: Record<
@@ -36,13 +59,31 @@ const AVAILABILITY_VARIANTS: Record<
   out_of_stock: 'outline',
 };
 
+const SCHEDULES: readonly DrugSchedule[] = ['OTC', 'H', 'H1', 'X'];
+const STATUSES: readonly StockStatus[] = [
+  'in_stock',
+  'low_stock',
+  'out_of_stock',
+];
+
+const SELECT_CLASS_NAME =
+  'flex h-9 w-full rounded-md border border-input bg-background px-3 py-1.5 text-sm shadow-xs focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none';
+
 export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
   const { t } = useTranslation('public');
+  const [globalFilter, setGlobalFilter] = useState('');
+  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
+
+  const categories = useMemo(() => {
+    const unique = new Set(branch.stock.map((item) => item.form));
+    return Array.from(unique).sort((a, b) => a.localeCompare(b));
+  }, [branch.stock]);
 
   const columns = useMemo(
     () =>
       columnHelper.columns([
         columnHelper.accessor('genericName', {
+          enableGlobalFilter: true,
           header: () => t('stock.columns.generic'),
           cell: (info) => {
             const item = info.row.original;
@@ -59,22 +100,29 @@ export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
           },
         }),
         columnHelper.accessor('brandName', {
+          enableGlobalFilter: true,
           header: () => t('stock.columns.brand'),
           cell: (info) => (
             <span className="text-foreground">{info.getValue()}</span>
           ),
         }),
         columnHelper.accessor('form', {
+          enableGlobalFilter: false,
+          filterFn: 'equalsString',
           header: () => t('stock.columns.category'),
           cell: (info) => (
             <span className="text-muted-foreground">{info.getValue()}</span>
           ),
         }),
         columnHelper.accessor('schedule', {
+          enableGlobalFilter: false,
+          filterFn: 'equalsString',
           header: () => t('stock.columns.schedule'),
           cell: (info) => <ScheduleBadge schedule={info.getValue()} />,
         }),
         columnHelper.accessor('status', {
+          enableGlobalFilter: false,
+          filterFn: 'equalsString',
           header: () => t('stock.columns.availability'),
           cell: (info) => {
             const status = info.getValue();
@@ -86,6 +134,7 @@ export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
           },
         }),
         columnHelper.accessor('updatedDaysAgo', {
+          enableGlobalFilter: false,
           header: () => t('stock.columns.updated'),
           cell: (info) => (
             <span className="font-mono text-xs text-muted-foreground tabular-nums">
@@ -102,7 +151,37 @@ export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
     columns,
     data: branch.stock,
     getRowId: (row) => row.id,
+    initialState: {
+      globalFilter: '',
+      columnFilters: [],
+    },
+    state: {
+      globalFilter,
+      columnFilters,
+    },
+    onGlobalFilterChange: setGlobalFilter,
+    onColumnFiltersChange: setColumnFilters,
   });
+
+  const getColumnFilterValue = (columnId: string): string => {
+    const entry = columnFilters.find((item) => item.id === columnId);
+    return typeof entry?.value === 'string' ? entry.value : '';
+  };
+
+  const setColumnFilterValue = (columnId: string, value: string) => {
+    setColumnFilters((prev) => {
+      const rest = prev.filter((item) => item.id !== columnId);
+      return value ? [...rest, { id: columnId, value }] : rest;
+    });
+  };
+
+  const hasActiveFilters =
+    globalFilter.trim().length > 0 || columnFilters.length > 0;
+
+  const clearAllFilters = () => {
+    setGlobalFilter('');
+    setColumnFilters([]);
+  };
 
   const rows = table.getRowModel().rows;
 
@@ -114,11 +193,107 @@ export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
         <AlertDescription>{t('stock.prescriptionNoticeBody')}</AlertDescription>
       </Alert>
 
-      <div className="text-xs text-muted-foreground tabular-nums">
-        {t('stock.rowCount', {
-          shown: rows.length,
-          total: branch.stock.length,
-        })}
+      <div className="grid gap-3 rounded-lg border border-border bg-card p-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="space-y-1.5 sm:col-span-2 lg:col-span-1">
+          <Label htmlFor="stock-search">{t('stock.searchLabel')}</Label>
+          <div className="relative">
+            <Search
+              className="pointer-events-none absolute top-2.5 left-2.5 size-4 text-muted-foreground"
+              aria-hidden="true"
+            />
+            <Input
+              id="stock-search"
+              type="search"
+              value={globalFilter}
+              onChange={(event) => setGlobalFilter(event.target.value)}
+              placeholder={t('stock.searchPlaceholder')}
+              className="pl-8"
+            />
+          </div>
+        </div>
+
+        <div className="space-y-1.5">
+          <Label htmlFor="filter-category">{t('stock.categoryLabel')}</Label>
+          <select
+            id="filter-category"
+            aria-label={t('stock.categoryLabel')}
+            className={SELECT_CLASS_NAME}
+            value={getColumnFilterValue('form')}
+            onChange={(event) =>
+              setColumnFilterValue('form', event.target.value)
+            }
+          >
+            <option value="">{t('stock.allCategories')}</option>
+            {categories.map((category) => (
+              <option key={category} value={category}>
+                {category}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="space-y-1.5">
+          <Label htmlFor="filter-schedule">{t('stock.scheduleLabel')}</Label>
+          <select
+            id="filter-schedule"
+            aria-label={t('stock.scheduleLabel')}
+            className={SELECT_CLASS_NAME}
+            value={getColumnFilterValue('schedule')}
+            onChange={(event) =>
+              setColumnFilterValue('schedule', event.target.value)
+            }
+          >
+            <option value="">{t('stock.allSchedules')}</option>
+            {SCHEDULES.map((schedule) => (
+              <option key={schedule} value={schedule}>
+                {t(`schedule.${schedule}.code`)}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="space-y-1.5">
+          <Label htmlFor="filter-availability">
+            {t('stock.availabilityLabel')}
+          </Label>
+          <select
+            id="filter-availability"
+            aria-label={t('stock.availabilityLabel')}
+            className={SELECT_CLASS_NAME}
+            value={getColumnFilterValue('status')}
+            onChange={(event) =>
+              setColumnFilterValue('status', event.target.value)
+            }
+          >
+            <option value="">{t('stock.allAvailability')}</option>
+            {STATUSES.map((status) => (
+              <option key={status} value={status}>
+                {t(`stock.status.${status}`)}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="text-xs text-muted-foreground tabular-nums">
+          {t('stock.rowCount', {
+            shown: rows.length,
+            total: branch.stock.length,
+          })}
+        </div>
+
+        {hasActiveFilters ? (
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={clearAllFilters}
+          >
+            <X className="size-3.5" aria-hidden="true" />
+            {t('stock.clearFilters')}
+          </Button>
+        ) : null}
       </div>
 
       <div className="rounded-lg border border-border bg-card">
