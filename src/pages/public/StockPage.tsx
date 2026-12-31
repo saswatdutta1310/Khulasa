@@ -4,7 +4,7 @@ import { DateStamp } from '@/components/DateStamp';
 import { Button } from '@/components/ui/button';
 import { useActiveBranch, useBranch } from '@/hooks/useBranch';
 import { StockDisclosureTable } from '@/features/public/StockDisclosureTable';
-import { PublicLayout } from '@/layouts/PublicLayout';
+import { PublicLayout, Container } from '@/layouts/PublicLayout';
 
 export default function StockPage() {
   const { i18n, t } = useTranslation('public');
@@ -16,17 +16,17 @@ export default function StockPage() {
   if (!branch) {
     return (
       <PublicLayout>
-        <section className="space-y-4 rounded-lg border border-border bg-card p-6">
-          <h1 className="text-xl font-semibold text-foreground">
-            {t('branchLanding.notFoundHeading')}
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            {t('branchLanding.notFoundBody')}
-          </p>
-          <Button asChild variant="outline">
-            <Link to="/">{t('branchLanding.backToDirectory')}</Link>
-          </Button>
-        </section>
+        <Container className="py-16">
+          <section className="space-y-4 rounded-3xl border border-rule bg-card p-8 shadow-card">
+            <h1 className="headline">{t('branchLanding.notFoundHeading')}</h1>
+            <p className="text-sm text-muted-foreground">
+              {t('branchLanding.notFoundBody')}
+            </p>
+            <Button asChild variant="outline">
+              <Link to="/">{t('branchLanding.backToDirectory')}</Link>
+            </Button>
+          </section>
+        </Container>
       </PublicLayout>
     );
   }
@@ -36,19 +36,27 @@ export default function StockPage() {
 
   return (
     <PublicLayout branchSlug={branch.slug} branchName={branchName}>
-      <div className="space-y-6">
-        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
-          <div className="space-y-1">
-            <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-              {t('stock.heading')}
-            </h1>
-            <p className="text-sm text-muted-foreground">{branchName}</p>
+      <section className="border-b border-band-line bg-band text-band-fg">
+        <Container
+          size="wide"
+          className="flex flex-wrap items-end justify-between gap-8 py-12"
+        >
+          <div className="space-y-3">
+            <p className="font-mono text-[10px] tracking-[0.18em] text-signal uppercase">
+              {t('brandSubtitle')}
+            </p>
+            <h1 className="display-md text-band-fg">{t('stock.heading')}</h1>
+            <p className="font-mono text-xs text-band-muted tabular">
+              {branchName} · {branch.city}, {branch.district}
+            </p>
           </div>
-          <DateStamp daysAgo={branch.lastUpdatedDaysAgo} size="sm" />
-        </header>
+          <DateStamp daysAgo={branch.lastUpdatedDaysAgo} size="md" />
+        </Container>
+      </section>
 
+      <Container size="wide" className="py-12">
         <StockDisclosureTable branch={branch} />
-      </div>
+      </Container>
     </PublicLayout>
   );
 }

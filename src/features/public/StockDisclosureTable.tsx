@@ -76,7 +76,7 @@ const STATUSES: readonly StockStatus[] = [
 ];
 
 const SELECT_CLASS_NAME =
-  'flex h-9 w-full rounded-md border border-input bg-background px-3 py-1.5 text-sm text-foreground shadow-xs focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
+  'flex h-11 w-full rounded-full border border-input bg-card px-4 py-1.5 text-sm text-foreground transition-colors hover:border-rule-strong focus-visible:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 
 export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
   const { t } = useTranslation('public');
@@ -84,7 +84,13 @@ export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
   const [globalFilter, setGlobalFilter] = useState(
     () => searchParams.get('q') ?? '',
   );
-  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
+  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>(() => {
+    const scheduleParam = searchParams.get('schedule');
+    if (scheduleParam && SCHEDULES.includes(scheduleParam as DrugSchedule)) {
+      return [{ id: 'schedule', value: scheduleParam }];
+    }
+    return [];
+  });
   const showHospitalPrices = isHospitalPriceDisclosed(branch);
 
   const categories = useMemo(() => {
@@ -104,7 +110,7 @@ export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
               <div className="font-medium text-foreground">
                 {item.genericName}
               </div>
-              <div className="text-xs text-muted-foreground tabular-nums">
+              <div className="font-mono text-[11px] tracking-[0.08em] text-muted-foreground uppercase tabular">
                 {item.strength} · {item.unit}
               </div>
             </div>
@@ -117,7 +123,7 @@ export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
         cell: (info) => (
           <Link
             to={`/medicines/${info.row.original.id}`}
-            className="font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="font-medium text-leaf underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             {info.getValue()}
           </Link>
@@ -257,12 +263,12 @@ export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
         <AlertDescription>{t('stock.prescriptionNoticeBody')}</AlertDescription>
       </Alert>
 
-      <div className="grid gap-3 rounded-lg border border-border bg-card p-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 rounded-3xl border border-rule bg-card p-5 shadow-card sm:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-1.5 sm:col-span-2 lg:col-span-1">
           <Label htmlFor="stock-search">{t('stock.searchLabel')}</Label>
           <div className="relative">
             <Search
-              className="pointer-events-none absolute top-2.5 left-2.5 size-4 text-muted-foreground"
+              className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground"
               aria-hidden="true"
             />
             <Input
@@ -271,7 +277,7 @@ export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
               value={globalFilter}
               onChange={(event) => setGlobalFilter(event.target.value)}
               placeholder={t('stock.searchPlaceholder')}
-              className="pl-8"
+              className="pl-11"
             />
           </div>
         </div>
@@ -378,7 +384,7 @@ export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
         </div>
       </div>
 
-      <div className="hidden rounded-lg border border-border bg-card md:block">
+      <div className="hidden overflow-hidden rounded-3xl border border-rule bg-card shadow-card md:block">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -396,7 +402,7 @@ export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
           <TableBody>
             {rows.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={columns.length} className="p-4">
+                <TableCell colSpan={columns.length} className="p-5">
                   <PublicEmptyState
                     className="border-0 py-6"
                     message={
@@ -468,11 +474,11 @@ export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
             const item = row.original;
             return (
               <li key={row.id}>
-                <Card className="gap-3 py-4">
+                <Card className="gap-3 rounded-2xl py-4">
                   <CardHeader className="px-4">
-                    <div className="flex items-start justify-between gap-2">
+                    <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0 flex-1">
-                        <CardTitle className="text-base break-words">
+                        <CardTitle className="text-title break-words">
                           {item.genericName}
                         </CardTitle>
                         <p className="mt-0.5 text-xs break-words text-muted-foreground tabular-nums">
@@ -486,11 +492,16 @@ export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
                   </CardHeader>
                   <CardContent className="space-y-2 px-4 text-sm">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-foreground">{item.brandName}</span>
+                      <Link
+                        to={`/medicines/${item.id}`}
+                        className="font-medium text-leaf underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                      >
+                        {item.brandName}
+                      </Link>
                       <ScheduleBadge schedule={item.schedule} />
                     </div>
                     {showHospitalPrices ? (
-                      <dl className="grid grid-cols-3 gap-2 border-t border-border pt-2 text-xs">
+                      <dl className="grid grid-cols-3 gap-3 border-t border-rule pt-3 text-xs">
                         <div>
                           <dt className="text-muted-foreground">
                             {t('stock.columns.ptr')}
@@ -517,7 +528,7 @@ export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
                         </div>
                       </dl>
                     ) : null}
-                    <div className="flex items-center justify-between border-t border-border pt-2 text-xs text-muted-foreground">
+                    <div className="flex items-center justify-between border-t border-rule pt-3 text-xs text-muted-foreground">
                       <span>{item.form}</span>
                       <span className="font-mono tabular-nums">
                         {getIstDateFromDaysAgo(item.updatedDaysAgo)}
