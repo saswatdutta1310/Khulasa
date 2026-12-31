@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import i18n from '@/i18n';
@@ -44,6 +44,7 @@ describe('PoliciesPage', () => {
 
   it('renders exact Hindi legal, price, schedule, and privacy notices', async () => {
     await i18n.changeLanguage('hi');
+    cleanup();
     renderPoliciesPage();
 
     expect(screen.getByText(/यह सरकारी वेबसाइट नहीं है।/)).toBeInTheDocument();
@@ -60,5 +61,30 @@ describe('PoliciesPage', () => {
     expect(
       screen.getByText(/हम ट्रैकिंग कुकीज़ का उपयोग नहीं करते/),
     ).toBeInTheDocument();
+  });
+
+  it('renders grievance redressal and ADR reporting contacts with a labelled PvPI QR slot', async () => {
+    renderPoliciesPage();
+
+    expect(
+      screen.getByText(/We acknowledge complaints within 48 hours/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/National Consumer Helpline on 1915\./i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Had a side effect from a medicine\?/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', { name: /Official PvPI QR image slot/i }),
+    ).toBeInTheDocument();
+
+    await i18n.changeLanguage('hi');
+    cleanup();
+    renderPoliciesPage();
+    expect(
+      screen.getByText(/हम 48 घंटे के भीतर शिकायत की प्राप्ति स्वीकार करते हैं/),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/किसी दवा से दुष्प्रभाव हुआ\?/)).toBeInTheDocument();
   });
 });

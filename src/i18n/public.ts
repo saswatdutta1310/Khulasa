@@ -185,6 +185,20 @@ export const publicTranslations = {
       privacyHeading: 'Privacy notice',
       privacyBody:
         'You can view this website without logging in. We do not use tracking cookies or ask for your name or prescription. Our hosting provider may keep basic technical logs for security. If you contact us, we use your details only to answer you.',
+      grievanceHeading: 'Grievance redressal',
+      grievanceBody:
+        'Grievance Officer: {{name}}, {{designation}}. Email: {{email}}. Phone: {{phone}}. Address: {{address}}. We acknowledge complaints within 48 hours and aim to resolve them within one month. You receive a copy of your complaint as recorded. Please do not send prescriptions or health records unless we ask through a secure channel. You may also call the National Consumer Helpline on 1915.',
+      grievanceOfficerName: 'Sample Officer',
+      grievanceOfficerDesignation: 'Grievance Officer (Sample)',
+      grievanceOfficerEmail: 'grievance@sample.khulasa.invalid',
+      grievanceOfficerPhone: '+91-522-000-0199',
+      grievanceOfficerAddress: 'Sample Medical Enclave, Lucknow, Uttar Pradesh',
+      adrHeading: 'ADR reporting (PvPI)',
+      adrBody:
+        'Had a side effect from a medicine? Scan the PvPI QR code or call 1800-180-3024 (toll-free, Monday to Friday, 9:00 AM to 5:30 PM). In an emergency, go to the nearest hospital.',
+      pvpiQrSlotTitle: 'Official PvPI QR image slot (IPC)',
+      pvpiQrSlotBody:
+        'Place the official IPC PvPI QR image here at the counter or in production. Never generate a look-alike code.',
     },
   },
   hi: {
@@ -372,6 +386,20 @@ export const publicTranslations = {
       privacyHeading: 'गोपनीयता सूचना',
       privacyBody:
         'आप बिना लॉगिन किए यह वेबसाइट देख सकते हैं। हम ट्रैकिंग कुकीज़ का उपयोग नहीं करते और आपका नाम या पर्चा नहीं माँगते। सुरक्षा के लिए होस्टिंग सेवा बुनियादी तकनीकी लॉग रख सकती है। आप संपर्क करें तो आपकी जानकारी केवल उत्तर देने के लिए उपयोग होगी।',
+      grievanceHeading: 'शिकायत निवारण',
+      grievanceBody:
+        'शिकायत अधिकारी: {{name}}, {{designation}}। ईमेल: {{email}}। फ़ोन: {{phone}}। पता: {{address}}। हम 48 घंटे के भीतर शिकायत की प्राप्ति स्वीकार करते हैं और एक महीने के भीतर समाधान का प्रयास करते हैं। आपको दर्ज की गई शिकायत की प्रति दी जाती है। सुरक्षित माध्यम से माँगे बिना पर्चा या स्वास्थ्य रिकॉर्ड न भेजें। आप राष्ट्रीय उपभोक्ता हेल्पलाइन 1915 पर भी कॉल कर सकते हैं।',
+      grievanceOfficerName: 'नमूना अधिकारी',
+      grievanceOfficerDesignation: 'शिकायत अधिकारी (नमूना)',
+      grievanceOfficerEmail: 'grievance@sample.khulasa.invalid',
+      grievanceOfficerPhone: '+91-522-000-0199',
+      grievanceOfficerAddress: 'नमूना मेडिकल एन्क्लेव, लखनऊ, उत्तर प्रदेश',
+      adrHeading: 'एडीआर रिपोर्टिंग (PvPI)',
+      adrBody:
+        'किसी दवा से दुष्प्रभाव हुआ? PvPI QR कोड स्कैन करें या 1800-180-3024 पर कॉल करें (टोल-फ्री, सोमवार से शुक्रवार, सुबह 9:00 से शाम 5:30)। आपात स्थिति में नज़दीकी अस्पताल जाएँ।',
+      pvpiQrSlotTitle: 'आधिकारिक PvPI QR छवि स्थान (IPC)',
+      pvpiQrSlotBody:
+        'यहाँ आधिकारिक IPC PvPI QR छवि लगाएँ। कभी भी मिलता-जुलता कोड न बनाएँ।',
     },
   },
 } as const;
