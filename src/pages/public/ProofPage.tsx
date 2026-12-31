@@ -91,38 +91,49 @@ export default function ProofPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {branch.licenses.map((license) => (
-                  <TableRow key={license.licenseNumber}>
-                    <TableCell className="font-medium text-foreground">
-                      {license.formType}
-                    </TableCell>
-                    <TableCell className="font-mono text-xs tabular-nums">
-                      {license.licenseNumber}
-                    </TableCell>
-                    <TableCell className="whitespace-normal">
-                      <div className="text-sm text-foreground">
-                        {branchName}
-                      </div>
-                      <div className="text-xs text-muted-foreground">
-                        {branch.address}, {branch.city} {branch.pincode}
-                      </div>
-                    </TableCell>
-                    <TableCell className="font-mono text-xs tabular-nums">
-                      {license.validUntil}
-                    </TableCell>
-                    <TableCell>
-                      <Badge
-                        variant={
-                          license.status === 'renewal_pending'
-                            ? 'due'
-                            : 'outline'
-                        }
-                      >
-                        {t(`proof.licenceStatus.${license.status}`)}
-                      </Badge>
+                {branch.licenses.length === 0 ? (
+                  <TableRow>
+                    <TableCell
+                      colSpan={5}
+                      className="py-6 text-center text-sm text-muted-foreground"
+                    >
+                      {t('branchLanding.noLicencesDisclosed')}
                     </TableCell>
                   </TableRow>
-                ))}
+                ) : (
+                  branch.licenses.map((license) => (
+                    <TableRow key={license.licenseNumber}>
+                      <TableCell className="font-medium text-foreground">
+                        {license.formType}
+                      </TableCell>
+                      <TableCell className="font-mono text-xs tabular-nums">
+                        {license.licenseNumber}
+                      </TableCell>
+                      <TableCell className="whitespace-normal">
+                        <div className="text-sm text-foreground">
+                          {branchName}
+                        </div>
+                        <div className="text-xs text-muted-foreground">
+                          {branch.address}, {branch.city} {branch.pincode}
+                        </div>
+                      </TableCell>
+                      <TableCell className="font-mono text-xs tabular-nums">
+                        {license.validUntil}
+                      </TableCell>
+                      <TableCell>
+                        <Badge
+                          variant={
+                            license.status === 'renewal_pending'
+                              ? 'due'
+                              : 'outline'
+                          }
+                        >
+                          {t(`proof.licenceStatus.${license.status}`)}
+                        </Badge>
+                      </TableCell>
+                    </TableRow>
+                  ))
+                )}
               </TableBody>
             </Table>
           </CardContent>

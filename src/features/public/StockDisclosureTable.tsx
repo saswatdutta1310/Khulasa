@@ -12,6 +12,7 @@ import {
 } from '@tanstack/react-table';
 import { Download, FileWarning, Search, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { PublicEmptyState } from '@/components/PublicStatePanel';
 import { ScheduleBadge } from '@/components/ScheduleBadge';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
@@ -377,11 +378,28 @@ export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
           <TableBody>
             {rows.length === 0 ? (
               <TableRow>
-                <TableCell
-                  colSpan={columns.length}
-                  className="py-8 text-center text-sm text-muted-foreground"
-                >
-                  {t('stock.emptyState')}
+                <TableCell colSpan={columns.length} className="p-4">
+                  <PublicEmptyState
+                    className="border-0 py-6"
+                    message={
+                      branch.stock.length === 0
+                        ? t('stock.noStockDisclosed')
+                        : t('stock.emptyState')
+                    }
+                    action={
+                      hasActiveFilters ? (
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={clearAllFilters}
+                        >
+                          <X className="size-3.5" aria-hidden="true" />
+                          {t('stock.clearFilters')}
+                        </Button>
+                      ) : null
+                    }
+                  />
                 </TableCell>
               </TableRow>
             ) : (
@@ -405,8 +423,27 @@ export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
         aria-label={t('stock.heading')}
       >
         {rows.length === 0 ? (
-          <li className="rounded-lg border border-border bg-card px-4 py-8 text-center text-sm text-muted-foreground">
-            {t('stock.emptyState')}
+          <li>
+            <PublicEmptyState
+              message={
+                branch.stock.length === 0
+                  ? t('stock.noStockDisclosed')
+                  : t('stock.emptyState')
+              }
+              action={
+                hasActiveFilters ? (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={clearAllFilters}
+                  >
+                    <X className="size-3.5" aria-hidden="true" />
+                    {t('stock.clearFilters')}
+                  </Button>
+                ) : null
+              }
+            />
           </li>
         ) : (
           rows.map((row) => {

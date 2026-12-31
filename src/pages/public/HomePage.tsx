@@ -9,6 +9,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { DateStamp } from '@/components/DateStamp';
+import { PublicEmptyState } from '@/components/PublicStatePanel';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { SAMPLE_BRANCHES, getBranchBySlug } from '@/data/branches';
@@ -66,62 +67,66 @@ export default function HomePage() {
               ) : null}
             </div>
 
-            <div className="grid gap-3">
-              {SAMPLE_BRANCHES.map((branch) => {
-                const isSelected = branch.slug === selectedBranch?.slug;
-                const name = isHindi ? branch.nameHi : branch.name;
+            {SAMPLE_BRANCHES.length === 0 ? (
+              <PublicEmptyState message={t('home.emptyBranches')} />
+            ) : (
+              <div className="grid gap-3">
+                {SAMPLE_BRANCHES.map((branch) => {
+                  const isSelected = branch.slug === selectedBranch?.slug;
+                  const name = isHindi ? branch.nameHi : branch.name;
 
-                return (
-                  <button
-                    key={branch.slug}
-                    type="button"
-                    aria-pressed={isSelected}
-                    onClick={() => setSelectedSlug(branch.slug)}
-                    className={cn(
-                      'flex w-full items-start justify-between gap-4 rounded-lg border p-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
-                      isSelected
-                        ? 'border-primary bg-accent/60'
-                        : 'border-border bg-card hover:bg-accent/30',
-                    )}
-                  >
-                    <div className="min-w-0 space-y-1.5">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <Badge variant="secondary">
-                          {t(`branchLanding.type.${branch.type}`)}
-                        </Badge>
-                        <span className="text-xs text-muted-foreground">
-                          {branch.city} ·{' '}
-                          <span className="font-mono tabular-nums">
-                            {branch.pincode}
+                  return (
+                    <button
+                      key={branch.slug}
+                      type="button"
+                      aria-pressed={isSelected}
+                      onClick={() => setSelectedSlug(branch.slug)}
+                      className={cn(
+                        'flex w-full items-start justify-between gap-4 rounded-lg border p-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+                        isSelected
+                          ? 'border-primary bg-accent/60'
+                          : 'border-border bg-card hover:bg-accent/30',
+                      )}
+                    >
+                      <div className="min-w-0 space-y-1.5">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <Badge variant="secondary">
+                            {t(`branchLanding.type.${branch.type}`)}
+                          </Badge>
+                          <span className="text-xs text-muted-foreground">
+                            {branch.city} ·{' '}
+                            <span className="font-mono tabular-nums">
+                              {branch.pincode}
+                            </span>
                           </span>
+                        </div>
+                        <p className="text-sm font-semibold break-words text-foreground sm:text-base">
+                          {name}
+                        </p>
+                      </div>
+
+                      <div className="flex shrink-0 items-center gap-3">
+                        <DateStamp
+                          daysAgo={branch.lastUpdatedDaysAgo}
+                          size="sm"
+                        />
+                        <span
+                          className={cn(
+                            'flex size-6 items-center justify-center rounded-full border',
+                            isSelected
+                              ? 'border-primary bg-primary text-primary-foreground'
+                              : 'border-border bg-background text-transparent',
+                          )}
+                          aria-hidden="true"
+                        >
+                          <Check className="size-3.5" />
                         </span>
                       </div>
-                      <p className="text-sm font-semibold break-words text-foreground sm:text-base">
-                        {name}
-                      </p>
-                    </div>
-
-                    <div className="flex shrink-0 items-center gap-3">
-                      <DateStamp
-                        daysAgo={branch.lastUpdatedDaysAgo}
-                        size="sm"
-                      />
-                      <span
-                        className={cn(
-                          'flex size-6 items-center justify-center rounded-full border',
-                          isSelected
-                            ? 'border-primary bg-primary text-primary-foreground'
-                            : 'border-border bg-background text-transparent',
-                        )}
-                        aria-hidden="true"
-                      >
-                        <Check className="size-3.5" />
-                      </span>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </section>
 
           {selectedBranch ? (

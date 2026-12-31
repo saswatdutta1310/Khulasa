@@ -1,6 +1,7 @@
 export const publicTranslations = {
   en: {
     sampleDataRibbon: 'Sample data — demonstration only',
+    loadingState: 'Loading disclosure register...',
     brandName: 'Khulasa',
     brandSubtitle: 'Pharmacy Disclosure Register · Uttar Pradesh',
     homeTitle: 'Khulasa Pharmacy Disclosure Directory',
@@ -90,6 +91,8 @@ export const publicTranslations = {
         renewal_pending: 'Renewal pending',
       },
       viewProofDetails: 'View licence & register details',
+      noLicencesDisclosed:
+        'No licences are currently disclosed for this branch.',
       pharmacistHeading: 'Registered pharmacist',
       portraitPlaceholder: 'Sample portrait placeholder',
       registrationLabel: 'Reg. No.',
@@ -128,6 +131,8 @@ export const publicTranslations = {
         out_of_stock: 'Out of stock',
       },
       emptyState: 'No medicines match the current filters.',
+      noStockDisclosed:
+        'No stock items are currently disclosed for this branch.',
       rowCount: 'Showing {{shown}} of {{total}} items',
       searchLabel: 'Search medicines',
       searchPlaceholder: 'Search by generic or brand name',
@@ -222,6 +227,7 @@ export const publicTranslations = {
       pickerHeading: 'Sample branches',
       pickerHint:
         'Select a sample branch to preview its public page and owner tools.',
+      emptyBranches: 'No sample branches are currently available.',
       openBranchPage: 'Open branch page',
       phonePreviewLabel: 'Live phone preview',
       phonePreviewUrl: '/b/{{slug}}',
@@ -294,6 +300,7 @@ export const publicTranslations = {
   },
   hi: {
     sampleDataRibbon: 'नमूना डेटा — केवल प्रदर्शन के लिए',
+    loadingState: 'प्रकटीकरण रजिस्टर लोड हो रहा है...',
     brandName: 'खुलासा',
     brandSubtitle: 'फ़ार्मेसी प्रकटीकरण रजिस्टर · उत्तर प्रदेश',
     homeTitle: 'खुलासा फ़ार्मेसी प्रकटीकरण निर्देशिका',
@@ -383,6 +390,7 @@ export const publicTranslations = {
         renewal_pending: 'नवीनीकरण लंबित',
       },
       viewProofDetails: 'लाइसेंस और रजिस्टर विवरण देखें',
+      noLicencesDisclosed: 'इस शाखा के लिए अभी कोई लाइसेंस प्रकट नहीं किया गया है।',
       pharmacistHeading: 'पंजीकृत फ़ार्मासिस्ट',
       portraitPlaceholder: 'नमूना फ़ोटो स्थान',
       registrationLabel: 'पंजीकरण सं.',
@@ -421,6 +429,7 @@ export const publicTranslations = {
         out_of_stock: 'स्टॉक समाप्त',
       },
       emptyState: 'वर्तमान फ़िल्टर से कोई दवाई मेल नहीं खाती।',
+      noStockDisclosed: 'इस शाखा के लिए अभी कोई स्टॉक प्रविष्टि प्रकट नहीं की गई है।',
       rowCount: '{{total}} में से {{shown}} प्रविष्टियाँ दिखाई जा रही हैं',
       searchLabel: 'दवाइयाँ खोजें',
       searchPlaceholder: 'जेनेरिक या ब्रांड नाम से खोजें',
@@ -513,6 +522,7 @@ export const publicTranslations = {
         'अंग्रेज़ी और हिन्दी में अपने काउंटर लाइसेंस, पंजीकृत फ़ार्मासिस्ट और दैनिक स्टॉक उपलब्धता साझा करें।',
       pickerHeading: 'नमूना शाखाएँ',
       pickerHint: 'सार्वजनिक पृष्ठ और स्वामी उपकरण देखने के लिए एक नमूना शाखा चुनें।',
+      emptyBranches: 'अभी कोई नमूना शाखा उपलब्ध नहीं है।',
       openBranchPage: 'शाखा पृष्ठ खोलें',
       phonePreviewLabel: 'लाइव फ़ोन पूर्वावलोकन',
       phonePreviewUrl: '/b/{{slug}}',

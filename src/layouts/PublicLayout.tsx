@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { PublicFooter } from '@/components/PublicFooter';
 import { PublicHeader } from '@/components/PublicHeader';
+import { PublicLoadingState } from '@/components/PublicStatePanel';
 import { SampleDataRibbon } from '@/components/SampleDataRibbon';
 import { cn } from '@/lib/utils';
 
@@ -10,6 +11,7 @@ export interface PublicLayoutProps {
   branchSlug?: string;
   branchName?: string;
   showSampleRibbon?: boolean;
+  isLoading?: boolean;
   className?: string;
 }
 
@@ -18,6 +20,7 @@ export function PublicLayout({
   branchSlug,
   branchName,
   showSampleRibbon = false,
+  isLoading = false,
   className,
 }: PublicLayoutProps) {
   const { t } = useTranslation('public');
@@ -40,7 +43,7 @@ export function PublicLayout({
           className,
         )}
       >
-        {children}
+        {isLoading ? <PublicLoadingState /> : children}
       </div>
       <PublicFooter branchSlug={branchSlug} />
     </div>

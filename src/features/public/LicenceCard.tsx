@@ -22,33 +22,41 @@ export function LicenceCard({ branchSlug, licenses }: LicenceCardProps) {
         </CardTitle>
       </CardHeader>
       <CardContent className="p-0">
-        <ul className="divide-y divide-border">
-          {licenses.map((license) => (
-            <li
-              key={license.licenseNumber}
-              className="flex flex-wrap items-center justify-between gap-3 px-6 py-4"
-            >
-              <div className="space-y-1">
-                <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                  {license.formType}
-                </p>
-                <p className="font-mono text-sm font-medium text-foreground tabular-nums">
-                  {license.licenseNumber}
-                </p>
-                <p className="font-mono text-xs text-muted-foreground tabular-nums">
-                  {t('branchLanding.validUntil', { date: license.validUntil })}
-                </p>
-              </div>
-              <Badge
-                variant={
-                  license.status === 'renewal_pending' ? 'due' : 'outline'
-                }
+        {licenses.length === 0 ? (
+          <p className="px-6 py-6 text-sm text-muted-foreground">
+            {t('branchLanding.noLicencesDisclosed')}
+          </p>
+        ) : (
+          <ul className="divide-y divide-border">
+            {licenses.map((license) => (
+              <li
+                key={license.licenseNumber}
+                className="flex flex-wrap items-center justify-between gap-3 px-6 py-4"
               >
-                {t(`branchLanding.licenceStatus.${license.status}`)}
-              </Badge>
-            </li>
-          ))}
-        </ul>
+                <div className="space-y-1">
+                  <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                    {license.formType}
+                  </p>
+                  <p className="font-mono text-sm font-medium text-foreground tabular-nums">
+                    {license.licenseNumber}
+                  </p>
+                  <p className="font-mono text-xs text-muted-foreground tabular-nums">
+                    {t('branchLanding.validUntil', {
+                      date: license.validUntil,
+                    })}
+                  </p>
+                </div>
+                <Badge
+                  variant={
+                    license.status === 'renewal_pending' ? 'due' : 'outline'
+                  }
+                >
+                  {t(`branchLanding.licenceStatus.${license.status}`)}
+                </Badge>
+              </li>
+            ))}
+          </ul>
+        )}
         <div className="border-t border-border px-6 py-3">
           <Link
             to={`/b/${branchSlug}/proof`}
