@@ -79,4 +79,19 @@ describe('CounterPoster', () => {
       screen.getByTestId('poster-qr-frame').querySelector('svg'),
     ).toHaveAttribute('width', '176');
   });
+
+  it('marks only the poster as print root and excludes the toolbar', () => {
+    render(
+      <MemoryRouter initialEntries={[`/b/${hospital.slug}/poster`]}>
+        <Routes>
+          <Route path="/b/:slug/poster" element={<PosterPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    const poster = screen.getByRole('article');
+    expect(poster).toHaveClass('poster-print-root');
+    const printBtn = screen.getByRole('button', { name: /print poster/i });
+    expect(printBtn.closest('.poster-print-root')).toBeNull();
+  });
 });

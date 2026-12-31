@@ -3,6 +3,7 @@ import { Clock, FileCheck2, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import type { Branch } from '@/lib/types';
 import { ownerTranslations } from '@/i18n/owner';
+import './poster.css';
 
 export type PaperSize = 'a4' | 'a5';
 
@@ -31,8 +32,8 @@ export function CounterPoster({
       data-paper-size={paperSize}
       className={
         isA5
-          ? 'mx-auto flex w-full max-w-[148mm] flex-col justify-between rounded-xl border-2 border-[#164234] bg-[#faf7f0] p-5 text-[#13251e] shadow-sm'
-          : 'mx-auto flex w-full max-w-[210mm] flex-col justify-between rounded-xl border-2 border-[#164234] bg-[#faf7f0] p-8 text-[#13251e] shadow-sm'
+          ? 'poster-print-root mx-auto flex w-full max-w-[148mm] flex-col justify-between rounded-xl border-2 border-[#164234] bg-[#faf7f0] p-5 text-[#13251e] shadow-sm'
+          : 'poster-print-root mx-auto flex w-full max-w-[210mm] flex-col justify-between rounded-xl border-2 border-[#164234] bg-[#faf7f0] p-8 text-[#13251e] shadow-sm'
       }
     >
       {/* Header */}

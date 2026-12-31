@@ -1,0 +1,58 @@
+@page poster-a4 {
+  size: A4 portrait;
+  margin: 8mm;
+}
+
+@page poster-a5 {
+  size: A5 portrait;
+  margin: 6mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color-scheme: light;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .poster-print-root,
+  .poster-print-root * {
+    visibility: visible !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .poster-print-root {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    margin: 0 auto !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .poster-print-root[data-paper-size='a4'] {
+    page: poster-a4;
+    width: 194mm;
+    max-width: 194mm;
+    min-height: 277mm;
+  }
+
+  .poster-print-root[data-paper-size='a5'] {
+    page: poster-a5;
+    width: 136mm;
+    max-width: 136mm;
+    min-height: 196mm;
+  }
+}
