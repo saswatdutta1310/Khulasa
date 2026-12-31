@@ -268,7 +268,7 @@ export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
         <AlertDescription>{t('stock.prescriptionNoticeBody')}</AlertDescription>
       </Alert>
 
-      <div className="sticky top-16 z-30 grid gap-4 rounded-3xl glass p-5 sm:grid-cols-2 md:top-[5.25rem] lg:grid-cols-4">
+      <div className="sticky top-16 z-30 grid gap-4 rounded-3xl border border-rule bg-card/95 p-5 shadow-[0_18px_34px_-30px_rgb(10_33_26/0.55)] backdrop-blur-xl sm:grid-cols-2 md:top-[5.25rem] lg:grid-cols-4">
         <div className="space-y-1.5 sm:col-span-2 lg:col-span-1">
           <Label htmlFor="stock-search">{t('stock.searchLabel')}</Label>
           <div className="relative">
