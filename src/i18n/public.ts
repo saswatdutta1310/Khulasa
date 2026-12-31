@@ -31,7 +31,6 @@ export const publicTranslations = {
       closeMenu: 'Close register menu',
       mobilePanelLabel: 'Register menu',
       quickSearch: 'Search the register',
-      quickSearchPlaceholder: 'Search medicines',
       backToTop: 'Back to top',
     },
     searchPalette: {
@@ -425,7 +424,6 @@ export const publicTranslations = {
       closeMenu: 'रजिस्टर मेनू बंद करें',
       mobilePanelLabel: 'रजिस्टर मेनू',
       quickSearch: 'रजिस्टर में खोजें',
-      quickSearchPlaceholder: 'दवाइयाँ खोजें',
       backToTop: 'ऊपर जाएँ',
     },
     searchPalette: {
