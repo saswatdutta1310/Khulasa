@@ -5,6 +5,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { LanguageToggle } from '@/components/LanguageToggle';
 import { SearchPalette } from '@/components/SearchPalette';
 import { useScrolled } from '@/components/motion-hooks';
+import { Separator } from '@/components/ui/separator';
 import {
   Sheet,
   SheetContent,
@@ -156,6 +157,8 @@ export function PublicHeader({
                   </NavLink>
                 ))}
               </nav>
+
+              <Separator />
 
               <a
                 href={`tel:${branch.phone.replace(/\s+/g, '')}`}

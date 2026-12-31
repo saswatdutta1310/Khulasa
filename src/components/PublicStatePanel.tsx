@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Inbox, Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 
 export interface PublicLoadingStateProps {
@@ -32,9 +33,9 @@ export function PublicLoadingState({
         <span>{message}</span>
       </div>
       <div className="space-y-3" aria-hidden="true">
-        <div className="h-4 w-2/3 animate-pulse rounded-full bg-muted motion-reduce:animate-none" />
-        <div className="h-4 w-full animate-pulse rounded-full bg-muted motion-reduce:animate-none" />
-        <div className="h-4 w-4/5 animate-pulse rounded-full bg-muted motion-reduce:animate-none" />
+        <Skeleton className="h-4 w-2/3" />
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-4 w-4/5" />
       </div>
     </div>
   );
