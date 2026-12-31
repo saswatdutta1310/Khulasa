@@ -180,6 +180,22 @@ export const ownerTranslations = {
       noRenewalReminders: 'No upcoming renewal reminders.',
       licenceRenewalPendingItem:
         '{{formType}} renewal pending ({{licenceNumber}})',
+      complianceHeading: 'Schedule H1 & X Compliance',
+      h1RegisterHeading: 'Schedule H1 Register Preview',
+      h1PrivacyBadge: 'PII Masked',
+      h1RegisterSubtitle:
+        'Sample register preview. Patient and prescriber identifiers are never displayed.',
+      h1NoEntries: 'No sample Schedule H1 entries for this branch.',
+      h1DateCol: 'Date',
+      h1MedicineCol: 'Medicine',
+      h1QtyCol: 'Qty',
+      h1PatientCol: 'Patient',
+      h1PrescriberCol: 'Prescriber',
+      hiddenInDemo: 'Hidden in demo',
+      scheduleXHeading: 'Schedule X Checklist',
+      scheduleXSubtitle:
+        'In-browser verification checklist for Schedule X storage and records.',
+      scheduleXProgress: '{{checked}} / {{total}} checked',
     },
   },
   hi: {
@@ -358,6 +374,22 @@ export const ownerTranslations = {
       noRenewalReminders: 'कोई आगामी नवीनीकरण अनुस्मारक नहीं।',
       licenceRenewalPendingItem:
         '{{formType}} नवीनीकरण लंबित ({{licenceNumber}})',
+      complianceHeading: 'शेड्यूल H1 और X अनुपालन',
+      h1RegisterHeading: 'शेड्यूल H1 रजिस्टर पूर्वावलोकन',
+      h1PrivacyBadge: 'निजी जानकारी छिपाई गई',
+      h1RegisterSubtitle:
+        'नमूना रजिस्टर पूर्वावलोकन। रोगी और चिकित्सक की पहचान कभी नहीं दिखाई जाती।',
+      h1NoEntries: 'इस शाखा के लिए कोई नमूना शेड्यूल H1 प्रविष्टि नहीं है।',
+      h1DateCol: 'तिथि',
+      h1MedicineCol: 'दवा',
+      h1QtyCol: 'मात्रा',
+      h1PatientCol: 'रोगी',
+      h1PrescriberCol: 'चिकित्सक',
+      hiddenInDemo: 'डेमो में छिपाया गया',
+      scheduleXHeading: 'शेड्यूल X जाँच सूची',
+      scheduleXSubtitle:
+        'शेड्यूल X भंडारण और रिकॉर्ड के लिए ब्राउज़र-आधारित सत्यापन सूची।',
+      scheduleXProgress: '{{checked}} / {{total}} जाँचे गए',
     },
   },
 } as const;

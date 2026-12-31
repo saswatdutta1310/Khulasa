@@ -344,4 +344,27 @@ describe('ConsolePage', () => {
     expect(screen.getByText(/overdue/i)).toBeInTheDocument();
     expect(screen.getByText(/form 20 renewal pending/i)).toBeInTheDocument();
   });
+
+  it('renders Schedule H1 register preview with hidden PII and interactive Schedule X checklist', () => {
+    render(
+      <MemoryRouter>
+        <ConsolePage />
+      </MemoryRouter>,
+    );
+
+    expect(
+      screen.getByText(/schedule h1 register preview/i),
+    ).toBeInTheDocument();
+    const hiddenCells = screen.getAllByText('Hidden in demo');
+    expect(hiddenCells.length).toBeGreaterThanOrEqual(2);
+
+    expect(screen.getByText(/schedule x checklist/i)).toBeInTheDocument();
+    expect(screen.getByText('0 / 4 checked')).toBeInTheDocument();
+
+    const lockCheckbox = screen.getByRole('checkbox', {
+      name: /schedule x stock stored in separate locked cabinet/i,
+    });
+    fireEvent.click(lockCheckbox);
+    expect(screen.getByText('1 / 4 checked')).toBeInTheDocument();
+  });
 });

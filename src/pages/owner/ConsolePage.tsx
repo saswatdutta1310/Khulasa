@@ -18,6 +18,7 @@ import { StockDiffPanel } from '@/features/owner/StockDiffPanel';
 import { compareStockWithBranch } from '@/features/owner/stockDiff';
 import { ConsoleOverviewCards } from '@/features/owner/ConsoleOverviewCards';
 import { PublicExportPanel } from '@/features/owner/PublicExportPanel';
+import { ScheduleCompliancePanel } from '@/features/owner/ScheduleCompliancePanel';
 import { StockDropZone } from '@/features/owner/StockDropZone';
 import { StockPreviewTable } from '@/features/owner/StockPreviewTable';
 import { validateStockBatch, type StockRowInput } from '@/lib/validation';
@@ -179,6 +180,11 @@ export default function ConsolePage() {
       </div>
 
       <ConsoleOverviewCards branch={selectedBranch} />
+
+      <ScheduleCompliancePanel
+        key={selectedBranch.slug}
+        branchSlug={selectedBranch.slug}
+      />
 
       {parseError && (
         <div
