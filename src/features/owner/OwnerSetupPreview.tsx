@@ -57,10 +57,7 @@ export function OwnerSetupPreview({ base, draft }: OwnerSetupPreviewProps) {
             <dt className="text-xs text-muted-foreground">
               {t('setup.preview.address')}
             </dt>
-            <dd className="text-foreground">
-              {branch.address}, {branch.city}, {branch.district} -{' '}
-              {branch.pincode}
-            </dd>
+            <dd className="text-foreground">{formatAddress(branch)}</dd>
           </div>
           <div>
             <dt className="text-xs text-muted-foreground">
@@ -170,4 +167,16 @@ export function OwnerSetupPreview({ base, draft }: OwnerSetupPreviewProps) {
       </CardContent>
     </Card>
   );
+}
+
+function formatAddress(branch: Branch): string {
+  const address = branch.address.trim();
+  const city = branch.city.trim();
+  const district = branch.district.trim();
+  const lower = address.toLowerCase();
+  const parts = [address];
+  if (city && !lower.includes(city.toLowerCase())) parts.push(city);
+  if (district && !lower.includes(district.toLowerCase())) parts.push(district);
+  parts.push(`PIN ${branch.pincode}`);
+  return parts.join(', ');
 }

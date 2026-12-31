@@ -217,13 +217,23 @@ export function OwnerSetupForm() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <Button asChild variant="outline" size="sm">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+          <Button
+            asChild
+            variant="outline"
+            size="sm"
+            className="w-full sm:w-auto"
+          >
             <Link to={`/b/${selectedBranch.slug}`}>
               {t('setup.openPublicSite')}
             </Link>
           </Button>
-          <Button asChild variant="outline" size="sm">
+          <Button
+            asChild
+            variant="outline"
+            size="sm"
+            className="w-full sm:w-auto"
+          >
             <Link to="/console">{t('setup.openStockConsole')}</Link>
           </Button>
           <LanguageToggle />
