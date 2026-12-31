@@ -36,7 +36,25 @@ export const publicTranslations = {
       en: 'EN',
       hi: 'हिन्दी',
       switchToEn: 'Switch language to English',
-      switchToHi: 'भाषा को हिन्दी में बदलें',
+      switchToHi: 'Switch language to Hindi',
+    },
+    schedule: {
+      OTC: {
+        code: 'OTC',
+        label: 'Over the counter',
+      },
+      H: {
+        code: 'Rx · H',
+        label: 'Schedule H — Prescription required',
+      },
+      H1: {
+        code: 'Rx · H1',
+        label: 'Schedule H1 — Restricted register',
+      },
+      X: {
+        code: 'Rx · X',
+        label: 'Schedule X — Narcotic / psychotropic',
+      },
     },
   },
   hi: {
@@ -77,6 +95,24 @@ export const publicTranslations = {
       hi: 'हिन्दी',
       switchToEn: 'भाषा को अंग्रेज़ी में बदलें',
       switchToHi: 'भाषा को हिन्दी में बदलें',
+    },
+    schedule: {
+      OTC: {
+        code: 'OTC',
+        label: 'बिना पर्ची (ओवर द काउंटर)',
+      },
+      H: {
+        code: 'Rx · H',
+        label: 'अनुसूची H — पर्ची आवश्यक',
+      },
+      H1: {
+        code: 'Rx · H1',
+        label: 'अनुसूची H1 — प्रतिबंधित रजिस्टर',
+      },
+      X: {
+        code: 'Rx · X',
+        label: 'अनुसूची X — विशेष नियंत्रित दवा',
+      },
     },
   },
 } as const;

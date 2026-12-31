@@ -11,8 +11,8 @@ describe('LanguageToggle', () => {
   it('highlights the active language and switches between EN and HI', () => {
     render(<LanguageToggle />);
 
-    const enButton = screen.getByRole('button', { name: /english/i });
-    const hiButton = screen.getByRole('button', { name: /हिन्दी/i });
+    const enButton = screen.getByRole('button', { name: /english|अंग्रेज़ी/i });
+    const hiButton = screen.getByRole('button', { name: /hindi|हिन्दी/i });
 
     expect(enButton).toHaveAttribute('aria-pressed', 'true');
     expect(hiButton).toHaveAttribute('aria-pressed', 'false');
