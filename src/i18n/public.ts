@@ -221,6 +221,15 @@ export const publicTranslations = {
       phonePreviewUrl: '/b/{{slug}}',
       previewLicencesLabel: 'Disclosed licences',
       previewPharmacistLabel: 'Pharmacist',
+      ownerToolsHeading: 'Owner tools',
+      ownerToolsHint:
+        'Links to the demonstration console, printable counter poster, and inspection file.',
+      consoleLinkTitle: 'Owner console',
+      consoleLinkDesc: 'Upload sample stock CSV and review changes',
+      posterLinkTitle: 'Counter QR poster',
+      posterLinkDesc: 'Printable counter sheet for the selected branch',
+      inspectionLinkTitle: 'Inspection file',
+      inspectionLinkDesc: 'Disclosed licences, pharmacist, and update log',
     },
   },
   hi: {
@@ -443,6 +452,15 @@ export const publicTranslations = {
       phonePreviewUrl: '/b/{{slug}}',
       previewLicencesLabel: 'प्रकट लाइसेंस',
       previewPharmacistLabel: 'फ़ार्मासिस्ट',
+      ownerToolsHeading: 'स्वामी उपकरण',
+      ownerToolsHint:
+        'प्रदर्शन कंसोल, प्रिंट करने योग्य काउंटर पोस्टर और निरीक्षण फ़ाइल के लिंक।',
+      consoleLinkTitle: 'स्वामी कंसोल',
+      consoleLinkDesc: 'नमूना स्टॉक CSV अपलोड करें और बदलाव देखें',
+      posterLinkTitle: 'काउंटर QR पोस्टर',
+      posterLinkDesc: 'चयनित शाखा के लिए प्रिंट करने योग्य काउंटर शीट',
+      inspectionLinkTitle: 'निरीक्षण फ़ाइल',
+      inspectionLinkDesc: 'प्रकट लाइसेंस, फ़ार्मासिस्ट और अपडेट लॉग',
     },
   },
 } as const;

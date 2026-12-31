@@ -58,4 +58,29 @@ describe('HomePage', () => {
     expect(preview).toHaveTextContent('Civil Lines Retail Chemist (Sample)');
     expect(preview).toHaveTextContent('UP-PRJ-20-SAMPLE-201');
   });
+
+  it('links to console, counter poster, and inspection file for the selected branch', () => {
+    renderHomePage();
+
+    expect(
+      screen.getByRole('link', { name: /Owner console/i }),
+    ).toHaveAttribute('href', '/console');
+    expect(
+      screen.getByRole('link', { name: /Counter QR poster/i }),
+    ).toHaveAttribute('href', '/b/gomti-hospital-pharmacy/poster');
+    expect(
+      screen.getByRole('link', { name: /Inspection file/i }),
+    ).toHaveAttribute('href', '/b/gomti-hospital-pharmacy/inspection');
+
+    fireEvent.click(
+      screen.getByRole('button', { name: /Kashi Gate Medical Store/i }),
+    );
+
+    expect(
+      screen.getByRole('link', { name: /Counter QR poster/i }),
+    ).toHaveAttribute('href', '/b/kashi-medical-store/poster');
+    expect(
+      screen.getByRole('link', { name: /Inspection file/i }),
+    ).toHaveAttribute('href', '/b/kashi-medical-store/inspection');
+  });
 });

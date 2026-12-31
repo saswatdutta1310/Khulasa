@@ -1,4 +1,10 @@
-import { ArrowUpRight, Check } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Check,
+  ClipboardList,
+  FolderCheck,
+  QrCode,
+} from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
@@ -110,6 +116,93 @@ export default function HomePage() {
             })}
           </div>
         </section>
+
+        {selectedBranch ? (
+          <section aria-labelledby="owner-tools-heading" className="space-y-3">
+            <div className="space-y-1">
+              <h2
+                id="owner-tools-heading"
+                className="text-base font-semibold text-foreground"
+              >
+                {t('home.ownerToolsHeading')}
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                {t('home.ownerToolsHint')}
+              </p>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-3">
+              <Link
+                to="/console"
+                className="group flex flex-col justify-between gap-2 rounded-lg border border-border bg-card p-4 transition-colors hover:bg-accent/40"
+              >
+                <div className="space-y-1.5">
+                  <ClipboardList
+                    className="size-4 text-primary"
+                    aria-hidden="true"
+                  />
+                  <p className="text-sm font-semibold text-foreground">
+                    {t('home.consoleLinkTitle')}
+                  </p>
+                  <p className="text-xs leading-relaxed text-muted-foreground">
+                    {t('home.consoleLinkDesc')}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1 text-xs font-medium text-primary">
+                  <span>/console</span>
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </span>
+              </Link>
+
+              <Link
+                to={`/b/${selectedBranch.slug}/poster`}
+                className="group flex flex-col justify-between gap-2 rounded-lg border border-border bg-card p-4 transition-colors hover:bg-accent/40"
+              >
+                <div className="space-y-1.5">
+                  <QrCode className="size-4 text-primary" aria-hidden="true" />
+                  <p className="text-sm font-semibold text-foreground">
+                    {t('home.posterLinkTitle')}
+                  </p>
+                  <p className="text-xs leading-relaxed text-muted-foreground">
+                    {t('home.posterLinkDesc')}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1 font-mono text-[11px] text-primary">
+                  <span>{`/b/${selectedBranch.slug}/poster`}</span>
+                  <ArrowUpRight
+                    className="size-3.5 shrink-0"
+                    aria-hidden="true"
+                  />
+                </span>
+              </Link>
+
+              <Link
+                to={`/b/${selectedBranch.slug}/inspection`}
+                className="group flex flex-col justify-between gap-2 rounded-lg border border-border bg-card p-4 transition-colors hover:bg-accent/40"
+              >
+                <div className="space-y-1.5">
+                  <FolderCheck
+                    className="size-4 text-primary"
+                    aria-hidden="true"
+                  />
+                  <p className="text-sm font-semibold text-foreground">
+                    {t('home.inspectionLinkTitle')}
+                  </p>
+                  <p className="text-xs leading-relaxed text-muted-foreground">
+                    {t('home.inspectionLinkDesc')}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1 font-mono text-[11px] text-primary">
+                  <span>{`/b/${selectedBranch.slug}/inspection`}</span>
+                  <ArrowUpRight
+                    className="size-3.5 shrink-0"
+                    aria-hidden="true"
+                  />
+                </span>
+              </Link>
+            </div>
+          </section>
+        ) : null}
 
         {selectedBranch ? <HomePhonePreview branch={selectedBranch} /> : null}
       </div>
