@@ -245,6 +245,14 @@ export const ownerTranslations = {
         older_adult: 'Older adult (60+)',
       },
       clearButton: 'Clear answers',
+      noteHeading: 'Short note to read out',
+      noteSubheading:
+        'Read this aloud when you call PvPI helpline 1800-180-3024.',
+      noteLangEn: 'English note',
+      noteLangHi: 'Hindi note',
+      callButton: 'Call PvPI helpline 1800-180-3024',
+      noMedicalAdviceNotice:
+        'This tool only helps you organize a note for the helpline. It does not give medical advice.',
     },
   },
   hi: {
@@ -488,6 +496,13 @@ export const ownerTranslations = {
         older_adult: 'वरिष्ठ (60+)',
       },
       clearButton: 'उत्तर साफ़ करें',
+      noteHeading: 'पढ़कर सुनाने के लिए संक्षिप्त नोट',
+      noteSubheading: 'PvPI हेल्पलाइन 1800-180-3024 पर कॉल करते समय इसे पढ़कर सुनाएं।',
+      noteLangEn: 'अंग्रेज़ी नोट',
+      noteLangHi: 'हिंदी नोट',
+      callButton: 'PvPI हेल्पलाइन 1800-180-3024 पर कॉल करें',
+      noMedicalAdviceNotice:
+        'यह टूल केवल हेल्पलाइन के लिए नोट तैयार करने में मदद करता है। यह कोई चिकित्सीय सलाह नहीं देता।',
     },
   },
 } as const;

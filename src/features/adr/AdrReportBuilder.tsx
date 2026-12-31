@@ -1,20 +1,32 @@
 import { useState } from 'react';
-import { AlertTriangle, RotateCcw } from 'lucide-react';
+import { AlertTriangle, Phone, RotateCcw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { buildPvpiReadoutNote, type NoteLanguage } from './reportNote';
 import {
   AGE_GROUP_OPTIONS,
   INITIAL_ADR_FORM_VALUES,
+  PVPI_HELPLINE_TEL,
   WHEN_STARTED_OPTIONS,
   type AdrFormValues,
 } from './reportTypes';
 
 export function AdrReportBuilder() {
-  const { t } = useTranslation('owner');
+  const { i18n, t } = useTranslation('owner');
   const [values, setValues] = useState<AdrFormValues>(INITIAL_ADR_FORM_VALUES);
+  const defaultNoteLang: NoteLanguage = (
+    i18n.resolvedLanguage ?? i18n.language
+  ).startsWith('hi')
+    ? 'hi'
+    : 'en';
+  const [noteLangOverride, setNoteLangOverride] = useState<NoteLanguage | null>(
+    null,
+  );
+  const noteLang = noteLangOverride ?? defaultNoteLang;
+  const readoutNote = buildPvpiReadoutNote(values, noteLang);
 
   const hasAnyAnswer =
     values.medicine.trim().length > 0 ||
@@ -150,6 +162,63 @@ export function AdrReportBuilder() {
             </Button>
           </div>
         )}
+      </div>
+
+      <div className="space-y-4 rounded-xl border border-border bg-card p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-0.5">
+            <h2 className="text-lg font-semibold text-foreground">
+              {t('report.noteHeading')}
+            </h2>
+            <p className="text-xs text-muted-foreground">
+              {t('report.noteSubheading')}
+            </p>
+          </div>
+
+          <div
+            role="group"
+            aria-label={t('report.noteHeading')}
+            className="flex items-center gap-1.5"
+          >
+            <Button
+              type="button"
+              size="sm"
+              variant={noteLang === 'en' ? 'default' : 'outline'}
+              aria-pressed={noteLang === 'en'}
+              onClick={() => setNoteLangOverride('en')}
+            >
+              {t('report.noteLangEn')}
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant={noteLang === 'hi' ? 'default' : 'outline'}
+              aria-pressed={noteLang === 'hi'}
+              onClick={() => setNoteLangOverride('hi')}
+            >
+              {t('report.noteLangHi')}
+            </Button>
+          </div>
+        </div>
+
+        <p
+          data-testid="adr-readout-note"
+          className="rounded-lg border border-border bg-muted/40 p-4 text-base leading-relaxed text-foreground"
+        >
+          {readoutNote}
+        </p>
+
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Button asChild size="lg" className="h-12 text-base">
+            <a href={PVPI_HELPLINE_TEL}>
+              <Phone className="size-4" aria-hidden="true" />
+              {t('report.callButton')}
+            </a>
+          </Button>
+          <p className="text-xs text-muted-foreground">
+            {t('report.noMedicalAdviceNotice')}
+          </p>
+        </div>
       </div>
     </section>
   );
