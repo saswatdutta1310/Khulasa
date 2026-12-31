@@ -1,14 +1,15 @@
 import type { ReactNode } from 'react';
-import { MotionConfig, motion } from 'motion/react';
-import { useTranslation } from 'react-i18next';
 import { useEffect } from 'react';
+import { MotionConfig } from 'motion/react';
+import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
 import { PublicBottomBar } from '@/components/PublicBottomBar';
 import { PublicFooter } from '@/components/PublicFooter';
 import { PublicHeader } from '@/components/PublicHeader';
 import { PublicLoadingState } from '@/components/PublicStatePanel';
 import { SampleDataRibbon } from '@/components/SampleDataRibbon';
-import { ScrollProgress } from '@/components/motion';
+import { PageTransition, ScrollProgress } from '@/components/motion';
+import { TooltipProvider } from '@/components/ui/tooltip';
 import { Container } from '@/layouts/container';
 import { cn } from '@/lib/utils';
 
@@ -54,42 +55,39 @@ export function PublicLayout({
   className,
 }: PublicLayoutProps) {
   const { t } = useTranslation('public');
+  const { pathname } = useLocation();
   useHashScroll();
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="flex min-h-full flex-col bg-background">
-        <ScrollProgress />
-        <a
-          href="#page-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground focus:outline-2 focus:outline-offset-2 focus:outline-ring"
-        >
-          {t('nav.skipToContent')}
-        </a>
-        {showSampleRibbon ? <SampleDataRibbon /> : null}
-        <PublicHeader branchSlug={branchSlug} branchName={branchName} />
-        <PublicBottomBar />
-        <main
-          id="page-content"
-          tabIndex={-1}
-          className={cn('flex-1 pb-24 focus:outline-none md:pb-0', className)}
-        >
-          {isLoading ? (
-            <Container className="py-12">
-              <PublicLoadingState />
-            </Container>
-          ) : (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.3, ease: 'easeOut' }}
-            >
-              {children}
-            </motion.div>
-          )}
-        </main>
-        <PublicFooter branchSlug={branchSlug} />
-      </div>
+      <TooltipProvider>
+        <div className="flex min-h-full flex-col bg-background">
+          <ScrollProgress />
+          <a
+            href="#page-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground focus:outline-2 focus:outline-offset-2 focus:outline-ring"
+          >
+            {t('nav.skipToContent')}
+          </a>
+          {showSampleRibbon ? <SampleDataRibbon /> : null}
+          <PublicHeader branchSlug={branchSlug} branchName={branchName} />
+          <PublicBottomBar />
+          <main
+            id="page-content"
+            tabIndex={-1}
+            className={cn('flex-1 pb-28 focus:outline-none md:pb-0', className)}
+          >
+            {isLoading ? (
+              <Container className="py-12">
+                <PublicLoadingState />
+              </Container>
+            ) : (
+              <PageTransition routeKey={pathname}>{children}</PageTransition>
+            )}
+          </main>
+          <PublicFooter branchSlug={branchSlug} />
+        </div>
+      </TooltipProvider>
     </MotionConfig>
   );
 }

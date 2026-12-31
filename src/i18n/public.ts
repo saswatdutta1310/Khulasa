@@ -34,6 +34,13 @@ export const publicTranslations = {
       quickSearchPlaceholder: 'Search medicines',
       backToTop: 'Back to top',
     },
+    searchPalette: {
+      trigger: 'Search',
+      hint: 'Type a brand or generic name',
+      resultsHeading: 'Disclosed stock',
+      noResults: 'No disclosed item matches “{{query}}”',
+      viewAll: 'See all matching items in the register',
+    },
     footer: {
       adrHeading: 'ADR Helpline (Pharmacovigilance)',
       adrHelplineNumber: '1800-180-3024',
@@ -420,6 +427,13 @@ export const publicTranslations = {
       quickSearch: 'रजिस्टर में खोजें',
       quickSearchPlaceholder: 'दवाइयाँ खोजें',
       backToTop: 'ऊपर जाएँ',
+    },
+    searchPalette: {
+      trigger: 'खोजें',
+      hint: 'ब्रांड या जेनेरिक नाम लिखें',
+      resultsHeading: 'प्रकट स्टॉक',
+      noResults: '“{{query}}” से मेल खाता कोई प्रकट आइटम नहीं',
+      viewAll: 'रजिस्टर में सभी मेल खाते आइटम देखें',
     },
     footer: {
       adrHeading: 'एडीआर हेल्पलाइन (फार्माकोविजिलेंस)',
