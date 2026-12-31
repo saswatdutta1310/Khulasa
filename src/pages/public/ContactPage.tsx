@@ -132,7 +132,7 @@ export default function ContactPage() {
                   <p className="pt-1 font-mono text-xs text-foreground tabular-nums">
                     {branch.grievanceOfficer.phone}
                   </p>
-                  <p className="font-mono text-xs text-muted-foreground">
+                  <p className="font-mono text-xs break-all text-muted-foreground">
                     {branch.grievanceOfficer.email}
                   </p>
                 </div>
