@@ -99,6 +99,7 @@ export const publicTranslations = {
       grievanceHeading: 'Grievance & ADR reporting',
       reportGrievance: 'Report side effect or grievance',
       grievancePolicy: 'Disclosure policy',
+      counterCheck: 'Counter check',
     },
     stock: {
       heading: 'Stock availability',
@@ -231,6 +232,31 @@ export const publicTranslations = {
       inspectionLinkTitle: 'Inspection file',
       inspectionLinkDesc: 'Disclosed licences, pharmacist, and update log',
     },
+    check: {
+      heading: 'Counter check',
+      subtitle:
+        'Compare what is displayed at the counter with this page. Your answers stay on this screen and are not saved.',
+      stepLabel: 'Step {{number}} of 3',
+      step1Title: 'Does the licence number on the wall match?',
+      step1Hint:
+        'Compare the Form 20 / 21 licence number displayed on the wall with the disclosed number below.',
+      step2Title: 'Is the pharmacist shown here present or on duty?',
+      step2Hint:
+        'Check whether the registered pharmacist named below is present at the counter or listed on duty.',
+      step3Title: 'Is the date stamp recent?',
+      step3Hint:
+        'Check the last-updated date shown on this disclosure ({{date}}).',
+      options: {
+        yes: 'Yes, matches',
+        no: 'No, mismatch',
+        unsure: 'Not visible / unsure',
+        pharmacistYes: 'Yes, present',
+        pharmacistNo: 'No, not present',
+        recentYes: 'Yes, recent',
+        recentNo: 'No, outdated',
+      },
+      notAnswered: 'Not answered yet',
+    },
   },
   hi: {
     sampleDataRibbon: 'नमूना डेटा — केवल प्रदर्शन के लिए',
@@ -332,6 +358,7 @@ export const publicTranslations = {
       grievanceHeading: 'शिकायत और एडीआर रिपोर्टिंग',
       reportGrievance: 'दुष्प्रभाव या शिकायत दर्ज करें',
       grievancePolicy: 'प्रकटीकरण नीति',
+      counterCheck: 'काउंटर जाँच',
     },
     stock: {
       heading: 'स्टॉक उपलब्धता',
@@ -461,6 +488,30 @@ export const publicTranslations = {
       posterLinkDesc: 'चयनित शाखा के लिए प्रिंट करने योग्य काउंटर शीट',
       inspectionLinkTitle: 'निरीक्षण फ़ाइल',
       inspectionLinkDesc: 'प्रकट लाइसेंस, फ़ार्मासिस्ट और अपडेट लॉग',
+    },
+    check: {
+      heading: 'काउंटर जाँच',
+      subtitle:
+        'काउंटर पर प्रदर्शित जानकारी की इस पृष्ठ से तुलना करें। आपके उत्तर केवल इसी स्क्रीन पर रहते हैं और सहेजे नहीं जाते।',
+      stepLabel: 'चरण {{number}} / 3',
+      step1Title: 'क्या दीवार पर लिखा लाइसेंस नंबर मेल खाता है?',
+      step1Hint:
+        'दीवार पर प्रदर्शित फ़ॉर्म 20 / 21 लाइसेंस संख्या की नीचे दिए नंबर से तुलना करें।',
+      step2Title: 'क्या यहाँ दिखाए गए फ़ार्मासिस्ट मौजूद या ड्यूटी पर हैं?',
+      step2Hint:
+        'जाँचें कि नीचे नामित पंजीकृत फ़ार्मासिस्ट काउंटर पर मौजूद हैं या ड्यूटी पर दर्ज हैं।',
+      step3Title: 'क्या दिनांक मुहर हाल की है?',
+      step3Hint: 'इस प्रकटीकरण पर दिखाई गई अंतिम अपडेट तिथि ({{date}}) देखें।',
+      options: {
+        yes: 'हाँ, मेल खाता है',
+        no: 'नहीं, अंतर है',
+        unsure: 'दिखाई नहीं दे रहा / अनिश्चित',
+        pharmacistYes: 'हाँ, मौजूद हैं',
+        pharmacistNo: 'नहीं, मौजूद नहीं हैं',
+        recentYes: 'हाँ, हाल की है',
+        recentNo: 'नहीं, पुरानी है',
+      },
+      notAnswered: 'अभी उत्तर नहीं दिया गया',
     },
   },
 } as const;

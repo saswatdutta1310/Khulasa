@@ -44,6 +44,12 @@ export function ContactGrievanceStrip({
         </span>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
           <Link
+            to={`/b/${branchSlug}/check`}
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            {t('branchLanding.counterCheck')}
+          </Link>
+          <Link
             to={`/b/${branchSlug}/report`}
             className="font-medium text-primary underline-offset-4 hover:underline"
           >
