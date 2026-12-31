@@ -65,7 +65,7 @@ export default function HomePage() {
     `${t('footer.lastUpdatedLabel')} · ${getIstDateFromDaysAgo(branch.lastUpdatedDaysAgo)}`,
     `${branch.city} · ${branch.district}`,
     '',
-  ].join('   ✚   ');
+  ].join('  ·  ');
 
   return (
     <PublicLayout branchSlug={branch.slug} branchName={branchName}>
@@ -93,7 +93,7 @@ export default function HomePage() {
             <p className="font-mono text-[10px] tracking-[0.16em] text-band-muted uppercase">
               {t('home.sampleSwitchHint')}
             </p>
-            <div className="inline-flex rounded-full border border-band-line p-1">
+            <div className="inline-flex rounded-full glass-dark p-1">
               {SAMPLE_TYPES.map(({ value, icon: Icon, labelKey }) => (
                 <button
                   key={value}
@@ -116,8 +116,12 @@ export default function HomePage() {
 
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
             <div className="space-y-10 lg:col-span-7">
-              <BranchSummary branch={branch} variant="hero" />
-              <BranchOpenActions branch={branch} variant="hero" />
+              <Reveal profile="energetic">
+                <BranchSummary branch={branch} variant="hero" />
+              </Reveal>
+              <Reveal profile="energetic" delay={0.08}>
+                <BranchOpenActions branch={branch} variant="hero" />
+              </Reveal>
 
               <dl className="grid grid-cols-3 gap-6 border-t border-band-line pt-6">
                 <div className="space-y-1.5">

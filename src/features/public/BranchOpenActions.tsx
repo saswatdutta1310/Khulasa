@@ -52,9 +52,7 @@ export function BranchOpenActions({
         <span
           className={cn(
             'inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] tracking-[0.08em] uppercase',
-            isHero
-              ? 'border-signal/40 text-signal'
-              : 'border-leaf/40 text-leaf',
+            isHero ? 'glass-dark text-signal' : 'border-leaf/40 text-leaf',
           )}
         >
           <span className="relative flex size-2 items-center justify-center">
