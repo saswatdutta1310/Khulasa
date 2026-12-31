@@ -34,18 +34,18 @@ describe('BranchOpenActions', () => {
     ).toBeInTheDocument();
     expect(
       screen.getByRole('link', { name: /search medicines/i }),
-    ).toHaveAttribute('href', `/b/${open24Branch.slug}/stock`);
+    ).toHaveAttribute('href', '/medicines');
   });
 
   it('navigates to stock search with query when search form is submitted', () => {
     render(
-      <MemoryRouter initialEntries={[`/b/${open24Branch.slug}`]}>
+      <MemoryRouter initialEntries={['/']}>
         <Routes>
           <Route
-            path="/b/:slug"
+            path="/"
             element={<BranchOpenActions branch={open24Branch} />}
           />
-          <Route path="/b/:slug/stock" element={<LocationProbe />} />
+          <Route path="/medicines" element={<LocationProbe />} />
         </Routes>
       </MemoryRouter>,
     );
@@ -57,7 +57,7 @@ describe('BranchOpenActions', () => {
     fireEvent.submit(searchInput.closest('form')!);
 
     expect(screen.getByTestId('location')).toHaveTextContent(
-      `/b/${open24Branch.slug}/stock?q=Paracetamol`,
+      '/medicines?q=Paracetamol',
     );
   });
 

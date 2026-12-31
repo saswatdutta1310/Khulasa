@@ -6,13 +6,15 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { useBranch } from '@/hooks/useBranch';
+import { useActiveBranch, useBranch } from '@/hooks/useBranch';
 import { PublicLayout } from '@/layouts/PublicLayout';
 
 export default function ContactPage() {
   const { i18n, t } = useTranslation('public');
-  const { slug = '' } = useParams();
-  const branch = useBranch(slug);
+  const { slug } = useParams();
+  const { branch: activeBranch } = useActiveBranch();
+  const paramBranch = useBranch(slug ?? '');
+  const branch = slug ? paramBranch : activeBranch;
 
   if (!branch) {
     return (
@@ -152,12 +154,10 @@ export default function ContactPage() {
 
         <div className="flex flex-wrap items-center gap-3">
           <Button asChild variant="outline" size="sm">
-            <Link to={`/b/${branch.slug}`}>{t('proof.backToOverview')}</Link>
+            <Link to="/">{t('proof.backToOverview')}</Link>
           </Button>
           <Button asChild variant="ghost" size="sm">
-            <Link to={`/b/${branch.slug}/about`}>
-              {t('branchLanding.aboutBranchLink')}
-            </Link>
+            <Link to="/about">{t('branchLanding.aboutBranchLink')}</Link>
           </Button>
         </div>
       </div>

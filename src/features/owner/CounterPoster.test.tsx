@@ -4,12 +4,26 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SAMPLE_BRANCHES } from '@/data/branches';
 import { OWNER_EDITS_STORAGE_KEY } from '@/hooks/useBranch';
 import '@/i18n';
-import PosterPage from '@/pages/owner/PosterPage';
+import OwnerPage from '@/pages/owner/OwnerPage';
 import { CounterPoster } from './CounterPoster';
+
+function renderOwnerPosterTab() {
+  render(
+    <MemoryRouter initialEntries={['/owner']}>
+      <Routes>
+        <Route path="/owner" element={<OwnerPage />} />
+      </Routes>
+    </MemoryRouter>,
+  );
+
+  const posterTab = screen.getByRole('tab', { name: /qr poster/i });
+  fireEvent.mouseDown(posterTab);
+  fireEvent.click(posterTab);
+}
 
 describe('CounterPoster', () => {
   const hospital = SAMPLE_BRANCHES[0];
-  const branchUrl = `https://khulasa.demo/b/${hospital.slug}`;
+  const branchUrl = 'https://khulasa.demo/';
 
   it('renders bilingual English and Hindi branch details and readable URL', () => {
     render(<CounterPoster branch={hospital} branchUrl={branchUrl} />);
@@ -41,16 +55,10 @@ describe('CounterPoster', () => {
     expect(paths[1]).toHaveAttribute('fill', '#111111');
   });
 
-  it('renders Print button on PosterPage and calls window.print', () => {
+  it('renders Print button on OwnerPage QR poster tab and calls window.print', () => {
     const printSpy = vi.spyOn(window, 'print').mockImplementation(() => {});
 
-    render(
-      <MemoryRouter initialEntries={[`/b/${hospital.slug}/poster`]}>
-        <Routes>
-          <Route path="/b/:slug/poster" element={<PosterPage />} />
-        </Routes>
-      </MemoryRouter>,
-    );
+    renderOwnerPosterTab();
 
     const printBtn = screen.getByRole('button', { name: /print poster/i });
     fireEvent.click(printBtn);
@@ -60,13 +68,7 @@ describe('CounterPoster', () => {
   });
 
   it('switches between A4 and A5 paper sizes', () => {
-    render(
-      <MemoryRouter initialEntries={[`/b/${hospital.slug}/poster`]}>
-        <Routes>
-          <Route path="/b/:slug/poster" element={<PosterPage />} />
-        </Routes>
-      </MemoryRouter>,
-    );
+    renderOwnerPosterTab();
 
     const poster = screen.getByRole('article');
     expect(poster).toHaveAttribute('data-paper-size', 'a4');
@@ -82,13 +84,7 @@ describe('CounterPoster', () => {
   });
 
   it('marks only the poster as print root and excludes the toolbar', () => {
-    render(
-      <MemoryRouter initialEntries={[`/b/${hospital.slug}/poster`]}>
-        <Routes>
-          <Route path="/b/:slug/poster" element={<PosterPage />} />
-        </Routes>
-      </MemoryRouter>,
-    );
+    renderOwnerPosterTab();
 
     const poster = screen.getByRole('article');
     expect(poster).toHaveClass('poster-print-root');
@@ -96,7 +92,7 @@ describe('CounterPoster', () => {
     expect(printBtn.closest('.poster-print-root')).toBeNull();
   });
 
-  it('renders saved owner details from localStorage on PosterPage', () => {
+  it('renders saved owner details from localStorage on OwnerPage QR poster tab', () => {
     window.localStorage.setItem(
       OWNER_EDITS_STORAGE_KEY,
       JSON.stringify({
@@ -108,15 +104,11 @@ describe('CounterPoster', () => {
       }),
     );
 
-    render(
-      <MemoryRouter initialEntries={[`/b/${hospital.slug}/poster`]}>
-        <Routes>
-          <Route path="/b/:slug/poster" element={<PosterPage />} />
-        </Routes>
-      </MemoryRouter>,
-    );
+    renderOwnerPosterTab();
 
-    expect(screen.getByText('Saved Poster Pharmacy')).toBeInTheDocument();
+    expect(screen.getAllByText('Saved Poster Pharmacy').length).toBeGreaterThan(
+      0,
+    );
     expect(screen.getByText(/0522-9998888/)).toBeInTheDocument();
     expect(screen.getByText(/Dr\. Saved Pharmacist/)).toBeInTheDocument();
   });

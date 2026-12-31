@@ -12,6 +12,24 @@ import type {
 
 export const OWNER_EDITS_STORAGE_KEY = 'khulasa:owner-edits:v1';
 const OWNER_EDITS_EVENT = 'khulasa:owner-edits-changed';
+const ACTIVE_SAMPLE_EVENT = 'khulasa:active-sample-changed';
+
+export const RETAIL_SAMPLE_SLUG = 'civil-lines-chemist';
+export const HOSPITAL_SAMPLE_SLUG = 'gomti-hospital-pharmacy';
+
+let activeSampleSlug = HOSPITAL_SAMPLE_SLUG;
+
+export function getActiveSampleSlug(): string {
+  return activeSampleSlug;
+}
+
+export function setActiveSampleSlug(slug: string): void {
+  if (!slug || activeSampleSlug === slug) return;
+  activeSampleSlug = slug;
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event(ACTIVE_SAMPLE_EVENT));
+  }
+}
 
 export interface BranchOwnerEdits {
   name?: string;
@@ -175,4 +193,31 @@ export function useBranches(): Branch[] {
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [revision]);
+}
+
+export function useActiveBranch() {
+  const [slug, setSlug] = useState<string>(() => activeSampleSlug);
+
+  useEffect(() => {
+    const sync = () => setSlug(activeSampleSlug);
+    window.addEventListener(ACTIVE_SAMPLE_EVENT, sync);
+    return () => window.removeEventListener(ACTIVE_SAMPLE_EVENT, sync);
+  }, []);
+
+  const branch = useBranch(slug) ?? SAMPLE_BRANCHES[0]!;
+  const sampleType: 'retail' | 'hospital' =
+    branch.type === 'retail' ? 'retail' : 'hospital';
+
+  const setSampleType = (type: 'retail' | 'hospital') => {
+    setActiveSampleSlug(
+      type === 'retail' ? RETAIL_SAMPLE_SLUG : HOSPITAL_SAMPLE_SLUG,
+    );
+  };
+
+  return {
+    branch,
+    sampleType,
+    setSampleType,
+    setActiveSlug: setActiveSampleSlug,
+  };
 }

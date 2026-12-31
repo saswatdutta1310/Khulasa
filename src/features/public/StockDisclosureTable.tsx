@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   type ColumnFiltersState,
   columnFilteringFeature,
@@ -115,7 +115,12 @@ export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
         enableGlobalFilter: true,
         header: () => t('stock.columns.brand'),
         cell: (info) => (
-          <span className="text-foreground">{info.getValue()}</span>
+          <Link
+            to={`/medicines/${info.row.original.id}`}
+            className="font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          >
+            {info.getValue()}
+          </Link>
         ),
       }),
       columnHelper.accessor('form', {
@@ -149,6 +154,15 @@ export function StockDisclosureTable({ branch }: StockDisclosureTableProps) {
 
     const hospitalColumns = showHospitalPrices
       ? [
+          columnHelper.accessor('manufacturer', {
+            enableGlobalFilter: true,
+            header: () => t('medicineDetail.manufacturer'),
+            cell: (info) => (
+              <span className="text-xs text-muted-foreground">
+                {info.getValue() ?? '—'}
+              </span>
+            ),
+          }),
           columnHelper.display({
             id: 'ptr',
             header: () => t('stock.columns.ptr'),

@@ -32,8 +32,8 @@ describe('NotFoundPage', () => {
       screen.getByRole('link', { name: /View disclosure policies/i }),
     ).toHaveAttribute('href', '/policies');
     expect(
-      screen.getByRole('link', { name: /Gomti Care Hospital Pharmacy/i }),
-    ).toHaveAttribute('href', '/b/gomti-hospital-pharmacy');
+      screen.getAllByRole('link', { name: /Gomti Care Hospital Pharmacy/i })[0],
+    ).toHaveAttribute('href', '/');
   });
 
   it('renders Hindi copy when language is switched to Hindi', async () => {

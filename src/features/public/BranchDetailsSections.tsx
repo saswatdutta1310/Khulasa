@@ -1,12 +1,4 @@
-import {
-  CheckCircle2,
-  Clock,
-  Layers,
-  MapPin,
-  QrCode,
-  Info,
-  Phone,
-} from 'lucide-react';
+import { CheckCircle2, Clock, Layers, MapPin, Info, Phone } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
@@ -52,7 +44,7 @@ export function BranchDetailsSections({ branch }: BranchDetailsSectionsProps) {
               {categoryCounts.map(({ category, count }) => (
                 <li key={category}>
                   <Link
-                    to={`/b/${branch.slug}/stock`}
+                    to="/medicines"
                     className="flex items-center justify-between gap-3 px-6 py-3.5 text-sm transition-colors hover:bg-accent/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   >
                     <span className="font-medium text-foreground">
@@ -152,25 +144,18 @@ export function BranchDetailsSections({ branch }: BranchDetailsSectionsProps) {
 
             <div className="flex flex-wrap gap-x-4 gap-y-2 border-t border-border pt-3 text-xs">
               <Link
-                to={`/b/${branch.slug}/about`}
+                to="/about"
                 className="inline-flex items-center gap-1 rounded-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 <Info className="size-3.5" aria-hidden="true" />
                 {t('branchLanding.aboutBranchLink')}
               </Link>
               <Link
-                to={`/b/${branch.slug}/contact`}
+                to="/contact"
                 className="inline-flex items-center gap-1 rounded-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 <Phone className="size-3.5" aria-hidden="true" />
                 {t('branchLanding.contactHoursLink')}
-              </Link>
-              <Link
-                to={`/b/${branch.slug}/poster`}
-                className="inline-flex items-center gap-1 rounded-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-              >
-                <QrCode className="size-3.5" aria-hidden="true" />
-                {t('branchLanding.counterPosterLink')}
               </Link>
             </div>
           </div>

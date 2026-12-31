@@ -1,6 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { SAMPLE_BRANCHES } from '@/data/branches';
+import { HOSPITAL_SAMPLE_SLUG, setActiveSampleSlug } from '@/hooks/useBranch';
 import i18n from '@/i18n';
 import HomePage from './HomePage';
 
@@ -15,60 +17,45 @@ function renderHomePage() {
 }
 
 describe('HomePage', () => {
+  const hospitalBranch = SAMPLE_BRANCHES[0]!;
+  const retailBranch = SAMPLE_BRANCHES[1]!;
+
   beforeEach(async () => {
+    setActiveSampleSlug(HOSPITAL_SAMPLE_SLUG);
     await i18n.changeLanguage('en');
   });
 
-  it('renders the plain headline and all three sample branches', () => {
+  it('renders the pharmacy home page at root with retail/hospital sample switch', () => {
     renderHomePage();
 
     expect(
-      screen.getByRole('heading', {
-        name: /Public pharmacy disclosures in one clear page/i,
-      }),
+      screen.getByRole('heading', { name: hospitalBranch.name }),
     ).toBeInTheDocument();
-
     expect(
-      screen.getByRole('button', { name: /Gomti Care Hospital Pharmacy/i }),
+      screen.getByRole('button', { name: /hospital pharmacy/i }),
     ).toHaveAttribute('aria-pressed', 'true');
     expect(
-      screen.getByRole('button', { name: /Civil Lines Retail Chemist/i }),
+      screen.getByRole('button', { name: /retail medical store/i }),
     ).toHaveAttribute('aria-pressed', 'false');
     expect(
-      screen.getByRole('button', { name: /Kashi Gate Medical Store/i }),
-    ).toHaveAttribute('aria-pressed', 'false');
+      screen.getByRole('searchbox', { name: /search medicines/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /search medicines/i }),
+    ).toHaveAttribute('href', '/medicines');
   });
 
-  it('switches the selected branch when another sample branch is clicked', () => {
+  it('switches between hospital and retail pharmacy samples', () => {
     renderHomePage();
 
-    const secondBranch = screen.getByRole('button', {
-      name: /Civil Lines Retail Chemist/i,
+    const retailBtn = screen.getByRole('button', {
+      name: /retail medical store/i,
     });
-    fireEvent.click(secondBranch);
+    fireEvent.click(retailBtn);
 
-    expect(secondBranch).toHaveAttribute('aria-pressed', 'true');
+    expect(retailBtn).toHaveAttribute('aria-pressed', 'true');
     expect(
-      screen.getByRole('link', { name: /Open branch page/i }),
-    ).toHaveAttribute('href', '/b/civil-lines-chemist');
-  });
-
-  it('links to owner console and counter poster for the selected branch', () => {
-    renderHomePage();
-
-    expect(
-      screen.getByRole('link', { name: /Owner console/i }),
-    ).toHaveAttribute('href', '/owner');
-    expect(
-      screen.getByRole('link', { name: /Counter QR poster/i }),
-    ).toHaveAttribute('href', '/b/gomti-hospital-pharmacy/poster');
-
-    fireEvent.click(
-      screen.getByRole('button', { name: /Kashi Gate Medical Store/i }),
-    );
-
-    expect(
-      screen.getByRole('link', { name: /Counter QR poster/i }),
-    ).toHaveAttribute('href', '/b/kashi-medical-store/poster');
+      screen.getByRole('heading', { name: retailBranch.name }),
+    ).toBeInTheDocument();
   });
 });

@@ -34,8 +34,8 @@ export function BranchOpenActions({ branch, now }: BranchOpenActionsProps) {
     event.preventDefault();
     const trimmed = query.trim();
     const target = trimmed
-      ? `/b/${branch.slug}/stock?q=${encodeURIComponent(trimmed)}`
-      : `/b/${branch.slug}/stock`;
+      ? `/medicines?q=${encodeURIComponent(trimmed)}`
+      : '/medicines';
     navigate(target);
   }
 
@@ -96,7 +96,7 @@ export function BranchOpenActions({ branch, now }: BranchOpenActionsProps) {
 
       <div>
         <Button asChild size="lg" variant="secondary" className="w-full">
-          <Link to={`/b/${branch.slug}/stock`}>
+          <Link to="/medicines">
             <Search className="size-4" aria-hidden="true" />
             {t('branchLanding.searchMedicines')}
           </Link>

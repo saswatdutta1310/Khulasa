@@ -269,6 +269,7 @@ export const ownerTranslations = {
     stockManager: {
       tabSetup: 'Pharmacy setup',
       tabStock: 'Stock & CSV',
+      tabPoster: 'QR poster',
       heading: 'Stock management',
       subtitle:
         'Search, add, edit, update availability, or remove medicines, medical devices, and nutraceuticals.',
@@ -645,6 +646,7 @@ export const ownerTranslations = {
     stockManager: {
       tabSetup: 'फ़ार्मेसी सेटअप',
       tabStock: 'स्टॉक और CSV',
+      tabPoster: 'QR पोस्टर',
       heading: 'स्टॉक प्रबंधन',
       subtitle:
         'दवाइयाँ, मेडिकल डिवाइस और न्यूट्रास्यूटिकल्स खोजें, जोड़ें, संपादित करें, उपलब्धता बदलें या हटाएं।',

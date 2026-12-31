@@ -25,17 +25,23 @@ describe('PublicLayout', () => {
     });
     expect(primaryNav).toBeInTheDocument();
     expect(
-      within(primaryNav).getByRole('link', { name: /directory/i }),
+      within(primaryNav).getByRole('link', { name: /^home$/i }),
     ).toHaveAttribute('href', '/');
     expect(
-      within(primaryNav).getByRole('link', { name: /policies/i }),
-    ).toHaveAttribute('href', '/policies');
+      within(primaryNav).getByRole('link', { name: /^medicines$/i }),
+    ).toHaveAttribute('href', '/medicines');
+    expect(
+      within(primaryNav).getByRole('link', { name: /^about$/i }),
+    ).toHaveAttribute('href', '/about');
+    expect(
+      within(primaryNav).getByRole('link', { name: /^contact$/i }),
+    ).toHaveAttribute('href', '/contact');
     expect(screen.getByText('Register content')).toBeInTheDocument();
   });
 
-  it('renders branch header with pharmacy name, 4 links, and language switch', () => {
+  it('renders branch header with pharmacy name and language switch', () => {
     render(
-      <MemoryRouter initialEntries={['/b/gomti-hospital-pharmacy']}>
+      <MemoryRouter initialEntries={['/']}>
         <PublicLayout
           branchSlug="gomti-hospital-pharmacy"
           branchName="Gomti Care Hospital Pharmacy (Sample)"
@@ -49,52 +55,35 @@ describe('PublicLayout', () => {
     expect(
       within(banner).getByText('Gomti Care Hospital Pharmacy (Sample)'),
     ).toBeInTheDocument();
-
-    const branchNav = within(banner).getByRole('navigation', {
-      name: /branch register navigation/i,
-    });
-    expect(
-      within(branchNav).getByRole('link', { name: /^home$/i }),
-    ).toHaveAttribute('href', '/b/gomti-hospital-pharmacy');
-    expect(
-      within(branchNav).getByRole('link', { name: /^medicines$/i }),
-    ).toHaveAttribute('href', '/b/gomti-hospital-pharmacy/stock');
-    expect(
-      within(branchNav).getByRole('link', { name: /^about$/i }),
-    ).toHaveAttribute('href', '/b/gomti-hospital-pharmacy/about');
-    expect(
-      within(branchNav).getByRole('link', { name: /^contact$/i }),
-    ).toHaveAttribute('href', '/b/gomti-hospital-pharmacy/contact');
-
     expect(
       within(banner).getByRole('group', { name: /language/i }),
     ).toBeInTheDocument();
   });
 
-  it('renders branch header links in Hindi when language is hi', async () => {
+  it('renders header links in Hindi when language is hi', async () => {
     await i18n.changeLanguage('hi');
     render(
-      <MemoryRouter initialEntries={['/b/gomti-hospital-pharmacy']}>
+      <MemoryRouter initialEntries={['/']}>
         <PublicLayout branchSlug="gomti-hospital-pharmacy">
           <p>Branch content</p>
         </PublicLayout>
       </MemoryRouter>,
     );
 
-    const branchNav = screen.getByRole('navigation', {
-      name: /शाखा रजिस्टर नेविगेशन/,
+    const primaryNav = screen.getByRole('navigation', {
+      name: /मुख्य नेविगेशन/,
     });
     expect(
-      within(branchNav).getByRole('link', { name: 'होम' }),
-    ).toHaveAttribute('href', '/b/gomti-hospital-pharmacy');
+      within(primaryNav).getByRole('link', { name: 'होम' }),
+    ).toHaveAttribute('href', '/');
     expect(
-      within(branchNav).getByRole('link', { name: 'दवाइयाँ' }),
-    ).toHaveAttribute('href', '/b/gomti-hospital-pharmacy/stock');
+      within(primaryNav).getByRole('link', { name: 'दवाइयाँ' }),
+    ).toHaveAttribute('href', '/medicines');
     expect(
-      within(branchNav).getByRole('link', { name: 'परिचय' }),
-    ).toHaveAttribute('href', '/b/gomti-hospital-pharmacy/about');
+      within(primaryNav).getByRole('link', { name: 'परिचय' }),
+    ).toHaveAttribute('href', '/about');
     expect(
-      within(branchNav).getByRole('link', { name: 'संपर्क' }),
-    ).toHaveAttribute('href', '/b/gomti-hospital-pharmacy/contact');
+      within(primaryNav).getByRole('link', { name: 'संपर्क' }),
+    ).toHaveAttribute('href', '/contact');
   });
 });

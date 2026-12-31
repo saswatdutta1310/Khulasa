@@ -172,14 +172,8 @@ describe('MedicineDetailPage', () => {
     const items = within(sameSaltList).getAllByRole('link');
     expect(items).toHaveLength(2);
     expect(items[0]).toHaveTextContent('AlphaDol 500');
-    expect(items[0]).toHaveAttribute(
-      'href',
-      `/b/${hospitalBranch.slug}/medicine/gomti-paracetamol-a`,
-    );
+    expect(items[0]).toHaveAttribute('href', '/medicines/gomti-paracetamol-a');
     expect(items[1]).toHaveTextContent('ZetaDol 500');
-    expect(items[1]).toHaveAttribute(
-      'href',
-      `/b/${hospitalBranch.slug}/medicine/gomti-paracetamol-z`,
-    );
+    expect(items[1]).toHaveAttribute('href', '/medicines/gomti-paracetamol-z');
   });
 });

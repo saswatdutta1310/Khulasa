@@ -1,12 +1,7 @@
 import { Home, Info, Phone, Pill } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { NavLink } from 'react-router-dom';
-import { useBranch } from '@/hooks/useBranch';
 import { cn } from '@/lib/utils';
-
-interface PublicBottomBarProps {
-  branchSlug: string;
-}
 
 const bottomLinkClass = ({ isActive }: { isActive: boolean }) =>
   cn(
@@ -16,13 +11,8 @@ const bottomLinkClass = ({ isActive }: { isActive: boolean }) =>
       : 'text-foreground/75 hover:text-foreground',
   );
 
-export function PublicBottomBar({ branchSlug }: PublicBottomBarProps) {
+export function PublicBottomBar() {
   const { t } = useTranslation('public');
-  const branch = useBranch(branchSlug);
-
-  if (!branch) {
-    return null;
-  }
 
   return (
     <nav
@@ -31,19 +21,19 @@ export function PublicBottomBar({ branchSlug }: PublicBottomBarProps) {
       className="fixed right-0 bottom-0 left-0 z-40 border-t border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/85 md:hidden"
     >
       <div className="mx-auto grid max-w-5xl grid-cols-4 gap-x-0.5 px-1 py-1">
-        <NavLink to={`/b/${branchSlug}`} end className={bottomLinkClass}>
+        <NavLink to="/" end className={bottomLinkClass}>
           <Home className="size-4 shrink-0" aria-hidden="true" />
           <span className="max-w-full truncate">{t('nav.home')}</span>
         </NavLink>
-        <NavLink to={`/b/${branchSlug}/stock`} className={bottomLinkClass}>
+        <NavLink to="/medicines" className={bottomLinkClass}>
           <Pill className="size-4 shrink-0" aria-hidden="true" />
           <span className="max-w-full truncate">{t('nav.medicines')}</span>
         </NavLink>
-        <NavLink to={`/b/${branchSlug}/about`} className={bottomLinkClass}>
+        <NavLink to="/about" className={bottomLinkClass}>
           <Info className="size-4 shrink-0" aria-hidden="true" />
           <span className="max-w-full truncate">{t('nav.about')}</span>
         </NavLink>
-        <NavLink to={`/b/${branchSlug}/contact`} className={bottomLinkClass}>
+        <NavLink to="/contact" className={bottomLinkClass}>
           <Phone className="size-4 shrink-0" aria-hidden="true" />
           <span className="max-w-full truncate">{t('nav.contact')}</span>
         </NavLink>

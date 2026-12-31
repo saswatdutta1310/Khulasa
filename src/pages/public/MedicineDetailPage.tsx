@@ -12,7 +12,7 @@ import {
   getHospitalPrices,
   isHospitalPriceDisclosed,
 } from '@/features/public/stockPricing';
-import { useBranch } from '@/hooks/useBranch';
+import { useActiveBranch, useBranch } from '@/hooks/useBranch';
 import { PublicLayout } from '@/layouts/PublicLayout';
 import type { DrugSchedule } from '@/lib/types';
 
@@ -25,8 +25,10 @@ const SCHEDULE_NOTICE_KEY: Record<DrugSchedule, string> = {
 
 export default function MedicineDetailPage() {
   const { i18n, t } = useTranslation('public');
-  const { slug = '', id = '' } = useParams();
-  const branch = useBranch(slug);
+  const { slug, id = '' } = useParams();
+  const { branch: activeBranch } = useActiveBranch();
+  const paramBranch = useBranch(slug ?? '');
+  const branch = slug ? paramBranch : activeBranch;
 
   if (!branch) {
     return (
@@ -61,9 +63,7 @@ export default function MedicineDetailPage() {
             {t('medicineDetail.notFoundBody')}
           </p>
           <Button asChild variant="outline">
-            <Link to={`/b/${branch.slug}/stock`}>
-              {t('medicineDetail.backToStock')}
-            </Link>
+            <Link to="/medicines">{t('medicineDetail.backToStock')}</Link>
           </Button>
         </section>
       </PublicLayout>
@@ -235,7 +235,7 @@ export default function MedicineDetailPage() {
                   return (
                     <li key={entry.id}>
                       <Link
-                        to={`/b/${branch.slug}/medicine/${entry.id}`}
+                        to={`/medicines/${entry.id}`}
                         className="flex flex-wrap items-center justify-between gap-3 px-6 py-3.5 text-sm transition-colors hover:bg-accent/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                       >
                         <div className="space-y-0.5">
@@ -269,9 +269,7 @@ export default function MedicineDetailPage() {
 
         <div>
           <Button asChild variant="outline" size="sm">
-            <Link to={`/b/${branch.slug}/stock`}>
-              {t('medicineDetail.backToStock')}
-            </Link>
+            <Link to="/medicines">{t('medicineDetail.backToStock')}</Link>
           </Button>
         </div>
       </div>

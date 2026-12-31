@@ -54,7 +54,7 @@ export default function NotFoundPage() {
               {SAMPLE_BRANCHES.map((branch) => (
                 <li key={branch.slug}>
                   <Link
-                    to={`/b/${branch.slug}`}
+                    to="/"
                     className="flex flex-col rounded-md border border-border bg-background px-3 py-2 text-sm transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   >
                     <span className="font-medium text-foreground">

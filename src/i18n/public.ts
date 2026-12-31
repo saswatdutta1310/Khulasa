@@ -337,6 +337,8 @@ export const publicTranslations = {
       posterLinkDesc: 'Printable counter sheet for the selected branch',
       inspectionLinkTitle: 'Inspection file',
       inspectionLinkDesc: 'Disclosed licences, pharmacist, and update log',
+      sampleSwitchLabel: 'Sample pharmacy',
+      sampleSwitchHint: 'Switch between retail and hospital pharmacy samples',
     },
   },
   hi: {
@@ -673,6 +675,8 @@ export const publicTranslations = {
       posterLinkDesc: 'चयनित शाखा के लिए प्रिंट करने योग्य काउंटर शीट',
       inspectionLinkTitle: 'निरीक्षण फ़ाइल',
       inspectionLinkDesc: 'प्रकट लाइसेंस, फ़ार्मासिस्ट और अपडेट लॉग',
+      sampleSwitchLabel: 'नमूना फ़ार्मेसी',
+      sampleSwitchHint: 'खुदरा और अस्पताल फ़ार्मेसी नमूनों के बीच बदलें',
     },
   },
 } as const;

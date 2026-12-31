@@ -1,34 +1,44 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { HOSPITAL_SAMPLE_SLUG, setActiveSampleSlug } from './hooks/useBranch';
 import './i18n';
 import App, { AppRoutes } from './App';
 
 describe('App', () => {
-  it('renders without crashing and shows the sample data ribbon', async () => {
+  beforeEach(() => {
+    setActiveSampleSlug(HOSPITAL_SAMPLE_SLUG);
+  });
+
+  it('renders pharmacy home at root and shows the sample data ribbon', async () => {
     render(<App />);
     expect(screen.getByRole('main')).toBeInTheDocument();
     expect(screen.getByRole('status')).toHaveTextContent(/sample data/i);
     expect(
-      await screen.findByText(
-        /khulasa pharmacy disclosure directory/i,
-        {},
+      await screen.findByRole(
+        'heading',
+        { name: /gomti care hospital pharmacy/i },
         { timeout: 5000 },
       ),
     ).toBeInTheDocument();
   });
 
-  it('redirects old compliance routes to home', async () => {
+  it.each([
+    '/b/gomti-hospital-pharmacy/proof',
+    '/b/gomti-hospital-pharmacy/licence',
+    '/b/gomti-hospital-pharmacy/check',
+    '/console',
+  ])('redirects old route %s to home', async (oldPath) => {
     render(
-      <MemoryRouter initialEntries={['/b/gomti-hospital-pharmacy/proof']}>
+      <MemoryRouter initialEntries={[oldPath]}>
         <AppRoutes />
       </MemoryRouter>,
     );
 
     expect(
-      await screen.findByText(
-        /khulasa pharmacy disclosure directory/i,
-        {},
+      await screen.findByRole(
+        'heading',
+        { name: /gomti care hospital pharmacy/i },
         { timeout: 5000 },
       ),
     ).toBeInTheDocument();
@@ -36,15 +46,19 @@ describe('App', () => {
 
   it.each([
     {
-      path: '/b/gomti-hospital-pharmacy/medicine/gomti-1',
+      path: '/medicines',
+      match: /stock availability/i,
+    },
+    {
+      path: '/medicines/gomti-1',
       match: /Arogya Sample Labs/i,
     },
     {
-      path: '/b/gomti-hospital-pharmacy/about',
+      path: '/about',
       match: /24x7 in-patient/i,
     },
     {
-      path: '/b/gomti-hospital-pharmacy/contact',
+      path: '/contact',
       match: /\+91-522-000-0101/i,
     },
     {

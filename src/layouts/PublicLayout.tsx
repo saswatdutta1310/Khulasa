@@ -38,7 +38,7 @@ export function PublicLayout({
         </a>
         {showSampleRibbon ? <SampleDataRibbon /> : null}
         <PublicHeader branchSlug={branchSlug} branchName={branchName} />
-        {branchSlug ? <PublicBottomBar branchSlug={branchSlug} /> : null}
+        <PublicBottomBar />
         <div
           id="page-content"
           tabIndex={-1}

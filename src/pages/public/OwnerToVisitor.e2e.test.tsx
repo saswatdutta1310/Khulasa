@@ -2,7 +2,11 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppRoutes } from '@/App';
-import { OWNER_EDITS_STORAGE_KEY } from '@/hooks/useBranch';
+import {
+  HOSPITAL_SAMPLE_SLUG,
+  OWNER_EDITS_STORAGE_KEY,
+  setActiveSampleSlug,
+} from '@/hooks/useBranch';
 import i18n from '@/i18n';
 
 const PROHIBITED_TEXT =
@@ -21,6 +25,7 @@ function assertNoCommerceControls(container: HTMLElement) {
 describe('Owner to visitor end-to-end journey', () => {
   beforeEach(async () => {
     window.localStorage.clear();
+    setActiveSampleSlug(HOSPITAL_SAMPLE_SLUG);
     await i18n.changeLanguage('en');
   });
 
@@ -89,10 +94,26 @@ describe('Owner to visitor end-to-end journey', () => {
         ),
       ).toBeInTheDocument(),
     );
+
+    const posterTab = screen.getByRole('tab', { name: /qr poster/i });
+    fireEvent.mouseDown(posterTab);
+    fireEvent.click(posterTab);
+
+    const printBtn = await screen.findByRole(
+      'button',
+      { name: /print/i },
+      { timeout: 5000 },
+    );
+    expect(
+      screen.getAllByText(/Awadh Care Pharmacy \(Demo\)/i).length,
+    ).toBeGreaterThan(0);
+    fireEvent.click(printBtn);
+    expect(printSpy).toHaveBeenCalledTimes(1);
+    assertNoCommerceControls(firstRender.container);
     firstRender.unmount();
 
-    const branchRender = render(
-      <MemoryRouter initialEntries={['/b/gomti-hospital-pharmacy']}>
+    const homeRender = render(
+      <MemoryRouter initialEntries={['/']}>
         <AppRoutes />
       </MemoryRouter>,
     );
@@ -103,11 +124,11 @@ describe('Owner to visitor end-to-end journey', () => {
         { timeout: 5000 },
       ),
     ).not.toHaveLength(0);
-    assertNoCommerceControls(branchRender.container);
-    branchRender.unmount();
+    assertNoCommerceControls(homeRender.container);
+    homeRender.unmount();
 
     const stockRender = render(
-      <MemoryRouter initialEntries={['/b/gomti-hospital-pharmacy/stock']}>
+      <MemoryRouter initialEntries={['/medicines']}>
         <AppRoutes />
       </MemoryRouter>,
     );
@@ -120,24 +141,6 @@ describe('Owner to visitor end-to-end journey', () => {
     expect(await screen.findAllByText('AaaJourneyMed 500')).not.toHaveLength(0);
     assertNoCommerceControls(stockRender.container);
     stockRender.unmount();
-
-    const posterRender = render(
-      <MemoryRouter initialEntries={['/b/gomti-hospital-pharmacy/poster']}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
-    const printBtn = await screen.findByRole(
-      'button',
-      { name: /print/i },
-      { timeout: 5000 },
-    );
-    expect(
-      screen.getByText(/Awadh Care Pharmacy \(Demo\)/i),
-    ).toBeInTheDocument();
-    fireEvent.click(printBtn);
-    expect(printSpy).toHaveBeenCalledTimes(1);
-    assertNoCommerceControls(posterRender.container);
-    posterRender.unmount();
 
     expect(window.localStorage.getItem(OWNER_EDITS_STORAGE_KEY)).toBeTruthy();
   });
