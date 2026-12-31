@@ -9,8 +9,16 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { useBranches } from '@/hooks/useBranch';
+import {
+  loadOwnerEdits,
+  resetOwnerEdits,
+  saveOwnerEdits,
+  useBranches,
+} from '@/hooks/useBranch';
+import { getBranchBySlug } from '@/data/branches';
 import { OwnerSetupPhoto } from './OwnerSetupPhoto';
+import { OwnerSetupPreview } from './OwnerSetupPreview';
+import { buildBranchEdits } from './ownerSetupSave';
 import type { LicenseRecord, OpeningHours } from '@/lib/types';
 import {
   branchToDraft,
@@ -46,6 +54,10 @@ export function OwnerSetupForm() {
   const [errors, setErrors] = useState<OwnerSetupErrors>({});
   const [checked, setChecked] = useState(false);
   const [complete, setComplete] = useState(false);
+  const [previewOpen, setPreviewOpen] = useState(true);
+  const [saveState, setSaveState] = useState<
+    'idle' | 'saving' | 'saved' | 'error'
+  >('idle');
 
   const updateField = <K extends keyof OwnerSetupDraft>(
     key: K,
@@ -53,6 +65,7 @@ export function OwnerSetupForm() {
   ) => {
     setDraft((prev) => ({ ...prev, [key]: value }));
     setComplete(false);
+    setSaveState('idle');
   };
 
   const updateLicence = (index: number, patch: Partial<LicenseRecord>) => {
@@ -63,6 +76,7 @@ export function OwnerSetupForm() {
       ),
     }));
     setComplete(false);
+    setSaveState('idle');
   };
 
   const addLicence = () => {
@@ -82,6 +96,7 @@ export function OwnerSetupForm() {
       ],
     }));
     setComplete(false);
+    setSaveState('idle');
   };
 
   const removeLicence = (index: number) => {
@@ -90,6 +105,7 @@ export function OwnerSetupForm() {
       licenses: prev.licenses.filter((_, i) => i !== index),
     }));
     setComplete(false);
+    setSaveState('idle');
   };
 
   const updateHour = (
@@ -115,6 +131,7 @@ export function OwnerSetupForm() {
       };
     });
     setComplete(false);
+    setSaveState('idle');
   };
 
   const handleBranchChange = (slug: string) => {
@@ -125,6 +142,7 @@ export function OwnerSetupForm() {
       setErrors({});
       setChecked(false);
       setComplete(false);
+      setSaveState('idle');
     }
   };
 
@@ -134,6 +152,50 @@ export function OwnerSetupForm() {
     setErrors(nextErrors);
     setChecked(true);
     setComplete(Object.keys(nextErrors).length === 0);
+  };
+
+  const handleSave = (event: React.FormEvent) => {
+    event.preventDefault();
+    const nextErrors = validateOwnerSetupDraft(draft, t);
+    setErrors(nextErrors);
+    setChecked(true);
+
+    if (Object.keys(nextErrors).length > 0) {
+      setComplete(false);
+      setSaveState('idle');
+      return;
+    }
+
+    setSaveState('saving');
+    const edits = buildBranchEdits(draft, selectedBranch);
+    saveOwnerEdits(selectedBranch.slug, edits);
+    const persisted = loadOwnerEdits(selectedBranch.slug);
+    const firstEntry = edits.history?.[0];
+
+    if (
+      !persisted ||
+      !firstEntry ||
+      persisted.history?.[0]?.id !== firstEntry.id
+    ) {
+      setSaveState('error');
+      return;
+    }
+
+    setComplete(true);
+    setSaveState('saved');
+  };
+
+  const handleReset = () => {
+    if (!window.confirm(t('setup.resetDemoConfirm'))) return;
+    resetOwnerEdits(selectedBranch.slug);
+    const sample = getBranchBySlug(selectedBranch.slug);
+    if (sample) {
+      setDraft(branchToDraft(sample));
+    }
+    setErrors({});
+    setChecked(false);
+    setComplete(false);
+    setSaveState('idle');
   };
 
   const errorCount = Object.keys(errors).length;
@@ -195,7 +257,7 @@ export function OwnerSetupForm() {
         </p>
       ) : null}
 
-      {checked && complete ? (
+      {checked && complete && saveState !== 'saved' ? (
         <p
           role="status"
           className="flex items-start gap-2 rounded-md border border-primary/30 bg-primary/10 px-4 py-2.5 text-sm text-foreground"
@@ -208,7 +270,7 @@ export function OwnerSetupForm() {
         </p>
       ) : null}
 
-      <form onSubmit={handleCheck} noValidate className="space-y-6">
+      <form onSubmit={handleSave} noValidate className="space-y-6">
         <Card>
           <CardHeader className="border-b border-border pb-3">
             <CardTitle className="text-base">
@@ -753,9 +815,49 @@ export function OwnerSetupForm() {
         </Card>
 
         <div className="flex flex-wrap items-center gap-3">
-          <Button type="submit">{t('setup.checkButton')}</Button>
+          <Button type="submit" disabled={saveState === 'saving'}>
+            {saveState === 'saving' ? t('setup.saving') : t('setup.saveButton')}
+          </Button>
+          <Button type="button" variant="outline" onClick={handleCheck}>
+            {t('setup.checkButton')}
+          </Button>
+          <Button type="button" variant="ghost" onClick={handleReset}>
+            {t('setup.resetDemo')}
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            aria-expanded={previewOpen}
+            onClick={() => setPreviewOpen((open) => !open)}
+          >
+            {previewOpen ? t('setup.hidePreview') : t('setup.showPreview')}
+          </Button>
         </div>
+
+        {saveState === 'saved' ? (
+          <p
+            role="status"
+            className="rounded-md border border-primary/30 bg-primary/10 px-4 py-2.5 text-sm text-foreground"
+          >
+            {t('setup.savedMessage')}
+          </p>
+        ) : null}
+
+        {saveState === 'error' ? (
+          <p
+            role="alert"
+            className="rounded-md border border-destructive/40 bg-destructive/10 px-4 py-2.5 text-sm font-medium text-destructive"
+          >
+            {t('setup.saveError')}
+          </p>
+        ) : null}
       </form>
+
+      {previewOpen ? (
+        <div className="lg:sticky lg:top-4">
+          <OwnerSetupPreview base={selectedBranch} draft={draft} />
+        </div>
+      ) : null}
     </section>
   );
 }

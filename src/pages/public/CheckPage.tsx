@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { getBranchBySlug } from '@/data/branches';
+import { useBranch } from '@/hooks/useBranch';
 import { PublicLayout } from '@/layouts/PublicLayout';
 import { getIstDateFromDaysAgo } from '@/lib/freshness';
 import { cn } from '@/lib/utils';
@@ -62,7 +62,7 @@ function StepButtonGroup({
 export default function CheckPage() {
   const { i18n, t } = useTranslation('public');
   const { slug = '' } = useParams();
-  const branch = getBranchBySlug(slug);
+  const branch = useBranch(slug);
 
   const [licenceAnswer, setLicenceAnswer] = useState<StepAnswer>(null);
   const [pharmacistAnswer, setPharmacistAnswer] = useState<StepAnswer>(null);

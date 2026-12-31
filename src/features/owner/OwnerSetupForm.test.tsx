@@ -1,7 +1,10 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import i18n from '@/i18n';
+import { AppRoutes } from '@/App';
+import { getBranchBySlug } from '@/data/branches';
+import { OWNER_EDITS_STORAGE_KEY } from '@/hooks/useBranch';
 import { OwnerSetupForm } from './OwnerSetupForm';
 
 function renderForm() {
@@ -87,6 +90,96 @@ describe('OwnerSetupForm', () => {
     expect(
       screen.getByText(/choose a jpg, png or webp image/i),
     ).toBeInTheDocument();
+  });
+
+  it('previews the current details before saving', () => {
+    renderForm();
+
+    fireEvent.change(screen.getByLabelText(/pharmacy name \(english\)/i), {
+      target: { value: 'Test Pharmacy' },
+    });
+
+    expect(
+      screen.getByText('Test Pharmacy', { selector: 'p' }),
+    ).toBeInTheDocument();
+  });
+
+  it('saves details, stamps the last update and adds a history entry', async () => {
+    renderForm();
+
+    fireEvent.change(screen.getByLabelText(/pharmacy name \(english\)/i), {
+      target: { value: 'Test Pharmacy' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /save changes/i }));
+
+    await waitFor(() =>
+      expect(screen.getByRole('status')).toHaveTextContent(
+        /saved on this device/i,
+      ),
+    );
+
+    const stored = window.localStorage.getItem(OWNER_EDITS_STORAGE_KEY);
+    expect(stored).toBeTruthy();
+    const edits = JSON.parse(stored as string)['gomti-hospital-pharmacy'];
+
+    expect(edits.name).toBe('Test Pharmacy');
+    expect(edits.lastUpdatedDaysAgo).toBe(0);
+    expect(edits.history[0].summary).toContain('Updated pharmacy details');
+    expect(edits.pharmacist.name).toBe(
+      getBranchBySlug('gomti-hospital-pharmacy')!.pharmacist.name,
+    );
+  });
+
+  it('publishes saved details to the public page', async () => {
+    const { unmount } = renderForm();
+
+    fireEvent.change(screen.getByLabelText(/pharmacy name \(english\)/i), {
+      target: { value: 'Test Pharmacy' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /save changes/i }));
+
+    await waitFor(() =>
+      expect(screen.getByRole('status')).toHaveTextContent(
+        /saved on this device/i,
+      ),
+    );
+    unmount();
+
+    render(
+      <MemoryRouter initialEntries={['/b/gomti-hospital-pharmacy']}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+
+    expect(
+      await screen.findAllByText('Test Pharmacy', {}, { timeout: 5000 }),
+    ).not.toHaveLength(0);
+  });
+
+  it('restores the sample data when the demo is reset', async () => {
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    renderForm();
+
+    fireEvent.change(screen.getByLabelText(/pharmacy name \(english\)/i), {
+      target: { value: 'Test Pharmacy' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /save changes/i }));
+
+    await waitFor(() =>
+      expect(screen.getByRole('status')).toHaveTextContent(
+        /saved on this device/i,
+      ),
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /reset demo/i }));
+
+    await waitFor(() =>
+      expect(window.localStorage.getItem(OWNER_EDITS_STORAGE_KEY)).toBeNull(),
+    );
+    expect(screen.getByLabelText(/pharmacy name \(english\)/i)).toHaveValue(
+      getBranchBySlug('gomti-hospital-pharmacy')!.name,
+    );
+    confirm.mockRestore();
   });
 
   it('reports completion when the loaded pharmacy details are valid', () => {

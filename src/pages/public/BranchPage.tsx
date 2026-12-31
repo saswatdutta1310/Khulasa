@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { getBranchBySlug } from '@/data/branches';
+import { useBranch } from '@/hooks/useBranch';
 import { BranchListenButton } from '@/features/public/BranchListenButton';
 import { BranchOpenActions } from '@/features/public/BranchOpenActions';
 import { BranchSummary } from '@/features/public/BranchSummary';
@@ -13,7 +13,7 @@ import { PublicLayout } from '@/layouts/PublicLayout';
 export default function BranchPage() {
   const { i18n, t } = useTranslation('public');
   const { slug = '' } = useParams();
-  const branch = getBranchBySlug(slug);
+  const branch = useBranch(slug);
 
   if (!branch) {
     return (

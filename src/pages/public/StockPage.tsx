@@ -2,14 +2,14 @@ import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
 import { DateStamp } from '@/components/DateStamp';
 import { Button } from '@/components/ui/button';
-import { getBranchBySlug } from '@/data/branches';
+import { useBranch } from '@/hooks/useBranch';
 import { StockDisclosureTable } from '@/features/public/StockDisclosureTable';
 import { PublicLayout } from '@/layouts/PublicLayout';
 
 export default function StockPage() {
   const { i18n, t } = useTranslation('public');
   const { slug = '' } = useParams();
-  const branch = getBranchBySlug(slug);
+  const branch = useBranch(slug);
 
   if (!branch) {
     return (
