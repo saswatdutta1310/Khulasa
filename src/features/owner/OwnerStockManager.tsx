@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Search, Trash2 } from 'lucide-react';
+import { Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { LanguageToggle } from '@/components/LanguageToggle';
 import { Badge } from '@/components/ui/badge';
@@ -16,6 +16,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { useBranches } from '@/hooks/useBranch';
+import { OwnerStockItemDialog } from './OwnerStockItemDialog';
 import type { ItemCategory, MedicineStockItem, StockStatus } from '@/lib/types';
 
 const CATEGORY_OPTIONS: readonly ItemCategory[] = [
@@ -47,6 +48,10 @@ export function OwnerStockManager() {
     'all',
   );
   const [statusFilter, setStatusFilter] = useState<StockStatus | 'all'>('all');
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [editingItem, setEditingItem] = useState<MedicineStockItem | null>(
+    null,
+  );
 
   const handleBranchChange = (slug: string) => {
     const next = branches.find((b) => b.slug === slug);
@@ -88,6 +93,26 @@ export function OwnerStockManager() {
     setDraftStock((prev) => prev.filter((item) => item.id !== id));
   };
 
+  const handleOpenAdd = () => {
+    setEditingItem(null);
+    setDialogOpen(true);
+  };
+
+  const handleOpenEdit = (item: MedicineStockItem) => {
+    setEditingItem(item);
+    setDialogOpen(true);
+  };
+
+  const handleApplyItem = (nextItem: MedicineStockItem) => {
+    setDraftStock((prev) => {
+      const exists = prev.some((item) => item.id === nextItem.id);
+      if (exists) {
+        return prev.map((item) => (item.id === nextItem.id ? nextItem : item));
+      }
+      return [nextItem, ...prev];
+    });
+  };
+
   const isHospital = selectedBranch.type === 'hospital';
 
   return (
@@ -113,7 +138,7 @@ export function OwnerStockManager() {
         <CardHeader className="border-b border-border pb-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <CardTitle className="text-base">{selectedBranch.name}</CardTitle>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Label htmlFor="stock-branch-select" className="text-xs">
                 {t('stockManager.branchLabel')}
               </Label>
@@ -129,6 +154,10 @@ export function OwnerStockManager() {
                   </option>
                 ))}
               </select>
+              <Button type="button" size="sm" onClick={handleOpenAdd}>
+                <Plus className="size-4" aria-hidden="true" />
+                {t('stockManager.addItem')}
+              </Button>
             </div>
           </div>
         </CardHeader>
@@ -299,15 +328,26 @@ export function OwnerStockManager() {
                           </select>
                         </TableCell>
                         <TableCell className="text-right">
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="sm"
-                            aria-label={`${t('stockManager.removeItem')} ${item.brandName}`}
-                            onClick={() => handleRemoveItem(item.id)}
-                          >
-                            <Trash2 className="size-4" aria-hidden="true" />
-                          </Button>
+                          <div className="flex justify-end gap-1">
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="sm"
+                              aria-label={`${t('stockManager.editItem')} ${item.brandName}`}
+                              onClick={() => handleOpenEdit(item)}
+                            >
+                              <Pencil className="size-4" aria-hidden="true" />
+                            </Button>
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="sm"
+                              aria-label={`${t('stockManager.removeItem')} ${item.brandName}`}
+                              onClick={() => handleRemoveItem(item.id)}
+                            >
+                              <Trash2 className="size-4" aria-hidden="true" />
+                            </Button>
+                          </div>
                         </TableCell>
                       </TableRow>
                     );
@@ -318,6 +358,17 @@ export function OwnerStockManager() {
           )}
         </CardContent>
       </Card>
+
+      {dialogOpen ? (
+        <OwnerStockItemDialog
+          key={editingItem?.id ?? 'new'}
+          open={dialogOpen}
+          onOpenChange={setDialogOpen}
+          branchType={selectedBranch.type}
+          editingItem={editingItem}
+          onApply={handleApplyItem}
+        />
+      ) : null}
     </section>
   );
 }
