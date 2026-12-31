@@ -19,5 +19,6 @@ describe('PublicFooter', () => {
       'tel:18001803024',
     );
     expect(screen.getByText(/not government-approved/i)).toBeInTheDocument();
+    expect(screen.getByText(/UP-LKO-20F-SAMPLE-103/i)).toBeInTheDocument();
   });
 });

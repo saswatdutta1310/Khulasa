@@ -4,6 +4,8 @@ import { BranchDetailsSections } from '@/features/public/BranchDetailsSections';
 import { BranchOpenActions } from '@/features/public/BranchOpenActions';
 import { BranchSummary } from '@/features/public/BranchSummary';
 import { ContactGrievanceStrip } from '@/features/public/ContactGrievanceStrip';
+import { LicenceCard } from '@/features/public/LicenceCard';
+import { PharmacistCard } from '@/features/public/PharmacistCard';
 import { useActiveBranch } from '@/hooks/useBranch';
 import { PublicLayout } from '@/layouts/PublicLayout';
 import { cn } from '@/lib/utils';
@@ -64,6 +66,10 @@ export default function HomePage() {
 
         <BranchSummary branch={branch} />
         <BranchOpenActions branch={branch} />
+        <div className="grid gap-6 md:grid-cols-2">
+          <LicenceCard licenses={branch.licenses} />
+          <PharmacistCard pharmacist={branch.pharmacist} />
+        </div>
         <BranchDetailsSections branch={branch} />
         <ContactGrievanceStrip branchSlug={branch.slug} phone={branch.phone} />
       </div>

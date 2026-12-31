@@ -36,6 +36,15 @@ describe('AboutPage', () => {
       expect(screen.getByText(service)).toBeInTheDocument();
     }
     expect(screen.getByText(/open 24 hours \(IST\)/i)).toBeInTheDocument();
+    expect(
+      screen.getAllByText(hospitalBranch.licenses[0]!.licenseNumber).length,
+    ).toBeGreaterThan(0);
+    expect(
+      screen.getByText(hospitalBranch.pharmacist.name),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(hospitalBranch.pharmacist.registrationNumber),
+    ).toBeInTheDocument();
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
   });
 

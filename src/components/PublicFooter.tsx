@@ -1,7 +1,7 @@
 import { MapPin, FileText, Clock, PhoneCall, ShieldAlert } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { useBranch } from '@/hooks/useBranch';
+import { useActiveBranch, useBranch } from '@/hooks/useBranch';
 import { getIstDateFromDaysAgo } from '@/lib/freshness';
 
 interface PublicFooterProps {
@@ -40,7 +40,9 @@ function formatDaysAgoLocalized(
 
 export function PublicFooter({ branchSlug }: PublicFooterProps) {
   const { t } = useTranslation('public');
-  const branch = useBranch(branchSlug ?? '');
+  const { branch: activeBranch } = useActiveBranch();
+  const paramBranch = useBranch(branchSlug ?? '');
+  const branch = branchSlug ? paramBranch : activeBranch;
 
   return (
     <footer

@@ -43,6 +43,15 @@ describe('HomePage', () => {
     expect(
       screen.getByRole('link', { name: /search medicines/i }),
     ).toHaveAttribute('href', '/medicines');
+    expect(
+      screen.getAllByText(hospitalBranch.licenses[0]!.licenseNumber).length,
+    ).toBeGreaterThan(0);
+    expect(
+      screen.getByText(hospitalBranch.pharmacist.name),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(hospitalBranch.pharmacist.registrationNumber),
+    ).toBeInTheDocument();
   });
 
   it('switches between hospital and retail pharmacy samples', () => {

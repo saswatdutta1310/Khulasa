@@ -5,6 +5,8 @@ import { DateStamp } from '@/components/DateStamp';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { LicenceCard } from '@/features/public/LicenceCard';
+import { PharmacistCard } from '@/features/public/PharmacistCard';
 import { useActiveBranch, useBranch } from '@/hooks/useBranch';
 import { PublicLayout } from '@/layouts/PublicLayout';
 
@@ -135,6 +137,11 @@ export default function AboutPage() {
               )}
             </CardContent>
           </Card>
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-2">
+          <LicenceCard licenses={branch.licenses} />
+          <PharmacistCard pharmacist={branch.pharmacist} />
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
