@@ -14,7 +14,6 @@ Khulasa is a bilingual (**English** and **Hindi**) pharmacy disclosure website p
   - [Pharmacist Workspace Flow](#pharmacist-workspace-flow)
   - [Live State Sync Sequence](#live-state-sync-sequence)
 - [Routes & Screens](#routes--screens)
-- [Screenshots](#screenshots)
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
 - [Quick Start & Scripts](#quick-start--scripts)
@@ -154,14 +153,6 @@ sequenceDiagram
 | `/policies`        | Disclaimer, pricing and schedule notes, privacy, grievance, and PvPI ADR helpline (`1800-180-3024`) |
 | `/owner`           | Passwordless demo workspace to edit pharmacy setup, manage/import stock, and print QR posters       |
 | `/b/*`, `/console` | Legacy paths that redirect cleanly to `/`                                                           |
-
----
-
-## Screenshots
-
-| Directory (Desktop, English)                                         | Branch Landing (360px, Hindi)                                                   | Stock Availability (360px, Dark)                                                    |
-| -------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| ![Khulasa directory desktop view](docs/screenshots/home-desktop.png) | ![Khulasa branch page in Hindi at 360px](docs/screenshots/branch-mobile-hi.png) | ![Khulasa stock page in dark mode at 360px](docs/screenshots/stock-mobile-dark.png) |
 
 ---
 
