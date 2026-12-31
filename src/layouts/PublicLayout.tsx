@@ -7,7 +7,6 @@ import { PublicBottomBar } from '@/components/PublicBottomBar';
 import { PublicFooter } from '@/components/PublicFooter';
 import { PublicHeader } from '@/components/PublicHeader';
 import { PublicLoadingState } from '@/components/PublicStatePanel';
-import { SampleDataRibbon } from '@/components/SampleDataRibbon';
 import { PageTransition, ScrollProgress } from '@/components/motion';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { Container } from '@/layouts/container';
@@ -19,7 +18,6 @@ export interface PublicLayoutProps {
   children: ReactNode;
   branchSlug?: string;
   branchName?: string;
-  showSampleRibbon?: boolean;
   isLoading?: boolean;
   className?: string;
 }
@@ -50,7 +48,6 @@ export function PublicLayout({
   children,
   branchSlug,
   branchName,
-  showSampleRibbon = false,
   isLoading = false,
   className,
 }: PublicLayoutProps) {
@@ -69,7 +66,6 @@ export function PublicLayout({
           >
             {t('nav.skipToContent')}
           </a>
-          {showSampleRibbon ? <SampleDataRibbon /> : null}
           <PublicHeader branchSlug={branchSlug} branchName={branchName} />
           <PublicBottomBar />
           <main
