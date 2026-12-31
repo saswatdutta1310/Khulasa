@@ -56,6 +56,15 @@ export const publicTranslations = {
         label: 'Schedule X — Narcotic / psychotropic',
       },
     },
+    dateStamp: {
+      updated: 'Updated',
+      ariaLabel: 'Last updated {{date}} ({{status}})',
+      status: {
+        current: 'Current',
+        due: 'Due',
+        overdue: 'Overdue',
+      },
+    },
   },
   hi: {
     sampleDataRibbon: 'नमूना डेटा — केवल प्रदर्शन के लिए',
@@ -112,6 +121,15 @@ export const publicTranslations = {
       X: {
         code: 'Rx · X',
         label: 'अनुसूची X — विशेष नियंत्रित दवा',
+      },
+    },
+    dateStamp: {
+      updated: 'अद्यतन',
+      ariaLabel: 'अंतिम अद्यतन {{date}} ({{status}})',
+      status: {
+        current: 'अद्यतित',
+        due: 'देय',
+        overdue: 'अतिदेय',
       },
     },
   },
